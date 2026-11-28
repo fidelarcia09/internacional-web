@@ -825,6 +825,115 @@
 }
 
 </style>
+
+<style id="gg-gift-cards-match-game-cards">
+/* Gift Cards: mismas proporciones, recorte superior, imagen y panel inferior que las tarjetas de juegos */
+.gift-grid .product{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  aspect-ratio:0.92/1;
+  min-height:0;
+  overflow:hidden;
+  border:0;
+  border-radius:20px;
+  background:#081A35;
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);
+  box-shadow:0 8px 20px rgba(0,0,0,.24),0 0 10px rgba(0,198,255,.10);
+}
+.gift-grid .visual{
+  position:relative;
+  inset:auto;
+  flex:1 1 auto;
+  width:100%;
+  height:auto;
+  min-height:0;
+  aspect-ratio:auto;
+  overflow:hidden;
+  background:#081A35;
+}
+.gift-grid .visual:before{
+  background:linear-gradient(180deg,rgba(5,11,24,.02) 58%,rgba(5,11,24,.26) 100%);
+}
+.gift-grid .visual:after{
+  z-index:2;
+  inset:0;
+  border:3px solid rgba(0,198,255,.38);
+  border-radius:0;
+  clip-path:polygon(0 10px,1px 6px,3px 3px,6px 1px,10px 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);
+  box-shadow:0 0 13px rgba(0,198,255,.20),0 0 23px rgba(0,198,255,.12);
+}
+.gift-grid .brand-mark{
+  font:900 clamp(25px,4vw,46px)/.95 var(--display)!important;
+  font-style:normal!important;
+  color:#F5F4F1;
+  text-shadow:0 0 15px rgba(0,198,255,.42),0 3px 18px #0009;
+}
+.gift-grid .product-info{
+  position:relative;
+  box-sizing:border-box;
+  flex-shrink:0;
+  inset:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex:0 0 52px;
+  min-height:52px;
+  padding:7px 12px 7px 15px;
+  gap:10px;
+  background:linear-gradient(145deg,#0B2040 0%,#081A35 72%,#050B18 100%)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.gift-grid .product-info strong{
+  display:block;
+  min-width:0;
+  color:#F5F4F1;
+  font:900 clamp(15px,1.7vw,18px)/1.12 var(--display)!important;
+  font-style:normal!important;
+  letter-spacing:.1px;
+  text-align:left;
+}
+.gift-grid .product-info .arrow{
+  display:flex!important;
+  flex:0 0 30px!important;
+  width:30px!important;
+  height:30px!important;
+  box-sizing:border-box!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border:1px solid #00C6FF!important;
+  border-radius:9px!important;
+  background:transparent!important;
+  color:#00C6FF!important;
+  line-height:1!important;
+}
+.gift-grid .product-info .arrow svg{
+  display:block;
+  width:16px;
+  height:16px;
+  fill:none!important;
+  stroke:#00C6FF!important;
+  stroke-width:2.2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.gift-grid .product-info .arrow svg path{fill:none!important;stroke:#00C6FF!important}
+@media(max-width:700px){
+  .gift-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .gift-grid .product{aspect-ratio:0.96/1;border-radius:19px}
+  .gift-grid .product-info{flex-basis:48px;min-height:48px;padding:6px 9px}
+  .gift-grid .product-info strong{font-size:clamp(14px,3.7vw,16px)!important}
+}
+@media(max-width:360px){
+  .gift-grid .product-info{flex-basis:46px;min-height:46px;padding:5px 8px}
+  .gift-grid .product-info strong{font-size:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .gift-grid .product{transition:none!important}
+}
+</style>
+
 </head>
 <body>
 <main class="store">
