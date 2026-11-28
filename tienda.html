@@ -1233,4 +1233,31 @@ if ("serviceWorker" in navigator) {
  show(0);start();
 })();
 </script>
+
+<script>
+/* Mantiene el contorno SVG alineado con el corte diagonal CSS de 16px en cualquier ancho. */
+(()=> {
+  const banner=document.querySelector(".store-banner");
+  const outline=banner?.querySelector(".store-banner-outline");
+  const path=outline?.querySelector("path");
+  if(!banner||!outline||!path)return;
+  const update=()=>{
+    const width=banner.clientWidth;
+    const height=banner.clientHeight;
+    if(width<=32||height<=32)return;
+    outline.setAttribute("viewBox",`0 0 ${width} ${height}`);
+    path.setAttribute("d",
+      `M16 1.5 H${width-16} L${width-1.5} 16 V${height-16} L${width-16} ${height-1.5} H16 L1.5 ${height-16} V16 Z`
+    );
+  };
+  update();
+  if("ResizeObserver" in window){
+    const observer=new ResizeObserver(update);
+    observer.observe(banner);
+  }else{
+    window.addEventListener("resize",update,{passive:true});
+  }
+})();
+</script>
+
 </body></html>
