@@ -335,6 +335,21 @@
 }
 </style>
 
+
+<style id="GG_SUPPORT_PHOTO_ATTACHMENTS">
+.ticket-photo-field{display:block!important;margin:12px 0!important;color:#dceaf8!important;font-size:11px!important;font-weight:750!important}
+.ticket-photo-field input{display:block!important;width:100%!important;margin-top:7px!important;padding:10px!important;border:1px dashed #00c6ff70!important;border-radius:10px!important;background:#06172b!important;color:#dcecff!important;font:11px var(--font)!important}
+.ticket-photo-field small{display:block!important;margin-top:6px!important;color:#91a8c0!important;font-size:10px!important;font-weight:500!important}
+.ticket-attachments{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.ticket-attachments a{display:block;width:min(31%,150px);min-width:82px;overflow:hidden;border:1px solid #00c6ff55;border-radius:10px;background:#06172b}
+.ticket-attachments img{display:block;width:100%;height:104px;object-fit:cover}
+.ticket-reply{flex-wrap:wrap!important}
+.ticket-reply .ticket-photo-field{flex:1 1 100%!important;margin:0!important}
+.ticket-reply .ticket-photo-field input{margin-top:5px!important}
+@media(max-width:620px){.ticket-attachments img{height:88px}.ticket-attachments a{width:30%}}
+@media(prefers-reduced-motion:reduce){.ticket-attachments img{scroll-behavior:auto}}
+</style>
+
 </head>
 <body>
 <main class="support-page" hidden>
@@ -386,6 +401,48 @@ function alertBox(message, success=false) {
 }
 function clearAlert(){ $("ticketAlert").className="ticket-alert"; }
 function statusLabel(status){ return status==="respondido"?"Respondido":status==="cerrado"?"Cerrado":"Abierto"; }
+
+const SUPPORT_BUCKET = "support-ticket-attachments";
+function readTicketPhotos(input){
+  const files=Array.from(input?.files||[]);
+  if(files.length>3){alertBox("Puedes adjuntar un máximo de 3 fotos por envío.");if(input)input.value="";return null;}
+  const allowed=["image/jpeg","image/png","image/webp"];
+  for(const file of files){
+    if(!allowed.includes(file.type)){alertBox("Solo se permiten imágenes JPG, PNG o WEBP.");if(input)input.value="";return null;}
+    if(file.size>5*1024*1024){alertBox("Cada foto debe pesar como máximo 5 MB.");if(input)input.value="";return null;}
+  }
+  return files;
+}
+async function uploadTicketPhotos(ticketId,messageId,files){
+  const uploaded=[];
+  for(const file of files){
+    const extension=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+    const path=ticketId+"/"+messageId+"/"+crypto.randomUUID()+"."+extension;
+    const {error}=await supabase.storage.from(SUPPORT_BUCKET).upload(path,file,{contentType:file.type,cacheControl:"3600",upsert:false});
+    if(error){
+      if(uploaded.length)await supabase.storage.from(SUPPORT_BUCKET).remove(uploaded);
+      throw error;
+    }
+    uploaded.push(path);
+  }
+}
+async function loadMessageAttachments(){
+  const ticketId=state.activeTicket?.id;
+  if(!ticketId)return;
+  await Promise.all(state.messages.map(async message=>{
+    const {data,error}=await supabase.storage.from(SUPPORT_BUCKET).list(ticketId+"/"+message.id,{limit:3});
+    if(error||!data?.length)return;
+    const urls=await Promise.all(data.filter(file=>file.id!==null).map(async file=>{
+      const path=ticketId+"/"+message.id+"/"+file.name;
+      const {data:signed,error:signedError}=await supabase.storage.from(SUPPORT_BUCKET).createSignedUrl(path,1800);
+      return signedError||!signed?.signedUrl?null:{url:signed.signedUrl,name:file.name};
+    }));
+    const images=urls.filter(Boolean);
+    const article=$("ticketMessages")?.querySelector('[data-message-id="'+message.id+'"]');
+    if(!article||!images.length)return;
+    article.insertAdjacentHTML("beforeend",'<div class="ticket-attachments">'+images.map(item=>'<a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(item.url)+'" alt="Foto adjunta" loading="lazy"></a>').join("")+'</div>');
+  }));
+}
 
 async function init(){
   const {data:{session},error}=await supabase.auth.getSession();
@@ -452,26 +509,27 @@ function renderThread(){
   $("ticketDetail").hidden=false;
   const owner=state.ownerInfo;
   const ownerHtml=state.isSupport?'<div class="ticket-owner"><b>Información del usuario</b><br>Nombre: '+esc(owner?.full_name||"No indicado")+'<br>Usuario: '+esc(owner?.username||"No indicado")+'<br>Correo: '+esc(owner?.email||"No disponible")+'<br>ID de cuenta: '+esc(owner?.user_code||t.user_id)+'<br>Teléfono: '+esc(owner?.phone||"No indicado")+'</div>':"";
-  const messages=state.messages.map(m=>'<article class="ticket-message '+(m.author_id===state.user.id?"mine":"")+'"><div class="ticket-message-head">'+(m.author_role==="soporte"?"Soporte":"Usuario")+'<time>'+dateText(m.created_at)+'</time></div><p>'+esc(m.message)+'</p></article>').join("");
+  const messages=state.messages.map(m=>'<article class="ticket-message '+(m.author_id===state.user.id?"mine":"")+'" data-message-id="'+esc(m.id)+'"><div class="ticket-message-head">'+(m.author_role==="soporte"?"Soporte":"Usuario")+'<time>'+dateText(m.created_at)+'</time></div><p>'+esc(m.message)+'</p></article>').join("");
   const actions=state.isSupport?'<div class="ticket-status-actions"><button type="button" data-status="abierto">Marcar abierto</button><button type="button" data-status="respondido">Marcar respondido</button><button type="button" data-close-ticket="true">Cerrar ticket</button></div>':"";
-  const reply=t.status==="cerrado"?'<div class="ticket-empty">Este ticket está cerrado. Si necesitas más ayuda, crea uno nuevo.</div>':'<form class="ticket-reply" id="ticketReplyForm"><textarea id="ticketReplyText" maxlength="5000" required placeholder="Escribe tu respuesta…"></textarea><button type="submit">Enviar</button></form>';
+  const reply=t.status==="cerrado"?'<div class="ticket-empty">Este ticket está cerrado. Si necesitas más ayuda, crea uno nuevo.</div>':'<form class="ticket-reply" id="ticketReplyForm"><textarea id="ticketReplyText" maxlength="5000" required placeholder="Escribe tu respuesta…"></textarea><label class="ticket-photo-field">Adjuntar fotos (máximo 3)<input id="ticketReplyPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple><small>JPG, PNG o WEBP · Hasta 5 MB por foto</small></label><button type="submit">Enviar</button></form>';
   $("ticketDetail").innerHTML='<div class="ticket-thread"><header class="ticket-thread-head"><div class="ticket-thread-meta"><span class="ticket-code">'+esc(t.ticket_code)+'</span><span>·</span><span>'+esc(t.category)+'</span><span class="ticket-status '+esc(t.status)+'">'+statusLabel(t.status)+'</span></div><h3>'+esc(t.subject)+'</h3>'+ownerHtml+actions+'</header><div class="ticket-messages" id="ticketMessages">'+(messages||'<p class="ticket-empty">Todavía no hay mensajes.</p>')+'</div>'+reply+'</div>';
   const box=$("ticketMessages");if(box)box.scrollTop=box.scrollHeight;
   $("ticketReplyForm")?.addEventListener("submit",sendReply);
+  loadMessageAttachments().catch(()=>{});
   $("ticketDetail").querySelectorAll("[data-status]").forEach(btn=>btn.addEventListener("click",()=>changeStatus(btn.dataset.status)));
   $("ticketDetail").querySelector("[data-close-ticket]")?.addEventListener("click",closeSelectedTicket);
 }
 async function closeSelectedTicket(){
   const ticket=state.activeTicket;
   if(!ticket || !state.isSupport) return;
-  const confirmed=window.confirm("¿Cerrar y eliminar definitivamente el ticket "+ticket.ticket_code+"? También se eliminarán todos sus mensajes. Esta acción no se puede deshacer.");
+  const confirmed=window.confirm("¿Cerrar y eliminar definitivamente el ticket "+ticket.ticket_code+"? También se eliminarán sus mensajes y fotos. Esta acción no se puede deshacer.");
   if(!confirmed) return;
   const button=$("ticketDetail").querySelector("[data-close-ticket]");
   if(button) button.disabled=true;
-  const {error}=await supabase.rpc("close_and_delete_support_ticket",{p_ticket_id:ticket.id});
-  if(error){
+  const {data:result,error}=await supabase.functions.invoke("support-delete-ticket",{body:{ticket_id:ticket.id}});
+  if(error||!result?.ok){
     if(button) button.disabled=false;
-    alertBox("No se pudo cerrar y eliminar el ticket: "+error.message);
+    alertBox("No se pudo cerrar y eliminar el ticket: "+(result?.error||error?.message||"Error desconocido"));
     return;
   }
   state.tickets=state.tickets.filter(item=>item.id!==ticket.id);
@@ -484,14 +542,24 @@ async function closeSelectedTicket(){
 }
 async function sendReply(event){
   event.preventDefault();
-  const button=event.currentTarget.querySelector("button");
+  const form=event.currentTarget;
+  const button=form.querySelector('button[type="submit"]');
   const message=$("ticketReplyText").value.trim();
+  const photos=readTicketPhotos($("ticketReplyPhotos"));
+  if(photos===null)return;
   if(!message)return;
   button.disabled=true;
-  const {error}=await supabase.from("support_messages").insert({ticket_id:state.activeTicket.id,author_id:state.user.id,message});
-  if(error){button.disabled=false;alertBox("No se pudo enviar la respuesta: "+error.message);return;}
-  clearAlert();
-  await loadTickets();
+  try{
+    const {data:savedMessage,error}=await supabase.from("support_messages").insert({ticket_id:state.activeTicket.id,author_id:state.user.id,message}).select("id").single();
+    if(error)throw error;
+    if(photos.length)await uploadTicketPhotos(state.activeTicket.id,savedMessage.id,photos);
+    form.reset();
+    clearAlert();
+    await loadTickets();
+  }catch(error){
+    alertBox("El mensaje se envió, pero no se pudieron guardar todas las fotos: "+error.message);
+    await loadTickets();
+  }finally{button.disabled=false;}
 }
 async function changeStatus(status){
   const {error}=await supabase.rpc("set_support_ticket_status",{p_ticket_id:state.activeTicket.id,p_status:status});
