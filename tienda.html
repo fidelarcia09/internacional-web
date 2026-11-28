@@ -137,6 +137,24 @@
 @media(prefers-reduced-motion:reduce){
   .tabs .tab{transition:none!important}
 }
+
+/* Catálogo de juegos: vista inicial de 8 tarjetas con expansión accesible */
+.game-grid:not(.is-expanded):not(.is-searching)>.product:nth-child(n+9){display:none}
+.game-grid>.product[hidden]{display:none!important}
+.game-catalog-toggle{
+  width:100%;min-height:46px;margin:14px 0 0;padding:11px 16px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  border:1px solid rgba(0,198,255,.48);border-radius:12px;
+  background:linear-gradient(110deg,rgba(0,123,255,.12),rgba(0,198,255,.08));
+  color:#24efff;font:700 13px var(--font);letter-spacing:.15px;
+  cursor:pointer;transition:border-color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.game-catalog-toggle:hover{border-color:#24efff;background:rgba(0,198,255,.13);box-shadow:0 0 16px rgba(0,198,255,.13)}
+.game-catalog-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
+.game-catalog-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.game-catalog-toggle[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.game-catalog-toggle,.game-catalog-toggle svg{transition:none!important}}
+
 </style>
 <style id="mobile-nav-strong-travel">
 @media (max-width:620px){
@@ -1053,7 +1071,7 @@
 </div></section>
 <section class="group" id="games-section" role="tabpanel">
 <div class="section-title"><h2><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 11h12a7 7 0 0 1 6.8 8.7l-1 4.2a3.5 3.5 0 0 1-6 1.6L18 22h-4l-3.8 3.5a3.5 3.5 0 0 1-6-1.6l-1-4.2A7 7 0 0 1 10 11Z"/><path d="M10 15v7m-3.5-3.5h7m8-2h.1m4 4h.1"/></svg><span class="section-name">Juegos<small class="section-count">15</small></span></h2><div class="section-search"><input type="search" placeholder="Buscar..." aria-label="Buscar en esta categoría"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></div></div>
-<div class="cards game-grid">
+<div class="cards game-grid" id="games-grid">
 <a class="product freefire" href="free-fire.html" aria-label="Abrir recargas de Free Fire"><div class="visual"><img class="game-card-image" src="fuentes/free_fire.webp" alt="Free Fire" loading="eager" fetchpriority="high" decoding="sync"></div><div class="product-info"><strong>Free Fire</strong><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
 <a class="product ml" href="mobile-legends.html" aria-label="Abrir recargas de Mobile Legends"><div class="visual"><img class="game-card-image" src="fuentes/grok_1795312374293.webp" alt="Mobile Legends" loading="eager" fetchpriority="high" decoding="sync"></div><div class="product-info"><strong>Mobile Legends</strong><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
 <a class="product pubg" href="pubg-mobile.html" aria-label="Abrir recargas de PUBG Mobile"><div class="visual"><img class="game-card-image" src="fuentes/grok_1795312370899.webp" alt="PUBG Mobile" loading="eager" fetchpriority="high" decoding="sync"></div><div class="product-info"><strong>PUBG Mobile</strong><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
@@ -1069,7 +1087,12 @@
 <a class="product eafc" href="eafc-mobile.html" aria-label="Abrir recargas de EA FC Mobile"><div class="visual"><div class="brand-mark">EA SPORTS<br>FC MOBILE</div></div><div class="product-info"><strong>EA FC Mobile</strong><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
 <a class="product farlight" href="farlight-84.html" aria-label="Abrir recargas de Farlight 84"><div class="visual"><div class="brand-mark">FARLIGHT<br>84</div></div><div class="product-info"><strong>Farlight 84</strong><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
 <a class="product eightball" href="8-ball-pool.html" aria-label="Abrir recargas de 8 Ball Pool"><div class="visual"><div class="brand-mark">8 BALL<br>POOL</div></div><div class="product-info"><strong>8 Ball Pool</strong><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-</div></section>
+</div>
+<button class="game-catalog-toggle" id="game-catalog-toggle" type="button" aria-expanded="false" aria-controls="games-grid">
+  <span>Ver catálogo completo</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+</section>
 </main>
 <nav class="mobile-nav" aria-label="Navegación inferior" style="--active-index:1">
 <a href="index.html" aria-label="Inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><small>Inicio</small></a>
@@ -1110,6 +1133,18 @@ function updateStoreSearch(){
     if(match)visible++;
   });
   if(searchTotal)searchTotal.textContent=String(visible);
+  const gameGrid=document.getElementById("games-grid");
+  const catalogToggle=document.getElementById("game-catalog-toggle");
+  if(gameGrid&&catalogToggle){
+    const searching=activeGroup.id==="games-section"&&term.length>0;
+    gameGrid.classList.toggle("is-searching",searching);
+    if(searching)gameGrid.classList.remove("is-expanded");
+    catalogToggle.hidden=activeGroup.id!=="games-section"||searching||cards.length<=8;
+    if(searching){
+      catalogToggle.setAttribute("aria-expanded","false");
+      catalogToggle.querySelector("span").textContent="Ver catálogo completo";
+    }
+  }
 }
 tabs.forEach(tab=>tab.addEventListener("click",()=>{
   tabs.forEach(item=>{item.classList.remove("active");item.setAttribute("aria-selected","false")});
@@ -1122,6 +1157,14 @@ tabs.forEach(tab=>tab.addEventListener("click",()=>{
   updateStoreSearch();
 }));
 searchInput?.addEventListener("input",updateStoreSearch);
+const gameCatalogToggle=document.getElementById("game-catalog-toggle");
+const gamesGrid=document.getElementById("games-grid");
+gameCatalogToggle?.addEventListener("click",()=>{
+  if(!gamesGrid)return;
+  const expanded=gamesGrid.classList.toggle("is-expanded");
+  gameCatalogToggle.setAttribute("aria-expanded",String(expanded));
+  gameCatalogToggle.querySelector("span").textContent=expanded?"Mostrar menos":"Ver catálogo completo";
+});
 updateStoreCategoryIcon(tabs.find(tab=>tab.classList.contains("active")));
 updateStoreSearch();
 
