@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050b18">
-<meta name="description" content="Centro de soporte de INTERNACIONAL WEB. Estamos aquí para ayudarte.">
-<title>Panel privado de Soporte — INTERNACIONAL WEB</title>
+<meta name="description" content="Panel privado de soporte de Gamers Gold Top-Up.">
+<title>Panel de Soporte — Gamers Gold Top-Up</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -262,6 +262,79 @@
   }
 }
 </style>
+
+<style id="GG_SUPPORT_PANEL_NEW_DESIGN">
+:root{--gg-support-bg:#050B18;--gg-support-panel:#081A35;--gg-support-cyan:#00C6FF;--gg-support-blue:#007BFF;--gg-support-text:#F5F4F1;--gg-support-muted:#92949C}
+.support-page{width:98%!important;max-width:none!important;margin:0 auto!important;padding:12px 0 20px!important}
+.hero{padding:10px 0 14px!important}
+.hero-copy{text-align:left!important;padding:0!important}
+.hero h1{margin:0!important;text-align:left!important;color:var(--gg-support-text)!important;font-size:clamp(44px,6.5vw,70px)!important;line-height:.92!important;letter-spacing:-1.5px!important;text-shadow:0 0 22px #00c6ff20!important}
+.hero h1:before{content:none!important;display:none!important}
+.hero h2,.hero p{display:none!important}
+.ticket-app{margin:0 0 18px!important;padding:clamp(13px,2.2vw,22px)!important;border:1px solid #00c6ff45!important;border-radius:19px!important;background:radial-gradient(ellipse at 8% 0%,#007bff20,transparent 42%),linear-gradient(145deg,#0a1e3b,#061329 72%)!important;box-shadow:0 14px 38px #0006,0 0 22px #00c6ff0d!important}
+.ticket-top{margin:0 0 16px!important;align-items:flex-start!important}
+.ticket-kicker{color:#00c6ff!important;letter-spacing:1.7px!important}
+.ticket-top h2{margin:5px 0 5px!important;color:#f5f4f1!important;font-size:clamp(20px,3vw,27px)!important;font-weight:850!important;letter-spacing:-.5px!important}
+.ticket-top p{color:#aebbd0!important;font-size:12px!important;line-height:1.55!important}
+.ticket-sidebar,.ticket-detail{border:1px solid #00c6ff35!important;border-radius:15px!important;background:linear-gradient(160deg,#081a35,#061329)!important;box-shadow:inset 0 1px #ffffff08!important}
+.ticket-list-head{padding:14px 15px!important;border-bottom:1px solid #00c6ff25!important;color:#f5f4f1!important}
+.ticket-list-head strong{font-size:13px!important;font-weight:800!important;letter-spacing:.2px!important}
+.ticket-list-head button,.ticket-close{color:#24efff!important}
+.ticket-list{padding:9px!important;scrollbar-color:#007bff #081a35!important}
+.ticket-item{position:relative!important;margin:2px 0!important;padding:12px 13px!important;border:1px solid #ffffff0c!important;border-radius:12px!important;background:#0a203d!important;color:#f5f4f1!important;transition:border-color .2s,background .2s,transform .2s!important}
+.ticket-item:hover,.ticket-item.active{border-color:#00c6ff85!important;background:linear-gradient(105deg,#0b2b4d,#0a1c35)!important;transform:translateY(-1px)!important}
+.ticket-item strong{font-size:12px!important;font-weight:750!important;line-height:1.45!important}
+.ticket-item small{color:#aab8cc!important}
+.ticket-item .ticket-code{color:#24efff!important;font-weight:850!important}
+.ticket-status{border:1px solid transparent!important;border-radius:20px!important;padding:4px 8px!important;font-size:9px!important;letter-spacing:.15px!important}
+.ticket-status.abierto{border-color:#00c6ff35!important;background:#07334a!important;color:#72dcff!important}
+.ticket-status.respondido{border-color:#38c98a35!important;background:#10382e!important;color:#9be8c5!important}
+.ticket-status.cerrado{border-color:#ffffff18!important;background:#202c3c!important;color:#c2ccda!important}
+.ticket-detail[hidden]{display:none!important}
+.ticket-thread-head{padding:15px!important;border-bottom:1px solid #00c6ff25!important}
+.ticket-thread-head h3{color:#f5f4f1!important;font-size:16px!important}
+.ticket-thread-meta{color:#aebbd0!important}
+.ticket-owner{border:1px solid #00c6ff24!important;border-radius:11px!important;background:#0b2544!important;color:#cbd8e8!important}
+.ticket-owner b{color:#24efff!important}
+.ticket-messages{background:linear-gradient(180deg,#06152b,#071a32)!important}
+.ticket-message{border:1px solid #ffffff14!important;border-radius:13px 13px 13px 5px!important;background:#102746!important}
+.ticket-message.mine{border-color:#00c6ff55!important;border-radius:13px 13px 5px 13px!important;background:#07304a!important}
+.ticket-message-head{color:#24efff!important}
+.ticket-message p{color:#f0f5fb!important}
+.ticket-reply{border-top:1px solid #00c6ff25!important;background:#081a35!important}
+.ticket-reply textarea{border:1px solid #235071!important;border-radius:11px!important;background:#050f20!important;color:#f5f4f1!important}
+.ticket-reply textarea:focus{border-color:#00c6ff!important;box-shadow:0 0 0 3px #00c6ff18!important}
+.ticket-primary,.ticket-login a,.ticket-reply button{border:1px solid #00c6ff!important;border-radius:10px!important;background:linear-gradient(110deg,#007bff,#00c6ff)!important;color:#041525!important;font-weight:850!important;box-shadow:0 0 18px #00c6ff28!important}
+.ticket-status-actions button{border:1px solid #00c6ff45!important;border-radius:9px!important;background:#0b2b49!important;color:#dff8ff!important}
+.ticket-status-actions button:hover{border-color:#00c6ff!important;background:#10416a!important}
+.ticket-alert{border:1px solid #00c6ff38!important;background:#082c43!important;color:#c7f5ff!important}
+.ticket-alert.success{border-color:#38c98a45!important;background:#10382e!important;color:#baf2d8!important}
+.ticket-empty,.ticket-empty-state p{color:#9eacc0!important}
+.ticket-empty-state>span{color:#24efff!important}
+.mobile-nav a:hover,.mobile-nav a.current{color:#24efff!important}
+.mobile-nav:before{background:radial-gradient(ellipse at center,#00c6ff45 0%,#00c6ff1b 48%,transparent 76%)!important;box-shadow:none!important;border:0!important}
+.mobile-nav a.current svg{filter:drop-shadow(0 0 4px #00c6ff80)!important}
+.mobile-nav a.current small{text-shadow:0 0 8px #00c6ff45!important}
+@media(max-width:620px){
+ .support-page{width:94%!important;padding-top:8px!important}
+ .hero{padding:8px 0 12px!important}
+ .hero h1{font-size:clamp(42px,10vw,54px)!important}
+ .ticket-app{padding:13px!important;border-radius:16px!important}
+ .ticket-workspace{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ .ticket-list{display:flex!important;flex-direction:column!important;gap:8px!important;max-height:360px!important;overflow-x:hidden!important;overflow-y:auto!important;padding:8px!important}
+ .ticket-item{width:100%!important;max-width:100%!important;min-height:60px!important;flex:0 0 auto!important}
+ .ticket-detail{min-height:0!important}
+ .ticket-thread{min-height:0!important}
+ .ticket-messages{max-height:340px!important;padding:11px!important}
+ .ticket-reply{padding:10px!important;gap:7px!important}
+ .ticket-reply button{min-height:42px!important;padding:0 12px!important}
+ .ticket-status-actions button{min-height:34px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .ticket-item,.mobile-nav:before{transition:none!important}
+}
+</style>
+
 </head>
 <body>
 <main class="support-page" hidden>
@@ -284,7 +357,7 @@
       <div class="ticket-list-head"><strong id="ticketListTitle">Mis tickets</strong><button type="button" id="refreshTickets" aria-label="Actualizar tickets">↻</button></div>
       <div class="ticket-list" id="ticketList"><p class="ticket-empty">Cargando tickets…</p></div>
     </aside>
-    <section class="ticket-detail" id="ticketDetail">
+    <section class="ticket-detail" id="ticketDetail" hidden>
       
     </section>
   </div>
