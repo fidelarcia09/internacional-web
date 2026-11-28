@@ -727,11 +727,6 @@
 .store .store-splash-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
   opacity:0;visibility:hidden;transform:translateX(46px) scale(.97);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.75,.25,1),visibility .55s;filter:blur(2px)}
 .store .store-splash-slide.is-active{opacity:1;visibility:visible;transform:translateX(0) scale(1);filter:blur(0)}
-.store .store-splash-nav{position:absolute;z-index:5;top:50%;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid rgba(36,239,255,.45);background:rgba(5,11,24,.72);color:#24efff;cursor:pointer;transform:translateY(-50%);transition:background .2s,border-color .2s,box-shadow .2s}
-.store .store-splash-nav:hover{background:rgba(0,123,255,.28);border-color:#24efff;box-shadow:0 0 14px rgba(36,239,255,.3)}
-.store .store-splash-nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.store .store-splash-prev{left:12px}.store .store-splash-next{right:12px}
-@media(max-width:700px){.store .store-splash-nav{width:29px;height:29px}.store .store-splash-prev{left:7px}.store .store-splash-next{right:7px}}
 @media(prefers-reduced-motion:reduce){.store .store-splash-slide{filter:none!important;transform:none!important}}
 .store .store-splash-eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 9px;color:#a9faff;
   font-size:clamp(9px,1.2vw,12px);font-weight:800;letter-spacing:.24em}
@@ -842,9 +837,7 @@
       <path d="M91 143h78" stroke="#007bff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
     </svg>
   </div>
-  <button class="store-splash-nav store-splash-prev" type="button" aria-label="Banner anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-  <button class="store-splash-nav store-splash-next" type="button" aria-label="Banner siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-  <div class="store-splash-dots" role="group" aria-label="Seleccionar banner">
+<div class="store-splash-dots" role="group" aria-label="Seleccionar banner">
     <button class="is-active" type="button" aria-label="Mostrar banner 1" aria-pressed="true" data-splash-dot="0"></button>
     <button type="button" aria-label="Mostrar banner 2" aria-pressed="false" data-splash-dot="1"></button>
     <button type="button" aria-label="Mostrar banner 3" aria-pressed="false" data-splash-dot="2"></button>
@@ -1051,10 +1044,8 @@ if ("serviceWorker" in navigator) {
  const stop=()=>{if(timer!==null){window.clearInterval(timer);timer=null}};
  const start=()=>{stop();if(!reduced.matches&&!document.hidden)timer=window.setInterval(()=>show(current+1),3000)};
  dots.forEach((dot)=>dot.addEventListener("click",()=>{show(Number(dot.dataset.splashDot));start()}));
- banner.querySelector(".store-splash-prev")?.addEventListener("click",()=>{show(current-1);start()});
- banner.querySelector(".store-splash-next")?.addEventListener("click",()=>{show(current+1);start()});
  let pointerStartX=null,pointerStartY=null;
- banner.addEventListener("pointerdown",event=>{if(event.target.closest("button"))return;pointerStartX=event.clientX;pointerStartY=event.clientY},{passive:true});
+ banner.addEventListener("pointerdown",event=>{if(event.target.closest(".store-splash-dots"))return;pointerStartX=event.clientX;pointerStartY=event.clientY;banner.setPointerCapture?.(event.pointerId)},{passive:true});
  banner.addEventListener("pointerup",event=>{if(pointerStartX===null)return;const dx=event.clientX-pointerStartX,dy=event.clientY-pointerStartY;pointerStartX=null;pointerStartY=null;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.25){show(current+(dx<0?1:-1));start()}},{passive:true});
  banner.addEventListener("pointercancel",()=>{pointerStartX=null;pointerStartY=null},{passive:true});
  banner.addEventListener("mouseenter",stop);
