@@ -742,7 +742,11 @@
 .store .store-splash-slide p{margin:11px 0 0;color:#c5d5e7;font-size:clamp(10px,1.5vw,14px);font-weight:700;letter-spacing:.2em;text-transform:uppercase}
 .store .store-splash-line{width:clamp(100px,24vw,260px);height:2px;margin-top:15px;
   background:linear-gradient(90deg,#24efff,rgba(0,123,255,.15),transparent);box-shadow:0 0 10px rgba(36,239,255,.45)}
-.store .store-splash-dots{position:absolute;z-index:4;left:clamp(18px,4vw,42px);bottom:13px;display:flex;align-items:center;gap:8px}
+.store .store-splash-dots{position:absolute;z-index:5;left:50%;bottom:13px;transform:translateX(-50%);display:flex;align-items:center;gap:8px}
+.store .store-splash-cta{position:absolute;z-index:6;left:clamp(12px,3vw,30px);bottom:10px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:58px;padding:7px 15px;border:1px solid rgba(36,239,255,.8);border-radius:7px;background:rgba(5,11,24,.9);color:#24efff;font-size:12px;font-weight:850;letter-spacing:.04em;text-decoration:none;box-shadow:0 0 14px rgba(36,239,255,.18);transition:background .2s ease,box-shadow .2s ease,transform .2s ease}
+.store .store-splash-cta:hover{background:#081a35;box-shadow:0 0 18px rgba(36,239,255,.35);transform:translateY(-1px)}
+.store .store-splash-cta:focus-visible{outline:2px solid #24efff;outline-offset:3px}
+@media(max-width:700px){.store .store-splash-cta{left:10px;bottom:8px;padding:6px 12px;min-width:50px;font-size:11px}.store .store-splash-dots{bottom:10px}}
 .store .store-splash-dots button{display:block;width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#64748b;
   opacity:.75;cursor:pointer;transition:width .25s ease,background .25s ease,opacity .25s ease,box-shadow .25s ease}
 .store .store-splash-dots button.is-active{width:23px;border-radius:8px;background:#24efff;opacity:1;box-shadow:0 0 10px rgba(36,239,255,.65)}
@@ -813,6 +817,7 @@
       <img src="./fuentes/recargas_usdt_24_horas.webp" alt="Recargas USDT disponibles las 24 horas" loading="lazy" decoding="async">
     </div>
   </div>
+  <a class="store-splash-cta" href="referir.html" aria-label="Ir al programa de referidos">Ir <span aria-hidden="true">→</span></a>
   <div class="store-splash-dots" role="group" aria-label="Seleccionar banner">
     <button class="is-active" type="button" aria-label="Mostrar banner 1" aria-pressed="true" data-splash-dot="0"></button>
     <button type="button" aria-label="Mostrar banner 2" aria-pressed="false" data-splash-dot="1"></button>
@@ -1007,13 +1012,18 @@ if ("serviceWorker" in navigator) {
  if(!banner)return;
  const slides=[...banner.querySelectorAll("[data-splash-slide]")];
  const dots=[...banner.querySelectorAll("[data-splash-dot]")];
- if(slides.length!==4||dots.length!==4)return;
+ const cta=banner.querySelector(".store-splash-cta");
+ const destinations=["referir.html","revendedores.html","#gift-section","comprar-usdt.html"];
+ const destinationNames=["programa de referidos","programa de revendedores","Gift Cards","recargas USDT"];
+ if(slides.length!==4||dots.length!==4||!cta)return;
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
  let current=0,timer=null;
  const show=(index)=>{
    current=(index+slides.length)%slides.length;
    slides.forEach((slide,i)=>{const active=i===current;slide.classList.toggle("is-active",active);slide.setAttribute("aria-hidden",String(!active))});
    dots.forEach((dot,i)=>{const active=i===current;dot.classList.toggle("is-active",active);dot.setAttribute("aria-pressed",String(active))});
+   cta.href=destinations[current];
+   cta.setAttribute("aria-label","Ir a "+destinationNames[current]);
  };
  const stop=()=>{if(timer!==null){window.clearInterval(timer);timer=null}};
  const start=()=>{stop();if(!reduced.matches&&!document.hidden)timer=window.setInterval(()=>show(current+1),3700)};
