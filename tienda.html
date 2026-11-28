@@ -684,6 +684,16 @@
 }
 .store .store-banner:before{content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
   background:linear-gradient(115deg,transparent 35%,rgba(36,239,255,.08) 52%,transparent 70%)!important;pointer-events:none!important}
+.store .store-banner-outline{
+  position:absolute!important;inset:0!important;z-index:4!important;
+  display:block!important;width:100%!important;height:100%!important;
+  overflow:visible!important;pointer-events:none!important;
+}
+.store .store-banner-outline path{
+  fill:none!important;stroke:url(#store-banner-outline-gradient)!important;
+  stroke-width:3!important;vector-effect:non-scaling-stroke!important;
+  stroke-linejoin:bevel!important;
+}
 .store .store-banner:after{content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
   background:repeating-linear-gradient(135deg,transparent 0 34px,rgba(36,239,255,.035) 35px 36px,transparent 37px 70px)!important;pointer-events:none!important}
 .store .store-banner img{display:none!important}
@@ -952,6 +962,18 @@
 <body>
 <main class="store">
 <section class="store-banner" aria-label="Promociones de Gamers Gold Top-Up">
+  <svg class="store-banner-outline" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M16 1.5 H984 L998.5 16 V244 L984 258.5 H16 L1.5 244 V16 Z" fill="none" stroke="url(#store-banner-outline-gradient)" stroke-width="3" vector-effect="non-scaling-stroke"/>
+    <defs>
+      <linearGradient id="store-banner-outline-gradient" x1="0" y1="0" x2="1000" y2="260" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#B8F8FF"/>
+        <stop offset=".24" stop-color="#24EFFF"/>
+        <stop offset=".52" stop-color="#00C6FF"/>
+        <stop offset=".78" stop-color="#007BFF"/>
+        <stop offset="1" stop-color="#62EAFF"/>
+      </linearGradient>
+    </defs>
+  </svg>
   <div class="store-splash-slides" aria-live="polite">
     <div class="store-splash-slide is-active" data-splash-slide="0">
       <img src="./fuentes/banner_referidos_5_por_ciento.webp" alt="Programa de referidos: gana un 5 por ciento" loading="eager" fetchpriority="high" decoding="async">
