@@ -722,6 +722,8 @@
 }
 
 
+.store .store-banner{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+
 /* Carrusel del splash: cuatro mensajes, avance automático cada 3 segundos */
 .store .store-splash-slides{position:relative;z-index:2;width:min(70%,650px);height:100%;min-width:0}
 .store .store-splash-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
@@ -1044,10 +1046,30 @@ if ("serviceWorker" in navigator) {
  const stop=()=>{if(timer!==null){window.clearInterval(timer);timer=null}};
  const start=()=>{stop();if(!reduced.matches&&!document.hidden)timer=window.setInterval(()=>show(current+1),3000)};
  dots.forEach((dot)=>dot.addEventListener("click",()=>{show(Number(dot.dataset.splashDot));start()}));
- let pointerStartX=null,pointerStartY=null;
- banner.addEventListener("pointerdown",event=>{if(event.target.closest(".store-splash-dots"))return;pointerStartX=event.clientX;pointerStartY=event.clientY;banner.setPointerCapture?.(event.pointerId)},{passive:true});
- banner.addEventListener("pointerup",event=>{if(pointerStartX===null)return;const dx=event.clientX-pointerStartX,dy=event.clientY-pointerStartY;pointerStartX=null;pointerStartY=null;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.25){show(current+(dx<0?1:-1));start()}},{passive:true});
- banner.addEventListener("pointercancel",()=>{pointerStartX=null;pointerStartY=null},{passive:true});
+ let pointerStartX=null,pointerStartY=null,touchStartX=null,touchStartY=null;
+ const swipe=(dx,dy)=>{if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.15){show(current+(dx<0?1:-1));start()}};
+ banner.addEventListener("pointerdown",event=>{
+   if(event.pointerType==="touch"||event.target.closest(".store-splash-dots"))return;
+   pointerStartX=event.clientX;pointerStartY=event.clientY;
+   banner.setPointerCapture?.(event.pointerId);
+ });
+ banner.addEventListener("pointerup",event=>{
+   if(pointerStartX===null)return;
+   const dx=event.clientX-pointerStartX,dy=event.clientY-pointerStartY;
+   pointerStartX=null;pointerStartY=null;swipe(dx,dy);
+ });
+ banner.addEventListener("pointercancel",()=>{pointerStartX=null;pointerStartY=null});
+ banner.addEventListener("touchstart",event=>{
+   if(event.target.closest(".store-splash-dots")||event.touches.length!==1)return;
+   touchStartX=event.touches[0].clientX;touchStartY=event.touches[0].clientY;
+ },{passive:true});
+ banner.addEventListener("touchend",event=>{
+   if(touchStartX===null||!event.changedTouches.length)return;
+   const dx=event.changedTouches[0].clientX-touchStartX;
+   const dy=event.changedTouches[0].clientY-touchStartY;
+   touchStartX=null;touchStartY=null;swipe(dx,dy);
+ },{passive:true});
+ banner.addEventListener("touchcancel",()=>{touchStartX=null;touchStartY=null},{passive:true});
  banner.addEventListener("mouseenter",stop);
  banner.addEventListener("mouseleave",start);
  banner.addEventListener("focusin",stop);
