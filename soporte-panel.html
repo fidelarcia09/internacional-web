@@ -368,28 +368,22 @@
 
 <style id="GG_TICKET_FULLSCREEN_CONVERSATION">
 .ticket-thread-toolbar{display:flex;align-items:center;gap:12px;min-width:0}
-.ticket-back-btn{display:none;align-items:center;gap:5px;flex:0 0 auto;padding:7px 10px;border:1px solid #24566a;border-radius:9px;background:#0d202b;color:#24efff;font:700 11px var(--font);cursor:pointer}
+.ticket-back-btn{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:8px 12px;border:1px solid #24566a;border-radius:10px;background:#0d202b;color:#24efff;font:800 12px var(--font);cursor:pointer}
 .ticket-back-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:650px){
- body.ticket-chat-open{overflow:hidden!important}
- body.ticket-chat-open .mobile-nav{display:none!important}
- body.ticket-chat-open .ticket-app{position:static!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
- body.ticket-chat-open .ticket-top,
- body.ticket-chat-open #ticketAlert,
- body.ticket-chat-open .ticket-sidebar{display:none!important}
- body.ticket-chat-open .ticket-workspace{display:block!important;position:static!important;min-height:0!important}
- body.ticket-chat-open .ticket-detail{display:block!important;position:fixed!important;inset:0!important;z-index:1000!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;margin:0!important;border:0!important;border-radius:0!important;background:#050b18!important;overflow:hidden!important}
- body.ticket-chat-open .ticket-thread{height:100%!important;min-height:0!important;padding-bottom:env(safe-area-inset-bottom)!important}
- body.ticket-chat-open .ticket-thread-head{flex:0 0 auto;padding:calc(10px + env(safe-area-inset-top)) 13px 12px!important;background:#081a35!important;border-bottom:1px solid rgba(36,239,255,.16)!important}
- body.ticket-chat-open .ticket-thread-toolbar{align-items:center;gap:10px}
- body.ticket-chat-open .ticket-back-btn{display:inline-flex}
- body.ticket-chat-open .ticket-thread-meta{gap:5px;font-size:9px}
- body.ticket-chat-open .ticket-thread-head h3{font-size:16px;margin:8px 0 0}
- body.ticket-chat-open .ticket-owner{margin-top:9px}
- body.ticket-chat-open .ticket-messages{flex:1 1 auto;min-height:0;max-height:none!important;overflow-y:auto!important;padding:14px 12px 18px!important;overscroll-behavior:contain}
- body.ticket-chat-open .ticket-reply{flex:0 0 auto;padding:10px 11px calc(10px + env(safe-area-inset-bottom))!important;background:#081a35!important;border-top:1px solid rgba(36,239,255,.16)!important}
- body.ticket-chat-open .ticket-reply textarea{max-height:110px}
-}
+body.ticket-chat-open{overflow:hidden!important}
+body.ticket-chat-open .support-page{position:fixed!important;inset:0!important;width:100vw!important;max-width:none!important;margin:0!important;padding:0!important;z-index:1000!important;overflow:hidden!important;background:#050b18!important}
+body.ticket-chat-open .support-page>.hero,body.ticket-chat-open .support-page>.priority{display:none!important}
+body.ticket-chat-open .ticket-app{position:static!important;width:100%!important;height:100%!important;min-height:100dvh!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+body.ticket-chat-open .ticket-top,body.ticket-chat-open #ticketAlert,body.ticket-chat-open .ticket-sidebar{display:none!important}
+body.ticket-chat-open .ticket-workspace{display:block!important;position:static!important;width:100%!important;height:100%!important;min-height:0!important}
+body.ticket-chat-open .ticket-detail{display:block!important;position:fixed!important;inset:0!important;z-index:1001!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#050b18!important;overflow:hidden!important}
+body.ticket-chat-open .ticket-thread{display:flex!important;width:100%!important;height:100%!important;min-height:0!important;padding-bottom:env(safe-area-inset-bottom)!important}
+body.ticket-chat-open .ticket-thread-head{flex:0 0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 12px!important;background:#081a35!important;border-bottom:1px solid rgba(36,239,255,.2)!important}
+body.ticket-chat-open .ticket-thread-head h3{font-size:17px!important;margin:8px 0 0!important}
+body.ticket-chat-open .ticket-messages{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;padding:18px!important;overscroll-behavior:contain}
+body.ticket-chat-open .ticket-reply{flex:0 0 auto!important;padding:12px 14px calc(12px + env(safe-area-inset-bottom))!important;background:#081a35!important;border-top:1px solid rgba(36,239,255,.2)!important}
+body.ticket-chat-open .ticket-message{max-width:min(78%,720px)!important}
+@media(max-width:620px){body.ticket-chat-open .mobile-nav{display:none!important}}
 @media(prefers-reduced-motion:reduce){.ticket-back-btn{transition:none!important}}
 </style>
 
