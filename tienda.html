@@ -774,6 +774,15 @@
 }
 
 
+/* Banners gráficos oficiales del carrusel de Tienda */
+.store .store-banner{padding:0!important;touch-action:pan-y}
+.store .store-splash-slides{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:1!important}
+.store .store-splash-slide{display:block!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;filter:none!important}
+.store .store-splash-slide img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;-webkit-user-drag:none;user-select:none}
+.store .store-splash-grid,.store .store-splash-glow,.store .store-splash-device,.store .store-splash-corner{display:none!important}
+.store .store-splash-dots{z-index:5!important}
+@media(prefers-reduced-motion:reduce){.store .store-splash-slide{transition:none!important}}
+
 /* Corte diagonal gaming en las cuatro esquinas del splash */
 .store .store-banner{
   border-radius:0!important;
@@ -789,64 +798,27 @@
 </head>
 <body>
 <main class="store">
-<section class="store-banner" aria-label="Promociones y novedades de Gamers Gold Top-Up">
-  <div class="store-splash-grid" aria-hidden="true"></div>
-  <div class="store-splash-glow store-splash-glow-left" aria-hidden="true"></div>
+<section class="store-banner" aria-label="Promociones de Gamers Gold Top-Up">
   <div class="store-splash-slides" aria-live="polite">
     <div class="store-splash-slide is-active" data-splash-slide="0">
-      <div class="store-splash-eyebrow"><span></span> TU UNIVERSO GAMING</div>
-      <h1><span>GAMERS</span> <strong>GOLD</strong></h1>
-      <div class="store-splash-main">TOP-<b>UP</b></div>
-      <p>Recarga. Juega. Domina.</p>
-      <div class="store-splash-line" aria-hidden="true"></div>
+      <img src="./fuentes/banner_referidos_5_por_ciento.webp" alt="Programa de referidos: gana un 5 por ciento" fetchpriority="high" decoding="async">
     </div>
     <div class="store-splash-slide" data-splash-slide="1">
-      <div class="store-splash-eyebrow"><span></span> POTENCIA TU PARTIDA</div>
-      <h1><span>TU JUEGO</span></h1>
-      <div class="store-splash-main">TU <b>VICTORIA</b></div>
-      <p>Prepara tu próxima aventura.</p>
-      <div class="store-splash-line" aria-hidden="true"></div>
+      <img src="./fuentes/banner_programa_revendedor.webp" alt="Programa de revendedor de Gamers Gold Top-Up" loading="lazy" decoding="async">
     </div>
     <div class="store-splash-slide" data-splash-slide="2">
-      <div class="store-splash-eyebrow"><span></span> TODO EN UN SOLO LUGAR</div>
-      <h1><span>GIFT</span> <strong>CARDS</strong></h1>
-      <div class="store-splash-main">MÁS <b>OPCIONES</b></div>
-      <p>Encuentra lo que buscas.</p>
-      <div class="store-splash-line" aria-hidden="true"></div>
+      <img src="./fuentes/banner_gift_cards.webp" alt="Gift Cards disponibles en Gamers Gold Top-Up" loading="lazy" decoding="async">
     </div>
     <div class="store-splash-slide" data-splash-slide="3">
-      <div class="store-splash-eyebrow"><span></span> LISTO PARA EL SIGUIENTE NIVEL</div>
-      <h1><span>VIVE LA</span></h1>
-      <div class="store-splash-main">EXPERIENCIA <b>GAMING</b></div>
-      <p>Gamers Gold Top-Up.</p>
-      <div class="store-splash-line" aria-hidden="true"></div>
+      <img src="./fuentes/recargas_usdt_24_horas.webp" alt="Recargas USDT disponibles las 24 horas" loading="lazy" decoding="async">
     </div>
   </div>
-  <div class="store-splash-device" aria-hidden="true">
-    <div class="store-splash-orbit"></div>
-    <svg viewBox="0 0 260 190">
-      <defs>
-        <linearGradient id="ggPad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#173c68"/><stop offset=".52" stop-color="#07172d"/><stop offset="1" stop-color="#020914"/></linearGradient>
-        <linearGradient id="ggEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24efff"/><stop offset="1" stop-color="#007bff"/></linearGradient>
-      </defs>
-      <path d="M74 43c18-9 94-9 112 0 15 8 23 25 29 54l10 45c3 15-8 25-21 25-8 0-15-4-20-12l-17-25H93l-17 25c-5 8-12 12-20 12-13 0-24-10-21-25l10-45c6-29 14-46 29-54Z" fill="url(#ggPad)" stroke="url(#ggEdge)" stroke-width="3"/>
-      <path d="M93 53h74" stroke="#24efff" stroke-width="2" opacity=".8"/>
-      <path d="M69 82v38m-19-19h38" stroke="#b8faff" stroke-width="8" stroke-linecap="round"/>
-      <circle cx="184" cy="86" r="8" fill="none" stroke="#24efff" stroke-width="4"/><circle cx="203" cy="105" r="8" fill="none" stroke="#24efff" stroke-width="4"/><circle cx="165" cy="105" r="8" fill="none" stroke="#24efff" stroke-width="4"/><circle cx="184" cy="124" r="8" fill="none" stroke="#24efff" stroke-width="4"/>
-      <path d="M111 91h38m-19-19v38" stroke="#07172d" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-      <path d="M111 91h38m-19-19v38" stroke="#24efff" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
-      <rect x="111" y="48" width="38" height="7" rx="3.5" fill="#24efff" opacity=".75"/>
-      <path d="M91 143h78" stroke="#007bff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-    </svg>
-  </div>
-<div class="store-splash-dots" role="group" aria-label="Seleccionar banner">
+  <div class="store-splash-dots" role="group" aria-label="Seleccionar banner">
     <button class="is-active" type="button" aria-label="Mostrar banner 1" aria-pressed="true" data-splash-dot="0"></button>
     <button type="button" aria-label="Mostrar banner 2" aria-pressed="false" data-splash-dot="1"></button>
     <button type="button" aria-label="Mostrar banner 3" aria-pressed="false" data-splash-dot="2"></button>
     <button type="button" aria-label="Mostrar banner 4" aria-pressed="false" data-splash-dot="3"></button>
   </div>
-  <span class="store-splash-corner store-splash-corner-a" aria-hidden="true"></span>
-  <span class="store-splash-corner store-splash-corner-b" aria-hidden="true"></span>
 </section>
 <div class="tabs" role="tablist" aria-label="Categorías de tienda">
 <button class="tab active" type="button" role="tab" aria-selected="true" data-target="games-section">
