@@ -489,6 +489,29 @@ body{
 @media(max-width:620px){.ticket-create-composer{gap:8px!important}.ticket-create-composer .ticket-attach-btn{flex-basis:40px!important;width:40px!important;height:40px!important}.ticket-create-composer .ticket-send-btn{flex-basis:44px!important;width:44px!important;height:44px!important;min-height:44px!important}}
 @media(prefers-reduced-motion:reduce){.ticket-create-composer .ticket-attach-btn,.ticket-create-composer .ticket-send-btn{transition:none!important}}
 </style>
+
+<style id="GG_CUSTOMER_TICKET_FULLSCREEN">
+.ticket-thread-toolbar{display:flex;align-items:center;gap:10px;min-width:0}
+.ticket-back-btn{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:8px 12px;border:1px solid rgba(36,239,255,.35);border-radius:10px;background:#0b2940;color:#24efff;font:800 12px var(--font);cursor:pointer}
+.ticket-back-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.ticket-chat-open{overflow:hidden!important}
+body.ticket-chat-open .support-page{position:fixed!important;inset:0!important;width:100vw!important;max-width:none!important;margin:0!important;padding:0!important;z-index:1000!important;overflow:hidden!important;background:#050b18!important}
+body.ticket-chat-open .support-page>:not(.ticket-app){display:none!important}
+body.ticket-chat-open .ticket-app{position:static!important;width:100%!important;height:100%!important;min-height:100dvh!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#050b18!important;box-shadow:none!important}
+body.ticket-chat-open .ticket-top,body.ticket-chat-open #ticketAlert,body.ticket-chat-open .ticket-tabs,body.ticket-chat-open .ticket-sidebar{display:none!important}
+body.ticket-chat-open .ticket-workspace{display:block!important;position:static!important;width:100%!important;height:100%!important;min-height:0!important}
+body.ticket-chat-open .ticket-detail{display:block!important;position:fixed!important;inset:0!important;z-index:1001!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#050b18!important;overflow:hidden!important}
+body.ticket-chat-open .ticket-thread{display:flex!important;width:100%!important;height:100%!important;min-height:0!important}
+body.ticket-chat-open .ticket-thread-head{flex:0 0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 12px!important;background:#081a35!important;border-bottom:1px solid rgba(36,239,255,.2)!important}
+body.ticket-chat-open .ticket-thread-head h3{margin:8px 0 0!important;font-size:17px!important}
+body.ticket-chat-open .ticket-thread-meta{align-items:center;gap:7px}
+body.ticket-chat-open .ticket-messages{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;padding:18px!important;overscroll-behavior:contain}
+body.ticket-chat-open .ticket-reply{flex:0 0 auto!important;padding:12px 14px calc(12px + env(safe-area-inset-bottom))!important;background:#081a35!important;border-top:1px solid rgba(36,239,255,.2)!important}
+body.ticket-chat-open .ticket-message{max-width:min(78%,720px)!important}
+body.ticket-chat-open .ticket-owner{font-size:11px!important}
+@media(prefers-reduced-motion:reduce){.ticket-back-btn{transition:none!important}}
+</style>
+
 </head>
 <body>
 <main class="support-page">
@@ -637,11 +660,13 @@ function renderTickets(){
   list.querySelectorAll("[data-ticket]").forEach(btn=>btn.addEventListener("click",()=>{const t=state.tickets.find(x=>x.id===btn.dataset.ticket);if(t)openTicket(t)}));
 }
 function renderEmptyDetail(){
+  document.body.classList.remove("ticket-chat-open");
   $("ticketDetail").hidden=true;
   $("ticketDetail").innerHTML="";
   renderTickets();
 }
 async function openTicket(ticket){
+  document.body.classList.add("ticket-chat-open");
   state.activeTicket=ticket;
   $("ticketDetail").hidden=false;
   state.ownerInfo=null;
@@ -664,8 +689,9 @@ function renderThread(){
   const messages=state.messages.map(m=>'<article class="ticket-message '+(m.author_id===state.user.id?"mine":"")+'" data-message-id="'+esc(m.id)+'"><div class="ticket-message-head">'+(m.author_role==="soporte"?"Soporte":"Usuario")+'<time>'+dateText(m.created_at)+'</time></div><p>'+esc(m.message)+'</p></article>').join("");
   const actions=state.isSupport?'<div class="ticket-status-actions"><button type="button" data-status="abierto">Marcar abierto</button><button type="button" data-status="respondido">Marcar respondido</button><button type="button" data-status="cerrado">Cerrar ticket</button></div>':"";
   const reply=t.status==="cerrado"?'<div class="ticket-empty">Este ticket está cerrado. Si necesitas más ayuda, crea uno nuevo.</div>':'<form class="ticket-reply" id="ticketReplyForm"><textarea id="ticketReplyText" maxlength="5000" required placeholder="Escribe tu respuesta…"></textarea><label class="ticket-attach-btn" title="Adjuntar hasta 3 fotos" aria-label="Adjuntar fotos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.4 11.1-8.9 9a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg><input id="ticketReplyPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><button class="ticket-send-btn" type="submit" aria-label="Enviar mensaje" title="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg></button></form>';
-  $("ticketDetail").innerHTML='<div class="ticket-thread"><header class="ticket-thread-head"><div class="ticket-thread-meta"><span class="ticket-code">'+esc(t.ticket_code)+'</span><span>·</span><span>'+esc(t.category)+'</span><span class="ticket-status '+esc(t.status)+'">'+statusLabel(t.status)+'</span></div><h3>'+esc(t.subject)+'</h3>'+ownerHtml+actions+'</header><div class="ticket-messages" id="ticketMessages">'+(messages||'<p class="ticket-empty">Todavía no hay mensajes.</p>')+'</div>'+reply+'</div>';
+  $("ticketDetail").innerHTML='<div class="ticket-thread"><header class="ticket-thread-head"><div class="ticket-thread-toolbar"><button type="button" class="ticket-back-btn" id="ticketBackBtn" aria-label="Volver a mis tickets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/><path d="M9 12h12"/></svg><span>Mis tickets</span></button><div class="ticket-thread-meta"><span class="ticket-code">'+esc(t.ticket_code)+'</span><span>·</span><span>'+esc(t.category)+'</span><span class="ticket-status '+esc(t.status)+'">'+statusLabel(t.status)+'</span></div></div><h3>'+esc(t.subject)+'</h3>'+ownerHtml+actions+'</header><div class="ticket-messages" id="ticketMessages">'+(messages||'<p class="ticket-empty">Todavía no hay mensajes.</p>')+'</div>'+reply+'</div>';
   const box=$("ticketMessages");if(box)box.scrollTop=box.scrollHeight;
+  $("ticketBackBtn")?.addEventListener("click",()=>{state.activeTicket=null;state.messages=[];state.ownerInfo=null;renderEmptyDetail();});
   $("ticketReplyForm")?.addEventListener("submit",sendReply);
   loadMessageAttachments().catch(()=>{});
   $("ticketDetail").querySelectorAll("[data-status]").forEach(btn=>btn.addEventListener("click",()=>changeStatus(btn.dataset.status)));
