@@ -436,6 +436,15 @@ body{
   }
 }
 </style>
+
+<style id="gg-support-ticket-numbers-clean">
+.ticket-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;max-height:none!important;overflow:visible!important;padding:0!important}
+.ticket-item.ticket-number-only{display:grid!important;place-items:center!important;min-height:62px!important;padding:8px!important;border:1px solid rgba(0,198,255,.25)!important;border-radius:12px!important;background:#081a35!important;color:#f5f4f1!important;font:800 20px var(--font)!important;text-align:center!important;transition:border-color .2s,background .2s,transform .2s!important}
+.ticket-item.ticket-number-only:hover,.ticket-item.ticket-number-only.active{border-color:#00c6ff!important;background:linear-gradient(145deg,#007bff30,#00c6ff1c)!important;color:#24efff!important;transform:translateY(-1px)!important}
+@media(max-width:420px){.ticket-list{gap:7px!important}.ticket-item.ticket-number-only{min-height:56px!important;font-size:18px!important}}
+@media(prefers-reduced-motion:reduce){.ticket-item.ticket-number-only{transition:none!important}}
+</style>
+
 </head>
 <body>
 <main class="support-page">
@@ -521,7 +530,7 @@ async function init(){
   $("ticketLogin").hidden=true;
   $("ticketWorkspace").hidden=false;
   $("ticketTabs").hidden=false;
-  setTicketView("mine");
+  setTicketView("new");
   await loadTickets();
 }
 async function loadTickets(){
@@ -538,7 +547,7 @@ async function loadTickets(){
 function renderTickets(){
   const list=$("ticketList");
   if(!state.tickets.length){list.innerHTML='<p class="ticket-empty">'+(state.isSupport?"Todavía no hay tickets.":"Aún no has creado ningún ticket.")+'</p>';return;}
-  list.innerHTML=state.tickets.map((t,index)=>'<button type="button" class="ticket-item '+(state.activeTicket?.id===t.id?"active":"")+'" data-ticket="'+esc(t.id)+'"><span class="ticket-number">'+(index+1)+'</span><strong>'+esc(t.subject)+'</strong></button>').join("");
+  list.innerHTML=state.tickets.map((t,index)=>'<button type="button" class="ticket-item ticket-number-only '+(state.activeTicket?.id===t.id?"active":"")+'" data-ticket="'+esc(t.id)+'" aria-label="Abrir ticket '+(index+1)+': '+esc(t.subject)+'">'+(index+1)+'</button>').join("");
   list.querySelectorAll("[data-ticket]").forEach(btn=>btn.addEventListener("click",()=>{const t=state.tickets.find(x=>x.id===btn.dataset.ticket);if(t)openTicket(t)}));
 }
 function renderEmptyDetail(){
