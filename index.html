@@ -871,35 +871,38 @@ if ("serviceWorker" in navigator) {
 
 </style>
 <style id="completed-topups-style">
-.completed-activity{position:relative;margin:34px auto 48px;padding:clamp(20px,3.5vw,34px);overflow:hidden;border:1px solid rgba(0,198,255,.24);border-radius:22px;background:radial-gradient(ellipse at 95% 0%,rgba(0,123,255,.16),transparent 42%),linear-gradient(145deg,#081a35 0%,#050b18 76%);box-shadow:0 18px 48px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.035)}
-.completed-activity:before{content:"";position:absolute;top:0;left:7%;right:7%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,198,255,.55),transparent)}
-.activity-heading{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.activity-kicker{display:flex;align-items:center;gap:9px;color:#00c6ff;font:800 10px var(--font);letter-spacing:1.8px}
-.activity-live-dot{width:8px;height:8px;border-radius:50%;background:#35d58a;box-shadow:0 0 0 4px rgba(53,213,138,.12),0 0 12px rgba(53,213,138,.7);animation:activity-pulse 2s ease-in-out infinite}
-@keyframes activity-pulse{50%{box-shadow:0 0 0 7px rgba(53,213,138,0),0 0 16px rgba(53,213,138,.9)}}
-.activity-heading h2{margin:9px 0 5px;font:900 clamp(27px,4vw,42px)/.98 var(--display);letter-spacing:.2px}
-.activity-heading h2 em{color:#00c6ff;font-style:normal}
-.activity-heading-copy>p{margin:8px 0 0;color:#92949c;font-size:12px;line-height:1.5}
-.activity-total{min-width:108px;padding:13px 17px;text-align:center;border:1px solid rgba(0,198,255,.26);border-radius:15px;background:rgba(0,198,255,.055)}
-.activity-total strong{display:block;color:#f5f4f1;font:900 30px/1 var(--display);font-variant-numeric:tabular-nums}
-.activity-total span{display:block;margin-top:6px;color:#92949c;font-size:8px;font-weight:800;letter-spacing:1.25px}
-.activity-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px;padding:11px 13px;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);color:#92949c;font-size:10px;font-weight:700;letter-spacing:.8px}
-.activity-summary>span:first-child{color:#00c6ff}
-.activity-summary strong{margin-left:5px;color:#f5f4f1;font-size:12px;font-variant-numeric:tabular-nums}
-.activity-summary-note{font-weight:500;letter-spacing:0}
-.activity-orders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.activity-order{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:13px 14px;border:1px solid rgba(255,255,255,.07);border-radius:13px;background:rgba(255,255,255,.025)}
-.activity-order-main{display:flex;align-items:center;gap:11px;min-width:0}
-.activity-order-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border:1px solid rgba(0,198,255,.2);border-radius:11px;background:rgba(0,198,255,.07);color:#00c6ff;font:800 16px var(--display)}
+/* Tarjeta de actividad: composición fiel a la referencia visual */
+.completed-activity{position:relative;width:min(100% - 32px,680px);margin:30px auto 38px;padding:26px 26px 20px;overflow:hidden;border:1px solid #e3e8ef;border-radius:28px;background:linear-gradient(145deg,#fff 0%,#f8fbff 100%);color:#101827;box-shadow:0 14px 36px rgba(3,17,39,.16)}
+.activity-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.activity-heading-copy{min-width:0}
+.activity-kicker{display:inline-flex;align-items:center;gap:9px;padding:7px 13px;border:1px solid #c8f1dc;border-radius:999px;background:#eafaf1;color:#35b879;font:800 12px var(--font);letter-spacing:1.15px}
+.activity-live-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#48cf88;box-shadow:0 0 0 5px rgba(72,207,136,.14);animation:activity-pulse 2s ease-in-out infinite}
+@keyframes activity-pulse{50%{box-shadow:0 0 0 8px rgba(72,207,136,0),0 0 12px rgba(72,207,136,.5)}}
+.activity-heading h2{display:none}
+.activity-heading-copy>p{margin:9px 0 0;color:#687386;font-size:12px;line-height:1.45}
+.activity-today{flex:0 0 auto;padding:10px 15px;border-radius:999px;background:#e8f9ef;color:#26985f;font-size:13px;font-weight:800;white-space:nowrap}
+.activity-total-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin:0 0 21px}
+.activity-total-line strong{color:#101827;font:900 clamp(42px,8vw,58px)/.95 var(--display);letter-spacing:-1.2px;font-variant-numeric:tabular-nums}
+.activity-total-line span{color:#5c6471;font-size:clamp(14px,2.8vw,19px);font-weight:500}
+.activity-summary{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:13px 17px;border:1px solid #c9dcf7;border-radius:999px;background:#edf4ff;color:#2453a4;font-size:clamp(12px,2.5vw,16px);font-weight:700;line-height:1.4}
+.activity-summary svg{width:20px;height:20px;flex:0 0 20px;stroke:#3975c9;fill:none;stroke-width:2}
+.activity-orders{display:grid;grid-template-columns:1fr;gap:9px}
+.activity-order{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:10px 13px;border:1px solid #dce3ed;border-radius:21px;background:#f2f5fb}
+.activity-order-main{display:flex;align-items:center;gap:12px;min-width:0}
+.activity-order-icon{display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;overflow:hidden;border-radius:15px;background:#e4ebf6;color:#315e9e;font:800 22px var(--display)}
+.activity-order-icon img{display:block;width:100%;height:100%;object-fit:cover}
 .activity-order-copy{min-width:0}
-.activity-order-game{display:block;overflow:hidden;color:#f5f4f1;font-size:10px;font-weight:800;letter-spacing:.55px;text-overflow:ellipsis;white-space:nowrap}
-.activity-order-product{display:block;overflow:hidden;margin-top:4px;color:#92949c;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
-.activity-order-state{flex:0 0 auto;text-align:right}
-.activity-order-state strong{display:block;color:#35d58a;font-size:8px;letter-spacing:.8px}
-.activity-order-state time{display:block;margin-top:5px;color:#777f8d;font-size:9px}
-.activity-empty{grid-column:1/-1;margin:0;padding:23px 14px;text-align:center;border:1px dashed rgba(0,198,255,.2);border-radius:13px;color:#92949c;font-size:12px;line-height:1.6}
-.activity-foot{display:flex;justify-content:space-between;gap:12px;margin-top:16px;color:#737d8c;font-size:9px}
-@media(max-width:620px){.completed-activity{margin:24px 4% 34px;padding:20px 15px;border-radius:18px}.activity-heading{align-items:flex-start;gap:10px}.activity-heading h2{font-size:30px}.activity-heading-copy>p{max-width:220px;font-size:11px}.activity-total{min-width:78px;padding:11px 9px;border-radius:12px}.activity-total strong{font-size:25px}.activity-total span{font-size:7px;letter-spacing:.8px}.activity-summary{margin:17px 0 10px;font-size:9px}.activity-orders{grid-template-columns:1fr;gap:8px}.activity-order{padding:11px}.activity-foot{font-size:8px;line-height:1.4}.activity-foot span:last-child{text-align:right}}
+.activity-order-product{display:block;overflow:hidden;color:#151b27;font-size:clamp(14px,2.8vw,18px);font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+.activity-order-game{display:block;overflow:hidden;margin-top:4px;color:#6d7788;font-size:clamp(12px,2.5vw,15px);font-weight:500;text-overflow:ellipsis;white-space:nowrap}
+.activity-order-state{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.activity-order-state strong{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:999px;background:#4bd58b;color:#073b25;font-size:clamp(11px,2.3vw,14px);font-weight:800;white-space:nowrap}
+.activity-order-state time{color:#778195;font-size:11px}
+.activity-empty{margin:0;padding:17px 14px;text-align:center;border:1px dashed #c8d5e8;border-radius:18px;background:#f6f9fd;color:#697588;font-size:12px;line-height:1.6}
+.activity-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px;color:#5f6878}
+.activity-foot span{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;font-size:clamp(10px,2vw,13px);font-weight:600;white-space:nowrap}
+.activity-foot svg{width:19px;height:19px;flex:0 0 19px;stroke:#4d8bd5;fill:none;stroke-width:2}
+@media(max-width:620px){.completed-activity{width:calc(100% - 20px);margin:20px auto 28px;padding:18px 14px 16px;border-radius:23px}.activity-heading{margin-bottom:15px}.activity-kicker{padding:6px 11px;font-size:10px}.activity-heading-copy>p{font-size:10px}.activity-today{padding:9px 11px;font-size:11px}.activity-total-line{gap:8px;margin-bottom:17px}.activity-total-line strong{font-size:clamp(40px,12vw,53px)}.activity-total-line span{font-size:14px}.activity-summary{gap:9px;padding:11px 13px;margin-bottom:14px;border-radius:20px;font-size:12px}.activity-order{padding:9px;border-radius:18px;gap:7px}.activity-order-main{gap:9px}.activity-order-icon{flex-basis:51px;width:51px;height:51px;border-radius:13px}.activity-order-state strong{padding:8px 10px;font-size:10px}.activity-order-state time{font-size:9px}.activity-foot{gap:4px;margin-top:15px}.activity-foot span{gap:4px;font-size:9px}.activity-foot svg{width:16px;height:16px;flex-basis:16px}}
+@media(max-width:370px){.activity-heading{align-items:flex-start}.activity-today{font-size:10px;padding:8px}.activity-foot span{white-space:normal;text-align:center;line-height:1.25}.activity-order-state strong{font-size:9px;padding:7px 8px}}
 @media(prefers-reduced-motion:reduce){.activity-live-dot{animation:none!important}}
 </style>
 </head>
@@ -931,26 +934,29 @@ if ("serviceWorker" in navigator) {
 <div class="hero-art"><div class="grid-bg"></div><div class="ring ring1"></div><div class="ring ring2"></div><img class="hero-character" src="fuentes/grok_1795571351069.webp" alt="Personaje gamer futurista" loading="eager" fetchpriority="high" decoding="sync"><span class="float f1">⚡ FAST ACCESS</span><span class="float f2">NEXT GEN STORE</span><span class="art-label">POWER UP <b>01 / 04</b></span></div><div class="scroll">— DESLIZA PARA EXPLORAR</div></section>
 <div class="ticker"><span>RECARGAS GAMING　✳　EXPERIENCIA GLOBAL　✳　ENERGÍA PARA TU JUEGO　✳　RECARGAS GAMING　✳　</span></div><section class="mobile-features" aria-label="Ventajas principales"><article><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M24 3 42 10v12c0 11.2-7.2 19.4-18 24C13.2 41.4 6 33.2 6 22V10L24 3Z"/><path d="m15 24 6 6 13-14" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Pagos con<br>USDT</b></article><article><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M27.7 2 8 27.3h13.1L18.8 46 40 18.8H26.2L27.7 2Z"/></svg><b>Precios<br>competitivos</b></article><article><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M39.9 3.4C29.1 4.1 18.8 9.8 13.2 19.1l-3.1 5.1 8.1 1.6 4.2 8.1 5.1-3.1C36.8 25.2 42.5 14.9 43.2 4.1c0-.5-.4-.8-.9-.7l-2.4 0Z"/><circle cx="31.4" cy="14.5" r="4.2" fill="#081a35"/><path fill="currentColor" d="m13.2 27.1-7.6 2.2-2.2 7.6 10.8-2.1 4.1-4.1-5.1-3.6Zm11.1 8.2-2.2 7.6-7.6 2.2 2.1-10.8 4.1-4.1 3.6 5.1Z"/><path fill="currentColor" d="m8.8 19.2-5.2-1.1 4.1 8.1 3.4-3.4-2.3-3.6Zm19.9 19.9 1.1 5.2-8.1-4.1 3.4-3.4 3.6 2.3Z"/></svg><b>API para<br>revendedores</b></article><article><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M8 24v-3C8 11.6 15.2 5 24 5s16 6.6 16 16v3h-5v-3c0-6-4.9-11-11-11S13 15 13 21v3H8Z"/><path fill="currentColor" d="M5 22h7v15H5c-2.2 0-4-1.8-4-4v-7c0-2.2 1.8-4 4-4Zm31 0h7c2.2 0 4 1.8 4 4v7c0 2.2-1.8 4-4 4h-7V22Z"/><path d="M40 36c-1.8 5.1-6.8 8-13 8h-3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect x="20" y="41" width="8" height="5" rx="2.5" fill="currentColor"/></svg><b>Soporte<br>24/7</b></article></section>
 <section class="usdt-banner" id="usdt"><div class="usdt-coin"><img src="https://tether.to/images/logoCircle.svg" alt="Símbolo oficial de Tether USDT" width="48" height="48" loading="eager" decoding="async"></div><div><strong>Solo USDT</strong><span>Rápido, seguro y global</span></div><a href="comprar-usdt.html">Recargar ahora <b>→</b></a></section>
-<section class="completed-activity wrap" id="recargas-completadas" aria-labelledby="completed-activity-title">
+<section class="completed-activity" id="recargas-completadas" aria-label="Actividad de recargas entregadas">
   <div class="activity-heading">
     <div class="activity-heading-copy">
-      <div class="activity-kicker"><span class="activity-live-dot" aria-hidden="true"></span> ACTIVIDAD EN VIVO</div>
-      <h2 id="completed-activity-title">RECARGAS <em>ENTREGADAS</em></h2>
-      <p>Pedidos completados en toda la web, visibles para todos.</p>
+      <div class="activity-kicker"><span class="activity-live-dot" aria-hidden="true"></span> EN VIVO</div>
     </div>
-    <div class="activity-total" aria-label="Total de recargas completadas">
-      <strong id="completed-topups-total">—</strong>
-      <span>COMPLETADAS</span>
-    </div>
+    <div class="activity-today"><span id="completed-topups-today">—</span> hoy</div>
+  </div>
+  <div class="activity-total-line" aria-label="Total de recargas entregadas">
+    <strong id="completed-topups-total">—</strong>
+    <span>recargas entregadas</span>
   </div>
   <div class="activity-summary">
-    <span>HOY <strong id="completed-topups-today">—</strong></span>
-    <span class="activity-summary-note">Solo pedidos completados</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 14.7 8.5 21 9.4l-4.5 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L3 9.4l6.3-.9L12 3Z"/><path d="m9.5 12 1.7 1.7 3.6-3.8"/></svg>
+    <span id="completed-topups-message">Cada recarga entregada cuenta. Gracias por confiar.</span>
   </div>
   <div class="activity-orders" id="completed-topups-list" aria-live="polite" aria-busy="true">
-    <p class="activity-empty">Cargando actividad real de la tienda…</p>
+    <p class="activity-empty">Cargando las últimas recargas entregadas…</p>
   </div>
-  <div class="activity-foot"><span>Actualización automática</span><span>Datos reales · Sin información personal</span></div>
+  <div class="activity-foot" aria-label="Ventajas del servicio">
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-13h-7l0-7Z"/></svg>Llega en ~10 s</span>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v5c0 5-3.4 8-8 10-4.6-2-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Pago seguro</span>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>24 horas</span>
+  </div>
 </section>
 <section class="catalog wrap" id="catalogo"><div class="section-head"><div><div class="eyebrow"><i></i> ELIGE TU PARTIDA</div><h2><span class="desktop-catalog-title">UN MUNDO DE<br><em>POSIBILIDADES.</em></span><span class="mobile-catalog-title"><svg viewBox="0 0 80 56" aria-hidden="true"><path fill="#00b8ff" d="M18.5 6h43c7.2 0 11.8 4.5 13.7 12.1l3.4 13.8c2.2 9-6.5 15.3-14.2 10.1L51.5 32H28.5L15.8 42C8.1 47.2-.6 38.9 1.6 29.9L5 18.1C6.9 10.5 11.3 6 18.5 6Z"/><path d="M18 15v18M9 24h18" fill="none" stroke="#090909" stroke-width="5.5" stroke-linecap="round"/><circle cx="54" cy="16.5" r="3.5" fill="#090909"/><circle cx="64.5" cy="24.5" r="3.5" fill="#090909"/><circle cx="44" cy="24.5" r="3.5" fill="#090909"/><circle cx="54" cy="32.5" r="3.5" fill="#090909"/></svg><span>Nuestros Juegos<small>Recargas instantáneas para tus juegos favoritos</small></span></span></h2></div><a class="see-all" href="tienda.html">Ver todos <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></b></a><p>Todo lo que necesitas para seguir jugando.<br>Encuentra tu juego y prepárate para el siguiente nivel.</p></div><div class="filters"><button class="active" data-filter="all">Todos <small>06</small></button><button data-filter="mobile">Móvil</button><button data-filter="cards">Gift cards</button><button data-filter="console">PC & Consola</button></div>
 <div class="games-showcase">
@@ -1245,19 +1251,29 @@ supabase.auth.onAuthStateChange((_event, nextSession) => {
     const days = Math.floor(hours / 24);
     return "Hace " + days + (days === 1 ? " día" : " días");
   };
+  const gameImages = {
+    "free-fire":"fuentes/free_fire.webp","mobile-legends":"fuentes/grok_1795312374293.webp",
+    "mobile legends":"fuentes/grok_1795312374293.webp","pubg-mobile":"fuentes/grok_1795312370899.webp",
+    "genshin-impact":"fuentes/genshin_impact.webp","honor-of-kings":"fuentes/honor_of_kings.webp",
+    "arena-breakout":"fuentes/arena_breakout.webp","blood-strike":"fuentes/blood_strike.webp",
+    "call-of-duty-mobile":"fuentes/call_of_duty.webp"
+  };
   const renderOrders = orders => {
     if (!orders.length) {
-      listNode.innerHTML = '<p class="activity-empty">Todavía no hay recargas completadas para mostrar. Cuando se entregue la primera, aparecerá aquí automáticamente.</p>';
+      listNode.innerHTML = '<p class="activity-empty">Todavía no hay recargas entregadas para mostrar. Cuando se complete la primera, aparecerá aquí automáticamente.</p>';
       return;
     }
-    listNode.innerHTML = orders.map(order => {
-      const gameKey = String(order.game || "").toLowerCase();
-      const game = gameNames[gameKey] || gameKey.replace(/[-_]/g," ").toUpperCase() || "RECARGA";
-      const product = escapeText(order.productName || "Producto digital");
-      const initial = escapeText(game.charAt(0) || "G");
-      const deliveredAt = escapeText(order.deliveredAt || "");
-      return '<article class="activity-order"><div class="activity-order-main"><span class="activity-order-icon" aria-hidden="true">' + initial + '</span><div class="activity-order-copy"><strong class="activity-order-game">' + escapeText(game) + '</strong><span class="activity-order-product">' + product + '</span></div></div><div class="activity-order-state"><strong>✓ ENTREGADA</strong><time datetime="' + deliveredAt + '">' + escapeText(relativeTime(order.deliveredAt)) + '</time></div></article>';
-    }).join("");
+    const order = orders[0];
+    const gameKey = String(order.game || "").toLowerCase();
+    const game = gameNames[gameKey] || gameKey.replace(/[-_]/g," ").toUpperCase() || "RECARGA";
+    const product = escapeText(order.productName || "Producto digital");
+    const initial = escapeText(game.charAt(0) || "G");
+    const deliveredAt = escapeText(order.deliveredAt || "");
+    const imageSrc = gameImages[gameKey];
+    const image = imageSrc
+      ? '<img src="' + imageSrc + '" alt="" loading="lazy" decoding="async">'
+      : initial;
+    listNode.innerHTML = '<article class="activity-order"><div class="activity-order-main"><span class="activity-order-icon" aria-hidden="true">' + image + '</span><div class="activity-order-copy"><strong class="activity-order-product">' + product + '</strong><span class="activity-order-game">' + escapeText(game) + ' · ' + escapeText(relativeTime(order.deliveredAt)) + '</span></div></div><div class="activity-order-state"><strong><span aria-hidden="true">✓</span> Entregada</strong></div></article>';
   };
   async function refreshActivity() {
     try {
