@@ -156,6 +156,7 @@
 .ticket-create input,.ticket-create select,.ticket-create textarea{display:block;width:100%;margin-top:6px;border:1px solid #363943;border-radius:9px;padding:11px;background:#0b0d12;color:#f5f5f5;font:12px var(--font);outline:none}
 .ticket-create select{color-scheme:dark}.ticket-create textarea{resize:vertical;line-height:1.5}
 .ticket-submit{margin-top:4px}
+#ticketTabs[hidden],#ticketWorkspace[hidden],#ticketCreateForm[hidden]{display:none!important}
 .ticket-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px;padding:4px;border:1px solid rgba(0,198,255,.22);border-radius:13px;background:#081a35}
 .ticket-tab{min-height:44px;border:1px solid transparent;border-radius:9px;background:transparent;color:#92949c;font:800 13px var(--font);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .ticket-tab.active{border-color:rgba(0,198,255,.42);background:linear-gradient(110deg,#007bff33,#00c6ff24);color:#24efff;box-shadow:0 0 16px #00c6ff18}
@@ -601,8 +602,8 @@ async function createTicket(event){
     if(error)throw error;
     const {error:messageError}=await supabase.from("support_messages").insert({ticket_id:ticket.id,author_id:state.user.id,message});
     if(messageError)throw messageError;
-    $("ticketCreateForm").hidden=true;
     event.currentTarget.reset();
+    setTicketView("mine");
     state.activeTicket=ticket;
     alertBox("Ticket "+ticket.ticket_code+" creado correctamente.",true);
     await loadTickets();
