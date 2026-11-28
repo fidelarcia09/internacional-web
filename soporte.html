@@ -602,7 +602,8 @@ async function changeStatus(status){
 }
 async function createTicket(event){
   event.preventDefault();
-  const button=event.currentTarget.querySelector('button[type="submit"]');
+  const form=event.currentTarget;
+  const button=form.querySelector('button[type="submit"]');
   const subject=$("ticketSubject").value.trim(),category=$("ticketCategory").value,message=$("ticketFirstMessage").value.trim();
   if(!subject||!message)return;
   button.disabled=true;
@@ -611,7 +612,7 @@ async function createTicket(event){
     if(error)throw error;
     const {error:messageError}=await supabase.from("support_messages").insert({ticket_id:ticket.id,author_id:state.user.id,message});
     if(messageError)throw messageError;
-    event.currentTarget.reset();
+    form.reset();
     setTicketView("mine");
     state.activeTicket=ticket;
     alertBox("Ticket "+ticket.ticket_code+" creado correctamente.",true);
