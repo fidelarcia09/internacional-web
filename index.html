@@ -120,7 +120,7 @@
  .usdt-banner{position:relative;isolation:isolate;min-height:112px;gap:12px;margin:10px 3% 20px;padding:12px 14px;border:1.5px solid #00b8ff;border-radius:19px;background:linear-gradient(105deg,#001d24 0%,#090909 48%,#001921 100%);box-shadow:0 0 13px #00c6ff44,inset 0 0 18px #00c6ff18;overflow:hidden}
  .usdt-banner:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(135deg,transparent 0 9%,#00b5ff 9.3%,transparent 10.2% 88%,#00b5ff 89%,transparent 90%);opacity:.85}
  .usdt-coin{flex:0 0 70px;width:70px;height:70px;background:#00a98b;color:#fff;box-shadow:0 0 0 5px #00a98b20;font-size:0}
- .usdt-coin svg{width:43px;height:43px;fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+ .usdt-coin img{display:block;width:43px;height:43px;object-fit:contain}
  .usdt-banner>div:nth-child(2){gap:3px}
  .usdt-banner strong{font:italic 900 23px/1 var(--display);letter-spacing:-.5px}
  .usdt-banner span{font-size:11px;line-height:1.15}
@@ -170,7 +170,7 @@
  .game:after{border-radius:13px}
  .usdt-banner{min-height:76px;gap:9px;margin:8px 3% 13px;padding:8px 10px;border-radius:14px;box-shadow:0 0 9px #00c6ff33,inset 0 0 12px #00c6ff12}
  .usdt-coin{flex-basis:46px;width:46px;height:46px;box-shadow:0 0 0 3px #00a98b20}
- .usdt-coin svg{width:30px;height:30px;stroke-width:3}
+ .usdt-coin img{width:30px;height:30px}
  .usdt-banner>div:nth-child(2){gap:2px}
  .usdt-banner strong{font-size:18px;letter-spacing:-.3px}
  .usdt-banner span{font-size:8px}
@@ -912,7 +912,7 @@ if ("serviceWorker" in navigator) {
 <article class="game" aria-hidden="true" inert data-category="mobile"><div class="art blood"><img src="fuentes/blood_strike.webp" alt="BLOOD STRIKE" loading="eager" fetchpriority="high" decoding="async"><i>07</i></div><div class="game-info"><div><h3>BLOOD STRIKE</h3><p>Oro · Recargas</p></div><a href="blood-strike.html" aria-label="Ver BLOOD STRIKE">↗</a></div></article>
 <article class="game" aria-hidden="true" inert data-category="mobile"><div class="art cod"><img src="fuentes/call_of_duty.webp" alt="CALL OF DUTY MOBILE" loading="eager" fetchpriority="high" decoding="async"><i>08</i></div><div class="game-info"><div><h3>CALL OF DUTY MOBILE</h3><p>CP · Recargas</p></div><a href="call-of-duty-mobile.html" aria-label="Ver CALL OF DUTY MOBILE">↗</a></div></article></div></div></div>
 </div></div></section>
-<section class="usdt-banner" id="usdt"><div class="usdt-coin"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 8h30M24 8v32M14 15h20M10 17c0 4 6.3 7 14 7s14-3 14-7M10 17v5c0 4 6.3 7 14 7s14-3 14-7v-5" /></svg></div><div><strong>Solo USDT</strong><span>Rápido, seguro y global</span></div><a href="comprar-usdt.html">Recargar ahora <b>→</b></a></section>
+<section class="usdt-banner" id="usdt"><div class="usdt-coin"><img src="https://tether.to/images/logoCircle.svg" alt="Símbolo oficial de Tether USDT" width="48" height="48" loading="eager" decoding="async"></div><div><strong>Solo USDT</strong><span>Rápido, seguro y global</span></div><a href="comprar-usdt.html">Recargar ahora <b>→</b></a></section>
 <section class="benefits wrap" id="ventajas"><div><div class="eyebrow"><i></i> POR QUÉ ELEGIRNOS</div><h2>MENOS VUELTAS.<br><em>MÁS JUEGO.</em></h2><p>Una plataforma pensada para que recargar sea tan sencillo como entrar a tu juego favorito.</p></div><div class="benefit-list"><article><b>↯</b><div><h3>UNA EXPERIENCIA ÁGIL</h3><p>Un proceso claro, directo y fácil de seguir desde cualquier dispositivo.</p></div><small>01</small></article><article><b>◎</b><div><h3>DISEÑADO PARA EL MUNDO</h3><p>Una tienda digital con visión internacional y catálogo en expansión.</p></div><small>02</small></article><article><b>⌘</b><div><h3>LISTOS PARA CRECER</h3><p>Una base preparada para futuras integraciones y herramientas para partners.</p></div><small>03</small></article></div></section>
 <section class="partners" id="partners"><div><div class="eyebrow"><i></i> IW PARTNER NETWORK</div><h2>¿TIENES UNA<br><em>COMUNIDAD?</em></h2><p>Estamos preparando herramientas para revendedores y partners que quieran conectar con nuestro ecosistema gaming.</p><a class="primary" href="mailto:partners@example.com?subject=IW%20Partner%20Network">QUIERO SABER MÁS ↗</a><small>Programa y API en fase de planificación. Próximamente.</small></div><div class="code"><header><span>● ● ●</span> partner-api.preview <b>PREVIEW</b></header><pre><i>// Internacional Web · API preview</i>
 <span>const</span> partner = {
