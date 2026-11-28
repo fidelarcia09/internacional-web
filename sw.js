@@ -1,4 +1,4 @@
-const CACHE_NAME = "internacional-web-home-image-v17";
+const CACHE_NAME = "internacional-web-home-image-v18";
 const IMAGE_PATHS = [
   "fuentes/personaje_gamer_cuadrado.webp",
   "fuentes/grok_1795571351069.webp",
@@ -12,7 +12,11 @@ const IMAGE_PATHS = [
   "fuentes/call_of_duty.webp",
   "fuentes/genshin_impact.webp",
   "fuentes/grok_1795312374293.webp",
-  "fuentes/grok_1795312370899.webp"
+  "fuentes/grok_1795312370899.webp",
+  "fuentes/banner_referidos_5_por_ciento.webp",
+  "fuentes/banner_programa_revendedor.webp",
+  "fuentes/banner_gift_cards.webp",
+  "fuentes/recargas_usdt_24_horas.webp"
 ];
 
 self.addEventListener("install", (event) => {
