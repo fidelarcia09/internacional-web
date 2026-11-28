@@ -721,23 +721,95 @@
  .store .store-banner,.store .store-splash-device{animation:none!important;transition:none!important}
 }
 
+
+/* Carrusel del splash: cuatro mensajes, avance automático cada 3 segundos */
+.store .store-splash-slides{position:relative;z-index:2;width:min(70%,650px);height:100%;min-width:0}
+.store .store-splash-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .45s ease,transform .45s ease,visibility .45s}
+.store .store-splash-slide.is-active{opacity:1;visibility:visible;transform:translateX(0)}
+.store .store-splash-eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 9px;color:#a9faff;
+  font-size:clamp(9px,1.2vw,12px);font-weight:800;letter-spacing:.24em}
+.store .store-splash-eyebrow span{width:7px;height:7px;border-radius:50%;background:#24efff;box-shadow:0 0 12px #24efff}
+.store .store-splash-slide h1{margin:0;color:#f5f4f1;font-size:clamp(25px,5vw,53px);font-weight:950;
+  letter-spacing:-.055em;line-height:.98;text-shadow:0 3px 18px rgba(0,0,0,.4);white-space:nowrap}
+.store .store-splash-slide h1 strong{color:#24efff;font-weight:950}
+.store .store-splash-main{margin-top:2px;color:#24efff;font-size:clamp(38px,7.4vw,79px);font-weight:1000;
+  font-style:italic;letter-spacing:-.065em;line-height:.98;text-shadow:0 0 24px rgba(0,198,255,.35);white-space:nowrap}
+.store .store-splash-main b{color:#f5f4f1}
+.store .store-splash-slide p{margin:11px 0 0;color:#c5d5e7;font-size:clamp(10px,1.5vw,14px);font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.store .store-splash-line{width:clamp(100px,24vw,260px);height:2px;margin-top:15px;
+  background:linear-gradient(90deg,#24efff,rgba(0,123,255,.15),transparent);box-shadow:0 0 10px rgba(36,239,255,.45)}
+.store .store-splash-dots{position:absolute;z-index:4;left:clamp(18px,4vw,42px);bottom:13px;display:flex;align-items:center;gap:8px}
+.store .store-splash-dots button{display:block;width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#64748b;
+  opacity:.75;cursor:pointer;transition:width .25s ease,background .25s ease,opacity .25s ease,box-shadow .25s ease}
+.store .store-splash-dots button.is-active{width:23px;border-radius:8px;background:#24efff;opacity:1;box-shadow:0 0 10px rgba(36,239,255,.65)}
+.store .store-splash-device{position:absolute;z-index:1;right:clamp(12px,5vw,62px);top:50%;width:clamp(145px,29vw,310px);
+  transform:translateY(-50%) rotate(-7deg);filter:drop-shadow(0 0 17px rgba(0,198,255,.3))}
+.store .store-splash-device svg{display:block;width:100%;height:auto;overflow:visible}
+.store .store-splash-orbit{position:absolute;inset:13% -8%;border:2px solid rgba(36,239,255,.45);border-left-color:transparent;
+  border-right-color:rgba(0,123,255,.7);border-radius:50%;transform:rotate(-22deg);box-shadow:0 0 17px rgba(0,198,255,.25)}
+@media(max-width:700px){
+ .store .store-splash-slides{width:75%}
+ .store .store-splash-eyebrow{font-size:8px;letter-spacing:.12em;margin-bottom:8px}
+ .store .store-splash-slide h1{font-size:clamp(20px,5.8vw,32px)}
+ .store .store-splash-main{font-size:clamp(31px,8.6vw,49px)}
+ .store .store-splash-slide p{font-size:8px;letter-spacing:.1em;margin-top:8px}
+ .store .store-splash-line{margin-top:11px;width:110px}
+ .store .store-splash-device{right:-15px;width:43%;opacity:.88}
+ .store .store-splash-dots{left:15px;bottom:10px;gap:7px}
+ .store .store-splash-dots button{width:6px;height:6px}
+ .store .store-splash-dots button.is-active{width:20px}
+}
+@media(max-width:390px){
+ .store .store-splash-device{right:-24px;width:40%;opacity:.72}
+ .store .store-splash-slides{width:78%}
+ .store .store-splash-slide h1{font-size:20px}
+ .store .store-splash-main{font-size:29px}
+}
+@media(prefers-reduced-motion:reduce){
+ .store .store-splash-slide,.store .store-splash-dots button{transition:none!important}
+}
+
 </style>
 </head>
 <body>
 <main class="store">
-<section class="store-banner" aria-label="Bienvenido a Gamers Gold Top-Up">
+<section class="store-banner" aria-label="Promociones y novedades de Gamers Gold Top-Up">
   <div class="store-splash-grid" aria-hidden="true"></div>
   <div class="store-splash-glow store-splash-glow-left" aria-hidden="true"></div>
-  <div class="store-splash-copy">
-    <span class="store-splash-eyebrow"><span></span> TU UNIVERSO GAMING</span>
-    <h1><span>GAMERS</span> <strong>GOLD</strong></h1>
-    <div class="store-splash-main">TOP-<b>UP</b></div>
-    <p>Recarga. Juega. Domina.</p>
-    <div class="store-splash-line" aria-hidden="true"></div>
+  <div class="store-splash-slides" aria-live="polite">
+    <div class="store-splash-slide is-active" data-splash-slide="0">
+      <div class="store-splash-eyebrow"><span></span> TU UNIVERSO GAMING</div>
+      <h1><span>GAMERS</span> <strong>GOLD</strong></h1>
+      <div class="store-splash-main">TOP-<b>UP</b></div>
+      <p>Recarga. Juega. Domina.</p>
+      <div class="store-splash-line" aria-hidden="true"></div>
+    </div>
+    <div class="store-splash-slide" data-splash-slide="1">
+      <div class="store-splash-eyebrow"><span></span> POTENCIA TU PARTIDA</div>
+      <h1><span>TU JUEGO</span></h1>
+      <div class="store-splash-main">TU <b>VICTORIA</b></div>
+      <p>Prepara tu próxima aventura.</p>
+      <div class="store-splash-line" aria-hidden="true"></div>
+    </div>
+    <div class="store-splash-slide" data-splash-slide="2">
+      <div class="store-splash-eyebrow"><span></span> TODO EN UN SOLO LUGAR</div>
+      <h1><span>GIFT</span> <strong>CARDS</strong></h1>
+      <div class="store-splash-main">MÁS <b>OPCIONES</b></div>
+      <p>Encuentra lo que buscas.</p>
+      <div class="store-splash-line" aria-hidden="true"></div>
+    </div>
+    <div class="store-splash-slide" data-splash-slide="3">
+      <div class="store-splash-eyebrow"><span></span> LISTO PARA EL SIGUIENTE NIVEL</div>
+      <h1><span>VIVE LA</span></h1>
+      <div class="store-splash-main">EXPERIENCIA <b>GAMING</b></div>
+      <p>Gamers Gold Top-Up.</p>
+      <div class="store-splash-line" aria-hidden="true"></div>
+    </div>
   </div>
   <div class="store-splash-device" aria-hidden="true">
     <div class="store-splash-orbit"></div>
-    <svg viewBox="0 0 260 190" role="img" aria-hidden="true">
+    <svg viewBox="0 0 260 190">
       <defs>
         <linearGradient id="ggPad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#173c68"/><stop offset=".52" stop-color="#07172d"/><stop offset="1" stop-color="#020914"/></linearGradient>
         <linearGradient id="ggEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24efff"/><stop offset="1" stop-color="#007bff"/></linearGradient>
@@ -751,6 +823,12 @@
       <rect x="111" y="48" width="38" height="7" rx="3.5" fill="#24efff" opacity=".75"/>
       <path d="M91 143h78" stroke="#007bff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
     </svg>
+  </div>
+  <div class="store-splash-dots" role="group" aria-label="Seleccionar banner">
+    <button class="is-active" type="button" aria-label="Mostrar banner 1" aria-pressed="true" data-splash-dot="0"></button>
+    <button type="button" aria-label="Mostrar banner 2" aria-pressed="false" data-splash-dot="1"></button>
+    <button type="button" aria-label="Mostrar banner 3" aria-pressed="false" data-splash-dot="2"></button>
+    <button type="button" aria-label="Mostrar banner 4" aria-pressed="false" data-splash-dot="3"></button>
   </div>
   <span class="store-splash-corner store-splash-corner-a" aria-hidden="true"></span>
   <span class="store-splash-corner store-splash-corner-b" aria-hidden="true"></span>
@@ -935,4 +1013,31 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <script src="idioma.js" defer></script>
+
+<script>
+(()=> {
+ const banner=document.querySelector(".store-banner");
+ if(!banner)return;
+ const slides=[...banner.querySelectorAll("[data-splash-slide]")];
+ const dots=[...banner.querySelectorAll("[data-splash-dot]")];
+ if(slides.length!==4||dots.length!==4)return;
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+ let current=0,timer=null;
+ const show=(index)=>{
+   current=(index+slides.length)%slides.length;
+   slides.forEach((slide,i)=>{const active=i===current;slide.classList.toggle("is-active",active);slide.setAttribute("aria-hidden",String(!active))});
+   dots.forEach((dot,i)=>{const active=i===current;dot.classList.toggle("is-active",active);dot.setAttribute("aria-pressed",String(active))});
+ };
+ const stop=()=>{if(timer!==null){window.clearInterval(timer);timer=null}};
+ const start=()=>{stop();if(!reduced.matches&&!document.hidden)timer=window.setInterval(()=>show(current+1),3000)};
+ dots.forEach((dot)=>dot.addEventListener("click",()=>{show(Number(dot.dataset.splashDot));start()}));
+ banner.addEventListener("mouseenter",stop);
+ banner.addEventListener("mouseleave",start);
+ banner.addEventListener("focusin",stop);
+ banner.addEventListener("focusout",event=>{if(!banner.contains(event.relatedTarget))start()});
+ document.addEventListener("visibilitychange",start);
+ reduced.addEventListener?.("change",start);
+ show(0);start();
+})();
+</script>
 </body></html>
