@@ -139,8 +139,9 @@
 }
 
 /* Catálogo de juegos: vista inicial de 8 tarjetas con expansión accesible */
-.game-grid:not(.is-expanded):not(.is-searching)>.product:nth-child(n+9){display:none}
-.game-grid>.product[hidden]{display:none!important}
+.game-grid:not(.is-expanded):not(.is-searching)>.product:nth-child(n+9),
+.catalog-grid:not(.is-expanded):not(.is-searching)>.product:nth-child(n+9){display:none}
+.game-grid>.product[hidden],.catalog-grid>.product[hidden]{display:none!important}
 .game-catalog-toggle{
   width:100%;min-height:46px;margin:14px 0 0;padding:11px 16px;
   display:flex;align-items:center;justify-content:center;gap:10px;
@@ -1053,11 +1054,16 @@
 </div>
 <section class="group" id="services-section" role="tabpanel" hidden>
 
-<div class="cards gift-grid"><a class="product telegram-stars" href="telegram-stars.html" aria-label="Abrir recargas de Telegram Stars"><div class="visual"><div class="telegram-service-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="m14 30 34-13-9 31-10-9-6 6 1-11 20-17-25 15-5-2Z"/></svg></div></div><div class="product-info"><strong>Telegram Stars</strong><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a></div>
+<div class="cards gift-grid catalog-grid" id="services-grid"><a class="product telegram-stars" href="telegram-stars.html" aria-label="Abrir recargas de Telegram Stars"><div class="visual"><div class="telegram-service-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="m14 30 34-13-9 31-10-9-6 6 1-11 20-17-25 15-5-2Z"/></svg></div></div><div class="product-info"><strong>Telegram Stars</strong><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a></div>
+
+<button class="game-catalog-toggle catalog-toggle" id="services-catalog-toggle" type="button" aria-expanded="false" aria-controls="services-grid" hidden>
+  <span>Ver catálogo completo</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</button>
 </section>
 <section class="group" id="gift-section" role="tabpanel" hidden>
 <div class="section-title"><h2><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14h24v14H4zM2 9h28v6H2zM16 9v19M16 9H9a3 3 0 1 1 3-3c0 2 1 3 4 3Zm0 0h7a3 3 0 1 0-3-3c0 2-1 3-4 3Z"/></svg><span class="section-name">Gift Cards<small class="section-count">10</small></span></h2><div class="section-search"><input type="search" placeholder="Buscar..." aria-label="Buscar en esta categoría"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></div></div>
-<div class="cards gift-grid">
+<div class="cards gift-grid catalog-grid" id="gift-grid">
 <a class="product steam" href="steam.html" aria-label="Abrir tarjetas de regalo Steam"><div class="visual"><img class="gift-art" src="./fuentes/steam_neon_azul.webp" alt="Steam"></div><div class="product-info"><strong>Steam</strong><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
 <a class="product playstation" href="playstation.html" aria-label="Abrir tarjetas de regalo PlayStation"><div class="visual"><img class="gift-art" src="./fuentes/playstation_neon.webp" alt="PlayStation"></div><div class="product-info"><strong>PlayStation</strong><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
 <a class="product google" href="google-play.html" aria-label="Abrir tarjetas de regalo Google Play"><div class="visual"><img class="gift-art" src="./fuentes/google_play_banner.webp" alt="Google Play"></div><div class="product-info"><strong>Google Play</strong><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
@@ -1068,7 +1074,12 @@
 <a class="product amazon" href="amazon.html" aria-label="Abrir tarjetas de regalo Amazon"><div class="visual"><div class="brand-mark">amazon</div></div><div class="product-info"><strong>Amazon</strong><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
 <a class="product netflix" href="netflix.html" aria-label="Abrir tarjetas de regalo Netflix"><div class="visual"><div class="brand-mark">NETFLIX</div></div><div class="product-info"><strong>Netflix</strong><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
 <a class="product gamestop" href="gamestop.html" aria-label="Abrir tarjetas de regalo GameStop"><div class="visual"><img class="gift-art" src="./fuentes/gamestop_banner.webp" alt="GameStop"></div><div class="product-info"><strong>GameStop</strong><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-</div></section>
+</div>
+<button class="game-catalog-toggle catalog-toggle" id="gift-catalog-toggle" type="button" aria-expanded="false" aria-controls="gift-grid" hidden>
+  <span>Ver catálogo completo</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+</section>
 <section class="group" id="games-section" role="tabpanel">
 <div class="section-title"><h2><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 11h12a7 7 0 0 1 6.8 8.7l-1 4.2a3.5 3.5 0 0 1-6 1.6L18 22h-4l-3.8 3.5a3.5 3.5 0 0 1-6-1.6l-1-4.2A7 7 0 0 1 10 11Z"/><path d="M10 15v7m-3.5-3.5h7m8-2h.1m4 4h.1"/></svg><span class="section-name">Juegos<small class="section-count">15</small></span></h2><div class="section-search"><input type="search" placeholder="Buscar..." aria-label="Buscar en esta categoría"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></div></div>
 <div class="cards game-grid" id="games-grid">
@@ -1133,18 +1144,25 @@ function updateStoreSearch(){
     if(match)visible++;
   });
   if(searchTotal)searchTotal.textContent=String(visible);
-  const gameGrid=document.getElementById("games-grid");
-  const catalogToggle=document.getElementById("game-catalog-toggle");
-  if(gameGrid&&catalogToggle){
-    const searching=activeGroup.id==="games-section"&&term.length>0;
-    gameGrid.classList.toggle("is-searching",searching);
-    if(searching)gameGrid.classList.remove("is-expanded");
-    catalogToggle.hidden=activeGroup.id!=="games-section"||searching||cards.length<=8;
+  const catalogConfigs=[
+    {section:"games-section",grid:"games-grid",button:"game-catalog-toggle"},
+    {section:"gift-section",grid:"gift-grid",button:"gift-catalog-toggle"},
+    {section:"services-section",grid:"services-grid",button:"services-catalog-toggle"}
+  ];
+  catalogConfigs.forEach(config=>{
+    const grid=document.getElementById(config.grid);
+    const button=document.getElementById(config.button);
+    if(!grid||!button)return;
+    const isActive=activeGroup.id===config.section;
+    const searching=isActive&&term.length>0;
+    grid.classList.toggle("is-searching",searching);
     if(searching){
-      catalogToggle.setAttribute("aria-expanded","false");
-      catalogToggle.querySelector("span").textContent="Ver catálogo completo";
+      grid.classList.remove("is-expanded");
+      button.setAttribute("aria-expanded","false");
+      button.querySelector("span").textContent="Ver catálogo completo";
     }
-  }
+    button.hidden=!isActive||searching||cards.length<=8;
+  });
 }
 tabs.forEach(tab=>tab.addEventListener("click",()=>{
   tabs.forEach(item=>{item.classList.remove("active");item.setAttribute("aria-selected","false")});
@@ -1157,13 +1175,19 @@ tabs.forEach(tab=>tab.addEventListener("click",()=>{
   updateStoreSearch();
 }));
 searchInput?.addEventListener("input",updateStoreSearch);
-const gameCatalogToggle=document.getElementById("game-catalog-toggle");
-const gamesGrid=document.getElementById("games-grid");
-gameCatalogToggle?.addEventListener("click",()=>{
-  if(!gamesGrid)return;
-  const expanded=gamesGrid.classList.toggle("is-expanded");
-  gameCatalogToggle.setAttribute("aria-expanded",String(expanded));
-  gameCatalogToggle.querySelector("span").textContent=expanded?"Mostrar menos":"Ver catálogo completo";
+[
+  {button:"game-catalog-toggle",grid:"games-grid"},
+  {button:"gift-catalog-toggle",grid:"gift-grid"},
+  {button:"services-catalog-toggle",grid:"services-grid"}
+].forEach(({button,grid})=>{
+  const toggle=document.getElementById(button);
+  const catalog=document.getElementById(grid);
+  toggle?.addEventListener("click",()=>{
+    if(!catalog)return;
+    const expanded=catalog.classList.toggle("is-expanded");
+    toggle.setAttribute("aria-expanded",String(expanded));
+    toggle.querySelector("span").textContent=expanded?"Mostrar menos":"Ver catálogo completo";
+  });
 });
 updateStoreCategoryIcon(tabs.find(tab=>tab.classList.contains("active")));
 updateStoreSearch();
