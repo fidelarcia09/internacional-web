@@ -1016,7 +1016,7 @@ if ("serviceWorker" in navigator) {
    dots.forEach((dot,i)=>{const active=i===current;dot.classList.toggle("is-active",active);dot.setAttribute("aria-pressed",String(active))});
  };
  const stop=()=>{if(timer!==null){window.clearInterval(timer);timer=null}};
- const start=()=>{stop();if(!reduced.matches&&!document.hidden)timer=window.setInterval(()=>show(current+1),3000)};
+ const start=()=>{stop();if(!reduced.matches&&!document.hidden)timer=window.setInterval(()=>show(current+1),3700)};
  dots.forEach((dot)=>dot.addEventListener("click",()=>{show(Number(dot.dataset.splashDot));start()}));
  let pointerStartX=null,pointerStartY=null,touchStartX=null,touchStartY=null;
  const swipe=(dx,dy)=>{if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.15){show(current+(dx<0?1:-1));start()}};
