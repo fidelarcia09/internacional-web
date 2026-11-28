@@ -156,6 +156,21 @@
 .ticket-create input,.ticket-create select,.ticket-create textarea{display:block;width:100%;margin-top:6px;border:1px solid #363943;border-radius:9px;padding:11px;background:#0b0d12;color:#f5f5f5;font:12px var(--font);outline:none}
 .ticket-create select{color-scheme:dark}.ticket-create textarea{resize:vertical;line-height:1.5}
 .ticket-submit{margin-top:4px}
+.ticket-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px;padding:4px;border:1px solid rgba(0,198,255,.22);border-radius:13px;background:#081a35}
+.ticket-tab{min-height:44px;border:1px solid transparent;border-radius:9px;background:transparent;color:#92949c;font:800 13px var(--font);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.ticket-tab.active{border-color:rgba(0,198,255,.42);background:linear-gradient(110deg,#007bff33,#00c6ff24);color:#24efff;box-shadow:0 0 16px #00c6ff18}
+.ticket-tab:focus-visible,.ticket-item:focus-visible{outline:2px solid #24efff;outline-offset:2px}
+.ticket-workspace{grid-template-columns:minmax(0,1fr);gap:10px;min-height:0}
+.ticket-sidebar{border:0;background:transparent;overflow:visible}
+.ticket-list{display:grid;gap:7px;max-height:480px;overflow:auto;padding:0}
+.ticket-item{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 13px;border:1px solid #183653;border-radius:11px;background:#081a35;text-align:left}
+.ticket-item:hover,.ticket-item.active{border-color:#00c6ff;background:linear-gradient(100deg,#0b2442,#0a1b32)}
+.ticket-item .ticket-number{flex:0 0 28px;width:28px;height:28px;display:grid;place-items:center;border:1px solid #007bff;border-radius:8px;background:#007bff20;color:#24efff;font-size:12px;font-weight:900}
+.ticket-item strong{min-width:0;font-size:13px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.ticket-item small,.ticket-item .ticket-status{display:none}
+.ticket-detail{min-height:0}
+.ticket-create{margin-top:0}
+@media(max-width:650px){.ticket-app{padding:13px}.ticket-tabs{gap:6px}.ticket-tab{min-height:42px;font-size:12px}.ticket-list{display:grid;overflow:visible;max-height:none}.ticket-item{flex:initial;min-height:52px}.ticket-detail{min-height:260px}}
 @media(max-width:650px){.ticket-app{padding:13px;border-radius:14px}.ticket-top{align-items:flex-start;flex-direction:column}.ticket-primary{padding:10px 13px}.ticket-workspace{grid-template-columns:minmax(0,1fr);min-height:0}.ticket-list{display:flex;gap:7px;max-height:none;overflow-x:auto}.ticket-item{flex:0 0 190px;border-color:#292c33;background:#11141a}.ticket-detail{min-height:300px}.ticket-messages{max-height:340px}.ticket-reply{padding:9px}.ticket-reply button{padding:0 11px}.ticket-owner{font-size:9px}}
 
 </style>
@@ -429,15 +444,14 @@ body{
 </div>
 </section>
 <section class="ticket-app" id="ticketApp" aria-label="Sistema de tickets">
-  <div class="ticket-top">
-    <div><span class="ticket-kicker">CENTRO DE AYUDA</span><h2 id="ticketWelcome">Tus solicitudes de soporte</h2><p id="ticketIntro">Inicia sesión para crear y consultar tus tickets.</p></div>
-    <button class="ticket-primary" id="newTicketBtn" type="button" hidden>＋ Nuevo ticket</button>
+  <div class="ticket-tabs" id="ticketTabs" hidden role="tablist" aria-label="Soporte">
+    <button class="ticket-tab" id="newTicketTab" type="button" role="tab" aria-selected="false">Nuevo Ticket</button>
+    <button class="ticket-tab active" id="myTicketsTab" type="button" role="tab" aria-selected="true">Mis Ticket</button>
   </div>
   <div class="ticket-alert" id="ticketAlert" role="status" aria-live="polite"></div>
   <div class="ticket-login" id="ticketLogin" hidden><p>Para utilizar el centro de soporte necesitas iniciar sesión con tu cuenta.</p><a href="login.html">Iniciar sesión</a></div>
   <div class="ticket-workspace" id="ticketWorkspace" hidden>
     <aside class="ticket-sidebar">
-      <div class="ticket-list-head"><strong id="ticketListTitle">Mis tickets</strong><button type="button" id="refreshTickets" aria-label="Actualizar tickets">↻</button></div>
       <div class="ticket-list" id="ticketList"><p class="ticket-empty">Cargando tickets…</p></div>
     </aside>
     <section class="ticket-detail" id="ticketDetail" hidden></section>
@@ -492,7 +506,7 @@ async function init(){
     $("ticketLogin").hidden=false;
     $("ticketWorkspace").hidden=true;
     $("ticketCreateForm").hidden=true;
-    $("newTicketBtn").hidden=true;
+    $("ticketTabs").hidden=true;
     return;
   }
   state.user=session.user;
@@ -505,10 +519,8 @@ async function init(){
   state.isSupport=false;
   $("ticketLogin").hidden=true;
   $("ticketWorkspace").hidden=false;
-  $("ticketWelcome").textContent="Hola, "+(session.user.email||"bienvenido");
-  $("ticketIntro").textContent="Aquí puedes crear solicitudes y mantener toda la conversación con nuestro equipo.";
-  $("ticketListTitle").textContent="Mis tickets";
-  $("newTicketBtn").hidden=false;
+  $("ticketTabs").hidden=false;
+  setTicketView("mine");
   await loadTickets();
 }
 async function loadTickets(){
@@ -525,7 +537,7 @@ async function loadTickets(){
 function renderTickets(){
   const list=$("ticketList");
   if(!state.tickets.length){list.innerHTML='<p class="ticket-empty">'+(state.isSupport?"Todavía no hay tickets.":"Aún no has creado ningún ticket.")+'</p>';return;}
-  list.innerHTML=state.tickets.map(t=>'<button type="button" class="ticket-item '+(state.activeTicket?.id===t.id?"active":"")+'" data-ticket="'+esc(t.id)+'"><strong>'+esc(t.subject)+'</strong><small><span class="ticket-code">'+esc(t.ticket_code)+'</span> · '+esc(t.category)+'</small><span class="ticket-status '+esc(t.status)+'">'+statusLabel(t.status)+'</span>'+(state.isSupport?'<small>Usuario: '+esc(t.user_id.slice(0,8))+'…</small>':'')+'</button>').join("");
+  list.innerHTML=state.tickets.map((t,index)=>'<button type="button" class="ticket-item '+(state.activeTicket?.id===t.id?"active":"")+'" data-ticket="'+esc(t.id)+'"><span class="ticket-number">'+(index+1)+'</span><strong>'+esc(t.subject)+'</strong></button>').join("");
   list.querySelectorAll("[data-ticket]").forEach(btn=>btn.addEventListener("click",()=>{const t=state.tickets.find(x=>x.id===btn.dataset.ticket);if(t)openTicket(t)}));
 }
 function renderEmptyDetail(){
@@ -597,10 +609,20 @@ async function createTicket(event){
   }catch(error){alertBox("No se pudo crear el ticket: "+error.message);}
   finally{button.disabled=false;}
 }
-$("newTicketBtn").addEventListener("click",()=>{$("ticketCreateForm").hidden=false;$("ticketSubject").focus();});
-$("cancelCreate").addEventListener("click",()=>$("ticketCreateForm").hidden=true);
+$("newTicketTab").addEventListener("click",()=>setTicketView("new"));
+$("myTicketsTab").addEventListener("click",()=>setTicketView("mine"));
+$("cancelCreate").addEventListener("click",()=>setTicketView("mine"));
 $("ticketCreateForm").addEventListener("submit",createTicket);
-$("refreshTickets").addEventListener("click",async()=>{try{await loadTickets();alertBox("Lista actualizada.",true);}catch(e){alertBox("No se pudieron actualizar los tickets: "+e.message);}});
+function setTicketView(view){
+  const isNew=view==="new";
+  $("newTicketTab").classList.toggle("active",isNew);
+  $("myTicketsTab").classList.toggle("active",!isNew);
+  $("newTicketTab").setAttribute("aria-selected",String(isNew));
+  $("myTicketsTab").setAttribute("aria-selected",String(!isNew));
+  $("ticketCreateForm").hidden=!isNew;
+  $("ticketWorkspace").hidden=isNew;
+  if(isNew)$("ticketSubject").focus();
+}
 init().catch(error=>alertBox("No se pudo iniciar el centro de soporte: "+error.message));
 </script>
 <script>
