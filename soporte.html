@@ -475,6 +475,20 @@ body{
 @media(max-width:620px){.ticket-reply{gap:7px!important;padding:10px!important}.ticket-attach-btn{flex-basis:40px!important;width:40px!important;height:40px!important}.ticket-send-btn{flex-basis:44px!important;width:44px!important;height:44px!important;min-height:44px!important}.ticket-reply textarea{min-height:44px!important;padding:12px 14px!important}}
 @media(prefers-reduced-motion:reduce){.ticket-attach-btn,.ticket-send-btn{transition:none!important}}
 </style>
+
+<style id="GG_NEW_TICKET_WHATSAPP_COMPOSER">
+.ticket-create-composer{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:10px!important;margin-top:13px!important;padding-top:12px!important;border-top:1px solid #00c6ff25!important}
+.ticket-create-composer .ticket-attach-btn{flex:0 0 42px!important;width:42px!important;height:42px!important;margin:0!important;display:grid!important;place-items:center!important;border:1px solid #00c6ff45!important;border-radius:50%!important;background:#0b2b49!important;color:#24efff!important;cursor:pointer!important;transition:background .18s,border-color .18s,transform .18s!important}
+.ticket-create-composer .ticket-attach-btn:hover{background:#10416a!important;border-color:#00c6ff!important;transform:translateY(-1px)!important}
+.ticket-create-composer .ticket-attach-btn svg{width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.ticket-create-composer .ticket-attach-btn input{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.ticket-create-composer .ticket-send-btn{flex:0 0 46px!important;width:46px!important;height:46px!important;min-height:46px!important;padding:0!important;display:grid!important;place-items:center!important;border:0!important;border-radius:50%!important;background:linear-gradient(135deg,#007bff,#00c6ff)!important;color:#041525!important;box-shadow:0 0 17px #00c6ff35!important;cursor:pointer!important;transition:transform .18s,filter .18s!important}
+.ticket-create-composer .ticket-send-btn:hover{transform:scale(1.06)!important;filter:brightness(1.1)!important}
+.ticket-create-composer .ticket-send-btn:disabled{opacity:.55!important;cursor:wait!important;transform:none!important}
+.ticket-create-composer .ticket-send-btn svg{width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+@media(max-width:620px){.ticket-create-composer{gap:8px!important}.ticket-create-composer .ticket-attach-btn{flex-basis:40px!important;width:40px!important;height:40px!important}.ticket-create-composer .ticket-send-btn{flex-basis:44px!important;width:44px!important;height:44px!important;min-height:44px!important}}
+@media(prefers-reduced-motion:reduce){.ticket-create-composer .ticket-attach-btn,.ticket-create-composer .ticket-send-btn{transition:none!important}}
+</style>
 </head>
 <body>
 <main class="support-page">
@@ -501,8 +515,7 @@ body{
     <label>Asunto<input id="ticketSubject" maxlength="120" minlength="4" required placeholder="Ej. No puedo completar mi compra"></label>
     <label>Categoría<select id="ticketCategory" required><option value="Cuenta">Cuenta</option><option value="Pagos">Pagos</option><option value="Compras">Compras</option><option value="Recargas">Recargas</option><option value="Problemas técnicos">Problemas técnicos</option><option value="Otro">Otro</option></select></label>
     <label>Mensaje<textarea id="ticketFirstMessage" rows="4" maxlength="5000" required placeholder="Describe el problema con el mayor detalle posible…"></textarea></label>
-    <label class="ticket-photo-field">Fotos del problema (máximo 3)<input id="ticketCreatePhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
-    <button class="ticket-primary ticket-submit" type="submit">Enviar ticket</button>
+    <div class="ticket-create-composer"><label class="ticket-attach-btn" title="Adjuntar hasta 3 fotos" aria-label="Adjuntar fotos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.4 11.1-8.9 9a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg><input id="ticketCreatePhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><button class="ticket-send-btn" type="submit" aria-label="Enviar ticket" title="Enviar ticket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg></button></div>
   </form>
 </section>
 <section class="priority" aria-label="Nuestro compromiso">
