@@ -770,6 +770,18 @@
  .store .store-splash-slide,.store .store-splash-dots button{transition:none!important}
 }
 
+
+/* Corte diagonal gaming en las cuatro esquinas del splash */
+.store .store-banner{
+  border-radius:0!important;
+  clip-path:polygon(
+    0 16px,16px 0,
+    calc(100% - 16px) 0,100% 16px,
+    100% calc(100% - 16px),calc(100% - 16px) 100%,
+    16px 100%,0 calc(100% - 16px)
+  )!important;
+}
+
 </style>
 </head>
 <body>
