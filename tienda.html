@@ -1083,7 +1083,13 @@ const tabs=[...document.querySelectorAll(".tab")];
 const groups=[...document.querySelectorAll(".group")];
 const searchInput=document.getElementById("store-search-input");
 const searchTotal=document.getElementById("store-search-total");
-let activeGroup=document.getElementById("games-section");
+const requestedCategory=new URLSearchParams(window.location.search).get("category");
+let activeGroup=document.getElementById(["gift-section","services-section"].includes(requestedCategory)?requestedCategory:"games-section");
+const initialTab=tabs.find(tab=>tab.dataset.target===activeGroup?.id);
+if(initialTab){
+  tabs.forEach(item=>{const selected=item===initialTab;item.classList.toggle("active",selected);item.setAttribute("aria-selected",selected?"true":"false")});
+  groups.forEach(group=>group.hidden=group!==activeGroup);
+}
 function updateStoreCategoryIcon(tab){
   const currentIcon=document.getElementById("store-search-category-icon");
   const sourceIcon=tab?.querySelector("svg");
