@@ -531,9 +531,21 @@ body.ticket-chat-open .mobile-nav{display:none!important;visibility:hidden!impor
 </style>
 
 <style id="GG_TICKET_TABS_NO_OUTER_FRAME">
-/* Quitar el marco exterior del bloque completo de tickets y el marco del selector de pestañas. */
-.ticket-app{border:0!important}
-.ticket-tabs{border:0!important;background:transparent!important;padding:0!important;border-radius:0!important}
+/* Eliminar solo los marcos exteriores de las secciones de soporte, conservando los controles internos. */
+.ticket-app,.ticket-tabs,.ticket-sidebar,.ticket-detail,.ticket-create{
+ border:0!important;
+}
+.ticket-tabs{
+ background:transparent!important;
+ padding:0!important;
+ border-radius:0!important
+}
+.ticket-create{
+ background:transparent!important;
+ padding:16px 0!important;
+ border-radius:0!important;
+ box-shadow:none!important
+}
 </style>
 </head>
 <body>
