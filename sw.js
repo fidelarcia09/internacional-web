@@ -1,4 +1,4 @@
-const CACHE_NAME = "internacional-web-home-image-v20";
+const CACHE_NAME = "internacional-web-home-image-v21";
 const IMAGE_PATHS = [
   "fuentes/personaje_gamer_cuadrado.webp",
   "fuentes/grok_1795571351069.webp",
@@ -26,6 +26,12 @@ const IMAGE_PATHS = [
   "fuentes/disney_fantasy_banner.webp",
   "fuentes/netflix_banner.webp",
   "fuentes/nintendo_banner.webp",
+  "fuentes/wuthering_waves_gamers_gold.webp",
+  "fuentes/delta_force_gamers_gold.webp",
+  "fuentes/rainbow_six_mobile_gamers_gold.webp",
+  "fuentes/farlight_84_banner.webp",
+  "fuentes/8_ball_pool_banner.webp",
+  "fuentes/telegram_start_premium.webp",
   "fuentes/recargas_usdt_24_horas.webp"
 ];
 
