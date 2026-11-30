@@ -420,15 +420,17 @@
 .game-grid .visual:before{
  background:linear-gradient(180deg,rgba(5,11,24,.02) 58%,rgba(5,11,24,.26) 100%);
 }
-.game-grid .visual:after{
- z-index:2;
- inset:0;
- border:3px solid var(--image-dominant-color,transparent);
- border-radius:0;
- clip-path:polygon(0 10px,1px 6px,3px 3px,6px 1px,10px 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);
- box-shadow:
-  0 0 13px color-mix(in srgb,var(--image-dominant-color,transparent) 92%,transparent),
-  0 0 23px color-mix(in srgb,var(--image-dominant-color,transparent) 58%,transparent);
+/* El contorno SVG sigue el corte diagonal exacto de 16px de cada tarjeta. */
+.game-grid .visual:after{content:none!important;display:none!important}
+.game-grid .game-card-outline{
+ position:absolute;inset:0;z-index:4;width:100%;height:100%;
+ overflow:visible;pointer-events:none;
+}
+.game-grid .game-card-outline path{
+ fill:none;stroke:var(--image-dominant-color,#00C6FF);stroke-width:3;
+ vector-effect:non-scaling-stroke;stroke-linejoin:round;
+ filter:drop-shadow(0 0 3px var(--image-dominant-color,#00C6FF))
+        drop-shadow(0 0 7px var(--image-dominant-color,#00C6FF));
 }
 .game-grid .game-card-image{
  position:absolute;
@@ -1404,6 +1406,38 @@ if ("serviceWorker" in navigator) {
 
 
 
+<script id="gg-game-card-outline-init">
+(()=> {
+  const cards=document.querySelectorAll("#games-grid .product");
+  const makeOutline=(visual)=>{
+    if(visual.querySelector(".game-card-outline"))return;
+    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("class","game-card-outline");
+    svg.setAttribute("aria-hidden","true");
+    const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+    svg.appendChild(path);
+    visual.appendChild(svg);
+    const update=()=>{
+      const width=visual.clientWidth;
+      const height=visual.clientHeight;
+      if(width<=16||height<=0)return;
+      svg.setAttribute("viewBox",`0 0 ${width} ${height}`);
+      path.setAttribute("d",`M1.5 1.5 H${width-16} L${width-1.5} 16 V${height-1.5} H1.5 Z`);
+    };
+    update();
+    if("ResizeObserver" in window){
+      const observer=new ResizeObserver(update);
+      observer.observe(visual);
+    }else{
+      window.addEventListener("resize",update,{passive:true});
+    }
+  };
+  cards.forEach(card=>{
+    const visual=card.querySelector(".visual");
+    if(visual)makeOutline(visual);
+  });
+})();
+</script>
 <script id="gg-gift-card-outline-init">
 (()=> {
   const cards=document.querySelectorAll("#gift-grid .product");
