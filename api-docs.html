@@ -61,7 +61,7 @@ footer{padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font
 <header class="top"><a class="back" href="revendedores.html">← Volver al panel</a><span class="brand">Gamers Gold Top-Up</span></header>
 <div class="hero">
  <div class="kicker"><i></i> Portal para desarrolladores</div>
- <h1>API PARA <em>REVendedores</em></h1>
+ <h1>API PARA <em>REVENDEDORES</em></h1>
  <p class="lead">Conecta tu tienda con Gamers Gold Top-Up. Consulta el catálogo y tus precios, revisa el saldo, valida jugadores y crea pedidos desde tu propio sistema.</p>
  <div class="base"><div><small>URL base · versión 1</small><code id="base-url">https://fyyebxjysrhcxgmgperf.supabase.co/functions/v1/api-v1/v1</code></div><button class="copy" type="button" data-copy="base-url">Copiar URL</button></div>
 </div>
@@ -78,6 +78,7 @@ footer{padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font
 <section id="auth"><h2>2. Autenticación</h2>
 <p>Envía tu clave en cada petición usando el encabezado Bearer o el encabezado <code class="inline-code">x-api-key</code>.</p>
 <pre>Authorization: Bearer TU_CLAVE_API</pre>
+<p>También puedes usar el encabezado <code class="inline-code">x-api-key: TU_CLAVE_API</code>. Las claves permanecen activas hasta que las revoques desde el panel.</p>
 <p>Ejemplo de comprobación:</p>
 <pre>curl -X GET "https://fyyebxjysrhcxgmgperf.supabase.co/functions/v1/api-v1/v1/ping" \
   -H "Authorization: Bearer $GG_API_KEY"</pre>
