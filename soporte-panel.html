@@ -510,9 +510,9 @@ async function init(){
     return;
   }
   state.user=session.user;
-  const {data:agent,error:agentError}=await supabase.from("support_agents").select("user_id").eq("user_id",state.user.id).maybeSingle();
+  const {data:isSupport,error:agentError}=await supabase.rpc("is_support_agent");
   if(agentError) throw agentError;
-  if(!agent){
+  if(!isSupport){
     window.location.replace("soporte.html");
     return;
   }
