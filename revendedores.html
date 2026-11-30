@@ -570,6 +570,41 @@ h1 em{display:block;margin-top:12px;color:var(--orange);font-style:italic;font-s
   }
 }
 </style>
+
+<style id="api-key-management-ui">
+.api-key-panel{width:min(900px,92%);margin:18px auto 28px;padding:20px;border:1px solid #24efff55;border-radius:18px;background:linear-gradient(145deg,#081a35,#050b18 78%);box-shadow:0 12px 30px #0005,inset 0 0 22px #24efff09}
+.api-key-panel[hidden]{display:none!important}
+.api-key-panel-head,.api-key-list-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.api-key-panel-head h2{margin:4px 0 0;font:800 30px/1 var(--display);color:#f5f4f1}
+.api-key-panel .panel-kicker{color:#24efff;font-size:10px;font-weight:800;letter-spacing:1.5px}
+.api-key-panel .panel-close{width:36px;height:36px;border:1px solid #ffffff22;border-radius:10px;background:#ffffff08;color:#f5f4f1;font-size:25px;line-height:1;cursor:pointer}
+.api-key-create{margin:18px 0;padding:16px;border:1px solid #24efff30;border-radius:13px;background:#ffffff05}
+.api-key-create label{display:block;margin-bottom:8px;color:#f5f4f1;font-size:13px;font-weight:750}
+.api-key-create-row{display:flex;gap:9px}
+.api-key-create input{flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid #ffffff24;border-radius:10px;outline:none;background:#050b18;color:#f5f4f1;font:500 14px var(--font)}
+.api-key-create input:focus{border-color:#24efff;box-shadow:0 0 0 3px #24efff18}
+.api-key-create button,.api-key-secret-actions button,.api-key-revoke{min-height:42px;padding:0 14px;border:1px solid #24efff66;border-radius:10px;background:linear-gradient(110deg,#07334a,#09223c);color:#f5f4f1;font:750 12px var(--font);cursor:pointer}
+.api-key-create button:disabled,.api-key-secret-actions button:disabled,.api-key-revoke:disabled{opacity:.55;cursor:wait}
+.api-key-create p,.api-key-secret p{margin:9px 0 0;color:#92949c;font-size:11px;line-height:1.5}
+.api-key-secret{margin:14px 0;padding:15px;border:1px solid #24efff88;border-radius:13px;background:#00c6ff0b}
+.api-key-secret strong{color:#24efff;font-size:14px}
+.api-key-secret code{display:block;margin-top:12px;padding:12px;overflow-wrap:anywhere;border-radius:9px;background:#030914;color:#f5f4f1;font:12px/1.6 ui-monospace,monospace;user-select:all}
+.api-key-secret-actions{display:flex;gap:8px;margin-top:11px}
+.api-key-list-head{margin:20px 0 10px;color:#f5f4f1;font-size:14px}
+.api-key-list-head span{color:#92949c;font-size:11px}
+.api-key-item{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0;padding:13px;border:1px solid #ffffff16;border-radius:12px;background:#ffffff05}
+.api-key-item-main{min-width:0;display:grid;gap:5px}
+.api-key-item-main strong{font-size:13px;overflow-wrap:anywhere}
+.api-key-item-main code{color:#24efff;font:11px ui-monospace,monospace}
+.api-key-item-main small{color:#92949c;font-size:10px;line-height:1.4}
+.api-key-item.revoked{opacity:.58}
+.api-key-revoke{min-height:34px;padding:0 10px;border-color:#ff6b6b55;background:#35151b;color:#ffb6b6;font-size:10px;flex:0 0 auto}
+.api-key-empty,.api-key-feedback{color:#92949c;font-size:12px;line-height:1.5}
+.api-key-feedback{min-height:16px;margin:12px 0 0;color:#24efff}
+@media(max-width:520px){.api-key-panel{width:90%;padding:15px}.api-key-create-row{flex-direction:column}.api-key-create button{width:100%}.api-key-item{align-items:flex-start}.api-key-item-main{max-width:65%}.api-key-secret-actions{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.api-key-panel *{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
 </head>
 <body>
 <section id="reseller-access-denied" role="status" hidden>
@@ -634,9 +669,35 @@ h1 em{display:block;margin-top:12px;color:var(--orange);font-style:italic;font-s
 
   <section class="api-panel" id="developer-api-access" hidden>
     <div class="api-heading"><span class="api-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-11-4 14"/></svg></span><div><h2>Acceso API</h2></div></div>
-    <p>Conecta tu tienda con la API de Gamers Gold cuando esté disponible.</p>
-    <button type="button" disabled>Gestionar API <span>›</span></button>
-    <a class="api-docs" href="#" aria-disabled="true">Ver documentación <span>↗</span></a>
+    <p>Administra las claves privadas para conectar tu tienda con Gamers Gold Top-Up.</p>
+    <button type="button" data-open-api-panel>Gestionar API <span>›</span></button>
+    <a class="api-docs" href="#" aria-disabled="true">Documentación en preparación <span>↗</span></a>
+  </section>
+  <section class="api-key-panel" id="api-key-panel" hidden>
+    <div class="api-key-panel-head">
+      <div><span class="panel-kicker">DESARROLLADORES</span><h2>Claves API</h2></div>
+      <button type="button" class="panel-close" data-close-api-panel aria-label="Cerrar">×</button>
+    </div>
+    <div class="api-key-create">
+      <label for="api-key-name">Nombre de la clave</label>
+      <div class="api-key-create-row">
+        <input id="api-key-name" type="text" maxlength="60" placeholder="Ej. Mi tienda online" autocomplete="off">
+        <button type="button" id="api-key-create">Generar clave</button>
+      </div>
+      <p>Puedes tener hasta 5 claves activas. La clave completa solo se muestra una vez.</p>
+    </div>
+    <div class="api-key-secret" id="api-key-secret-box" hidden role="status">
+      <strong>Guarda tu clave ahora</strong>
+      <p>Por seguridad no podremos volver a mostrarla. Guárdala en el servidor de tu tienda, nunca en el navegador.</p>
+      <code id="api-key-secret"></code>
+      <div class="api-key-secret-actions">
+        <button type="button" id="api-key-copy-secret">Copiar clave</button>
+        <button type="button" id="api-key-hide-secret">Ocultar clave</button>
+      </div>
+    </div>
+    <div class="api-key-list-head"><strong>Tus claves</strong><span id="api-key-count">—</span></div>
+    <div id="api-key-list" class="api-key-list" aria-live="polite"><p class="panel-loading">Cargando claves...</p></div>
+    <p class="api-key-feedback" id="api-key-feedback" role="status" aria-live="polite"></p>
   </section>
 </main>
 <nav class="mobile-nav" aria-label="Navegación inferior" style="--active-index:2">
@@ -821,5 +882,171 @@ function buildPriceText(game="all"){
  renderPrices();
 })();
 </script>
+
+<script type="module" id="api-key-management-script">
+import { supabase } from "./supabase-client.js";
+
+(() => {
+  const accessCard = document.getElementById("developer-api-access");
+  const panel = document.getElementById("api-key-panel");
+  const list = document.getElementById("api-key-list");
+  const count = document.getElementById("api-key-count");
+  const feedback = document.getElementById("api-key-feedback");
+  const nameInput = document.getElementById("api-key-name");
+  const createButton = document.getElementById("api-key-create");
+  const secretBox = document.getElementById("api-key-secret-box");
+  const secretText = document.getElementById("api-key-secret");
+  const copyButton = document.getElementById("api-key-copy-secret");
+  const hideButton = document.getElementById("api-key-hide-secret");
+  if (!accessCard || !panel || !list || !createButton) return;
+
+  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+  const formatDate = value => value ? new Date(value).toLocaleString("es-ES",{dateStyle:"medium",timeStyle:"short"}) : "Nunca";
+  let busy = false;
+
+  async function invoke(action, payload = {}) {
+    const result = await supabase.functions.invoke("api-key-manager", { body: { action, ...payload } });
+    if (result.error || !result.data?.ok) {
+      const message = result.data?.error || result.error?.message || "api_key_manager_unavailable";
+      throw new Error(message);
+    }
+    return result.data;
+  }
+
+  function showFeedback(message) {
+    if (feedback) feedback.textContent = message || "";
+  }
+
+  function renderKeys(keys) {
+    const rows = Array.isArray(keys) ? keys : [];
+    const active = rows.filter(key => !key.revoked_at && (!key.expires_at || new Date(key.expires_at) > new Date())).length;
+    if (count) count.textContent = active + " activas · " + rows.length + " total";
+    if (!rows.length) {
+      list.innerHTML = '<p class="api-key-empty">Todavía no has creado claves API.</p>';
+      return;
+    }
+    list.innerHTML = rows.map(key => {
+      const revoked = Boolean(key.revoked_at) || (key.expires_at && new Date(key.expires_at) <= new Date());
+      const state = key.revoked_at ? "Revocada" : (revoked ? "Vencida" : "Activa");
+      return '<article class="api-key-item '+(revoked?'revoked':'')+'">'+
+        '<div class="api-key-item-main"><strong>'+escapeHtml(key.name)+'</strong>'+
+        '<code>'+escapeHtml(key.key_prefix)+'••••••••</code>'+
+        '<small>'+state+' · Creada '+escapeHtml(formatDate(key.created_at))+
+        (key.last_used_at ? ' · Último uso '+escapeHtml(formatDate(key.last_used_at)) : ' · Sin usos todavía')+
+        '</small></div>'+
+        (!revoked ? '<button type="button" class="api-key-revoke" data-revoke-key="'+escapeHtml(key.id)+'">Revocar</button>' : '')+
+        '</article>';
+    }).join("");
+  }
+
+  async function loadKeys() {
+    list.innerHTML = '<p class="panel-loading">Cargando claves...</p>';
+    try {
+      const data = await invoke("list");
+      renderKeys(data.keys);
+    } catch (error) {
+      list.innerHTML = '<p class="api-key-empty">No se pudieron cargar las claves. '+escapeHtml(error.message)+'</p>';
+    }
+  }
+
+  async function confirmApiAccess() {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.user) return false;
+    const { data, error } = await supabase.from("user_roles").select("role_id")
+      .eq("user_id",session.user.id).eq("role_id","api").maybeSingle();
+    if (error || !data) return false;
+    accessCard.hidden = false;
+    return true;
+  }
+
+  document.querySelector("[data-open-api-panel]")?.addEventListener("click", async () => {
+    panel.hidden = false;
+    panel.scrollIntoView({behavior:"smooth",block:"start"});
+    showFeedback("");
+    await loadKeys();
+  });
+  document.querySelector("[data-close-api-panel]")?.addEventListener("click", () => {
+    panel.hidden = true;
+    secretText.textContent = "";
+    secretBox.hidden = true;
+    showFeedback("");
+  });
+
+  createButton.addEventListener("click", async () => {
+    if (busy) return;
+    const name = nameInput.value.trim();
+    if (!name || name.length > 60) {
+      showFeedback("Escribe un nombre de entre 1 y 60 caracteres.");
+      nameInput.focus();
+      return;
+    }
+    busy = true;
+    createButton.disabled = true;
+    createButton.textContent = "Generando...";
+    showFeedback("");
+    try {
+      const data = await invoke("create",{name});
+      secretText.textContent = data.key.secret;
+      secretBox.hidden = false;
+      nameInput.value = "";
+      showFeedback("Clave creada. Copia y guarda el secreto ahora; no volverá a mostrarse.");
+      await loadKeys();
+      secretBox.scrollIntoView({behavior:"smooth",block:"nearest"});
+    } catch (error) {
+      const messages = {
+        active_key_limit_reached:"Ya tienes 5 claves activas. Revoca una antes de crear otra.",
+        api_role_required:"Tu cuenta no tiene permiso para gestionar claves API."
+      };
+      showFeedback(messages[error.message] || "No se pudo crear la clave. Inténtalo de nuevo.");
+    } finally {
+      busy = false;
+      createButton.disabled = false;
+      createButton.textContent = "Generar clave";
+    }
+  });
+
+  copyButton.addEventListener("click", async () => {
+    const value = secretText.textContent;
+    if (!value) return;
+    try {
+      await navigator.clipboard.writeText(value);
+      copyButton.textContent = "¡Copiada!";
+      setTimeout(() => copyButton.textContent = "Copiar clave", 1600);
+    } catch {
+      showFeedback("No se pudo copiar automáticamente. Mantén pulsada la clave para copiarla.");
+    }
+  });
+  hideButton.addEventListener("click", () => {
+    secretText.textContent = "";
+    secretBox.hidden = true;
+    showFeedback("Clave oculta en pantalla.");
+  });
+
+  list.addEventListener("click", async event => {
+    const button = event.target.closest("[data-revoke-key]");
+    if (!button || busy) return;
+    if (!confirm("¿Revocar esta clave? Las conexiones que la utilicen dejarán de funcionar.")) return;
+    busy = true;
+    button.disabled = true;
+    try {
+      await invoke("revoke",{key_id:button.dataset.revokeKey});
+      showFeedback("Clave revocada correctamente.");
+      await loadKeys();
+    } catch {
+      showFeedback("No se pudo revocar la clave. Inténtalo de nuevo.");
+      button.disabled = false;
+    } finally {
+      busy = false;
+    }
+  });
+
+  confirmApiAccess().then(allowed => {
+    if (allowed && !accessCard.hidden) loadKeys();
+  });
+})();
+</script>
+
 <script src="idioma.js" defer></script>
 </body></html>
