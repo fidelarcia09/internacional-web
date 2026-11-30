@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050B18">
+<title>Gestión API | Gamers Gold Top-Up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050B18;--surface:#081A35;--cyan:#24EFFF;--blue:#007BFF;--text:#F5F4F1;--muted:#92949C;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#0b3151 0%,transparent 48%),var(--bg);color:var(--text)}
+button,input{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+.api-shell{width:min(960px,100%);margin:0 auto;padding:26px 20px 110px}
+.api-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:30px}
+.api-brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.2px}
+.api-brand-mark{width:39px;height:39px;display:grid;place-items:center;border:1px solid #24efff66;border-radius:12px;background:linear-gradient(145deg,#0c3651,#081a35);color:var(--cyan);box-shadow:0 0 24px #24efff20}
+.api-brand-mark svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.api-back{color:#b8c6d8;text-decoration:none;font-size:13px;font-weight:700}
+.api-back:hover{color:var(--cyan)}
+.api-intro{margin:0 0 22px}
+.api-eyebrow{color:var(--cyan);font-size:10px;font-weight:850;letter-spacing:1.8px;text-transform:uppercase}
+.api-intro h1{margin:8px 0;font-size:clamp(29px,5vw,42px);line-height:1.05;letter-spacing:-1.2px}
+.api-intro p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.api-section{margin:16px 0;padding:clamp(16px,3vw,24px);border:1px solid #24efff35;border-radius:19px;background:linear-gradient(145deg,#081a35f5,#050b18 86%);box-shadow:0 14px 38px #0005,inset 0 0 25px #24efff08}
+.api-section-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.api-section-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid #24efff50;border-radius:13px;background:#00c6ff0d;color:var(--cyan)}
+.api-section-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.api-section-head h2{margin:0;font-size:19px;font-weight:850}
+.api-section-head p{margin:4px 0 0;color:var(--muted);font-size:11px}
+.api-key-panel,.api-key-panel[hidden]{width:100%;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.api-key-panel-head{display:none}
+.api-key-create{margin:0 0 17px;padding:16px;border:1px solid #24efff30;border-radius:13px;background:#ffffff05}
+.api-key-create label{display:block;margin-bottom:8px;color:var(--text);font-size:13px;font-weight:750}
+.api-key-create-row{display:flex;gap:9px}
+.api-key-create input{flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid #ffffff24;border-radius:10px;outline:none;background:#050b18;color:var(--text);font:500 14px inherit}
+.api-key-create input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #24efff18}
+.api-key-create button,.api-key-secret-actions button,.api-key-revoke{min-height:42px;padding:0 14px;border:1px solid #24efff66;border-radius:10px;background:linear-gradient(110deg,#07334a,#09223c);color:var(--text);font-size:12px;font-weight:750;cursor:pointer}
+.api-key-create button:disabled,.api-key-secret-actions button:disabled,.api-key-revoke:disabled{opacity:.55;cursor:wait}
+.api-key-create p,.api-key-secret p{margin:9px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+.api-key-secret{margin:14px 0;padding:15px;border:1px solid #24efff88;border-radius:13px;background:#00c6ff0b}
+.api-key-secret strong{color:var(--cyan);font-size:14px}
+.api-key-secret code{display:block;margin-top:12px;padding:12px;overflow-wrap:anywhere;border-radius:9px;background:#030914;color:var(--text);font:12px/1.6 ui-monospace,monospace;user-select:all}
+.api-key-secret-actions{display:flex;gap:8px;margin-top:11px}
+.api-key-list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 10px;color:var(--text);font-size:14px}
+.api-key-list-head span{color:var(--muted);font-size:11px}
+.api-key-item{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0;padding:13px;border:1px solid #ffffff16;border-radius:12px;background:#ffffff05}
+.api-key-item-main{min-width:0;display:grid;gap:5px}
+.api-key-item-main strong{font-size:13px;overflow-wrap:anywhere}
+.api-key-item-main code{color:var(--cyan);font:11px ui-monospace,monospace}
+.api-key-item-main small{color:var(--muted);font-size:10px;line-height:1.5}
+.api-key-item.revoked{opacity:.58}
+.api-key-revoke{min-height:34px;padding:0 10px;border-color:#ff6b6b55;background:#35151b;color:#ffb6b6;font-size:10px;flex:0 0 auto}
+.api-key-empty,.api-key-feedback{color:var(--muted);font-size:12px;line-height:1.5}
+.api-key-feedback{min-height:16px;margin:12px 0 0;color:var(--cyan)}
+.webhook-events{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}
+.webhook-events label{display:flex!important;align-items:center;gap:7px;margin:0!important;color:#dce9f5!important;font-size:12px!important}
+.webhook-events input{accent-color:var(--cyan)}
+.api-key-test{min-height:34px;padding:0 11px;border:1px solid #24efff77;border-radius:10px;background:linear-gradient(110deg,#07334a,#09223c);color:#dffaff;font-size:10px;font-weight:750;cursor:pointer}
+.api-key-test:disabled{opacity:.55;cursor:wait}
+.webhook-item-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex:0 0 auto;flex-wrap:wrap}
+.api-doc-link{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:var(--cyan);font-size:12px;font-weight:800;text-decoration:none}
+.api-doc-link:hover{text-decoration:underline}
+.api-access-denied{width:min(500px,calc(100% - 32px));margin:15vh auto;padding:25px;text-align:center;border:1px solid #24efff44;border-radius:18px;background:#081a35}
+.api-access-denied h1{margin:0 0 8px}.api-access-denied p{color:var(--muted);font-size:13px}
+.api-access-denied a{color:var(--cyan);font-weight:750}
+[hidden]{display:none!important}
+.mobile-nav{position:fixed;inset:auto 0 0;z-index:10000;display:flex;justify-content:space-around;align-items:center;height:calc(64px + env(safe-area-inset-bottom,0px));padding:5px 2% env(safe-area-inset-bottom,0px);border-top:1px solid #24efff2b;background:#050b18}
+.mobile-nav a{display:grid;justify-items:center;gap:4px;min-width:54px;color:#92949c;text-decoration:none;font-size:10px}
+.mobile-nav a.current{color:var(--cyan)}
+.mobile-nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:520px){.api-shell{padding:18px 14px 100px}.api-topbar{margin-bottom:25px}.api-key-create-row{flex-direction:column}.api-key-create-row button{width:100%;min-height:44px}.api-key-item{align-items:flex-start;flex-wrap:wrap}.webhook-item-actions{width:100%;justify-content:flex-start}.webhook-item-actions button{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<section id="reseller-access-denied" class="api-access-denied" hidden><h1>Acceso restringido</h1><p>Esta sección está disponible únicamente para cuentas autorizadas como revendedor API.</p><a href="revendedores.html">Volver al panel de revendedor</a></section>
+<main class="api-shell" id="developer-api-access" hidden>
+<header class="api-topbar"><div class="api-brand"><span class="api-brand-mark"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-11-4 14"/></svg></span><span>GAMERS GOLD <span style="color:#24efff">TOP-UP</span></span></div><a class="api-back" href="revendedores.html">← Volver</a></header>
+<section class="api-intro"><span class="api-eyebrow">CENTRO DE DESARROLLADORES</span><h1>Gestión <span style="color:#24efff">API</span></h1><p>Administra tus credenciales privadas y las integraciones de tu tienda desde un solo lugar.</p></section>
+<section class="api-section" aria-labelledby="credentials-title">
+<div class="api-section-head"><span class="api-section-icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8 2 2-2 2 2 2-3 3-2-2-2 2"/></svg></span><div><h2 id="credentials-title">Credenciales API</h2><p>Controla el acceso seguro a tu cuenta</p></div></div>
+<button type="button" data-open-api-panel hidden>Gestionar credenciales</button>
+<section class="api-key-panel" id="api-key-panel" hidden>
+<div class="api-key-create"><label for="api-key-name">Nombre de la clave</label><div class="api-key-create-row"><input id="api-key-name" type="text" maxlength="60" placeholder="Ej. Mi tienda online" autocomplete="off"><button type="button" id="api-key-create">Generar clave</button></div><p>Solo puedes tener 1 clave activa por cuenta. Para generar otra, primero debes revocar la clave actual. La clave completa solo se muestra una vez.</p></div>
+<div class="api-key-secret" id="api-key-secret-box" hidden role="status"><strong>Guarda tu clave ahora</strong><p>Por seguridad no podremos volver a mostrarla. Guárdala en el servidor de tu tienda, nunca en el navegador.</p><code id="api-key-secret"></code><div class="api-key-secret-actions"><button type="button" id="api-key-copy-secret">Copiar clave</button><button type="button" id="api-key-hide-secret">Ocultar clave</button></div></div>
+<div class="api-key-list-head"><strong>Tu clave API</strong><span id="api-key-count">—</span></div><div id="api-key-list" class="api-key-list" aria-live="polite"><p class="panel-loading">Cargando claves...</p></div><p class="api-key-feedback" id="api-key-feedback" role="status" aria-live="polite"></p>
+</section></section>
+<section class="api-section" aria-labelledby="webhook-title">
+<div class="api-section-head"><span class="api-section-icon"><svg viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 1 7.7 1.5M16 17a4 4 0 1 1-7.7-1.5M7 12h10m-2-2 2 2-2 2M9 10l-2 2 2 2"/></svg></span><div><h2 id="webhook-title">Integraciones Webhook</h2><p>Recibe notificaciones automáticas de tus pedidos</p></div></div>
+<button type="button" data-open-webhook-panel hidden>Gestionar webhooks</button>
+<section class="api-key-panel" id="webhook-panel" hidden>
+<div class="api-key-create"><label for="webhook-url">URL HTTPS de tu servidor</label><input id="webhook-url" type="url" maxlength="2048" placeholder="https://tuservidor.com/webhooks/gamers-gold" autocomplete="url"><div class="webhook-events"><label><input type="checkbox" id="webhook-completed" checked> Pedido completado</label><label><input type="checkbox" id="webhook-failed" checked> Pedido fallido</label></div><button type="button" id="webhook-create">Generar secreto y crear webhook</button><p>Máximo 3 webhooks activos. El secreto se genera aquí y solo se muestra una vez.</p></div>
+<div class="api-key-secret" id="webhook-secret-box" hidden role="status"><strong>Guarda tu secreto privado ahora</strong><p>Úsalo en tu servidor para verificar la firma HMAC-SHA256. No volverá a mostrarse.</p><code id="webhook-secret"></code><div class="api-key-secret-actions"><button type="button" id="webhook-copy-secret">Copiar secreto</button><button type="button" id="webhook-hide-secret">Ocultar secreto</button></div></div>
+<div class="api-key-list-head"><strong>Tus webhooks</strong><span id="webhook-count">—</span></div><div id="webhook-list" class="api-key-list" aria-live="polite"><p class="panel-loading">Cargando webhooks...</p></div><p class="api-key-feedback" id="webhook-feedback" role="status" aria-live="polite"></p>
+</section></section>
+<a class="api-doc-link" href="api-docs.html">Consultar documentación completa de la API ↗</a>
+</main>
+<nav class="mobile-nav" aria-label="Navegación inferior" style="--active-index:2">
+<a href="index.html"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><small>Inicio</small></a>
+<a href="tienda.html"><svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5 11h-15L3 9Z"/></svg><small>Tienda</small></a>
+<a class="current" href="revendedores.html" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.4-5 6-5s6 1.7 6 5"/></svg><small>Revendedores</small></a>
+<a href="soporte.html"><svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12H2v6h4v-6H4Zm16 0h2v6h-4v-6h2Z"/></svg><small>Soporte</small></a>
+<a href="cuenta.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4 3.4-6 8-6s7.3 2 8 6"/></svg><small>Cuenta</small></a>
+</nav>
+<script type="module" id="api-key-management-script">
+import { supabase } from "./supabase-client.js";
+
+(() => {
+  const accessCard = document.getElementById("developer-api-access");
+  const panel = document.getElementById("api-key-panel");
+  const list = document.getElementById("api-key-list");
+  const count = document.getElementById("api-key-count");
+  const feedback = document.getElementById("api-key-feedback");
+  const nameInput = document.getElementById("api-key-name");
+  const createButton = document.getElementById("api-key-create");
+  const secretBox = document.getElementById("api-key-secret-box");
+  const secretText = document.getElementById("api-key-secret");
+  const copyButton = document.getElementById("api-key-copy-secret");
+  const hideButton = document.getElementById("api-key-hide-secret");
+  if (!accessCard || !panel || !list || !createButton) return;
+
+  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+  const formatDate = value => value ? new Date(value).toLocaleString("es-ES",{dateStyle:"medium",timeStyle:"short"}) : "Nunca";
+  let busy = false;
+  let hasActiveKey = false;
+
+  function updateCreateButton() {
+    createButton.disabled = busy || hasActiveKey;
+    createButton.textContent = busy ? "Generando..." : "Generar clave";
+    createButton.title = hasActiveKey ? "Revoca tu clave activa antes de generar otra." : "";
+  }
+
+  async function invoke(action, payload = {}) {
+    const result = await supabase.functions.invoke("api-key-manager", { body: { action, ...payload } });
+    if (result.error || !result.data?.ok) {
+      const message = result.data?.error || result.error?.message || "api_key_manager_unavailable";
+      throw new Error(message);
+    }
+    return result.data;
+  }
+
+  function showFeedback(message) {
+    if (feedback) feedback.textContent = message || "";
+  }
+
+  function renderKeys(keys) {
+    const rows = Array.isArray(keys) ? keys : [];
+    const active = rows.filter(key => !key.revoked_at && (!key.expires_at || new Date(key.expires_at) > new Date())).length;
+    hasActiveKey = active > 0;
+    updateCreateButton();
+    if (count) count.textContent = active + " activa · " + rows.length + " total";
+    if (!rows.length) {
+      list.innerHTML = '<p class="api-key-empty">Todavía no has creado claves API.</p>';
+      return;
+    }
+    list.innerHTML = rows.map(key => {
+      const revoked = Boolean(key.revoked_at) || (key.expires_at && new Date(key.expires_at) <= new Date());
+      const state = key.revoked_at ? "Revocada" : (revoked ? "Vencida" : "Activa");
+      return '<article class="api-key-item '+(revoked?'revoked':'')+'">'+
+        '<div class="api-key-item-main"><strong>'+escapeHtml(key.name)+'</strong>'+
+        '<code>'+escapeHtml(key.key_prefix)+'••••••••</code>'+
+        '<small>'+state+' · Creada '+escapeHtml(formatDate(key.created_at))+
+        (key.last_used_at ? ' · Último uso '+escapeHtml(formatDate(key.last_used_at)) : ' · Sin usos todavía')+
+        '</small></div>'+
+        (!revoked ? '<button type="button" class="api-key-revoke" data-revoke-key="'+escapeHtml(key.id)+'">Revocar</button>' : '')+
+        '</article>';
+    }).join("");
+  }
+
+  async function loadKeys() {
+    list.innerHTML = '<p class="panel-loading">Cargando claves...</p>';
+    try {
+      const data = await invoke("list");
+      renderKeys(data.keys);
+    } catch (error) {
+      list.innerHTML = '<p class="api-key-empty">No se pudieron cargar las claves. '+escapeHtml(error.message)+'</p>';
+    }
+  }
+
+  async function confirmApiAccess() {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session?.user) return false;
+    const { data, error } = await supabase.from("user_roles").select("role_id")
+      .eq("user_id",session.user.id).eq("role_id","api").maybeSingle();
+    if (error || !data) return false;
+    accessCard.hidden = false;
+    return true;
+  }
+
+  document.querySelector("[data-open-api-panel]")?.addEventListener("click", async () => {
+    panel.hidden = false;
+    panel.scrollIntoView({behavior:"smooth",block:"start"});
+    showFeedback("");
+    await loadKeys();
+  });
+  document.querySelector("[data-close-api-panel]")?.addEventListener("click", () => {
+    panel.hidden = true;
+    secretText.textContent = "";
+    secretBox.hidden = true;
+    showFeedback("");
+  });
+
+  createButton.addEventListener("click", async () => {
+    if (busy || hasActiveKey) {
+      if (hasActiveKey) showFeedback("Ya tienes una clave activa. Revócala antes de generar otra.");
+      return;
+    }
+    const name = nameInput.value.trim();
+    if (!name || name.length > 60) {
+      showFeedback("Escribe un nombre de entre 1 y 60 caracteres.");
+      nameInput.focus();
+      return;
+    }
+    busy = true;
+    updateCreateButton();
+    showFeedback("");
+    try {
+      const data = await invoke("create",{name});
+      secretText.textContent = data.key.secret;
+      secretBox.hidden = false;
+      nameInput.value = "";
+      showFeedback("Clave creada. Copia y guarda el secreto ahora; no volverá a mostrarse.");
+      await loadKeys();
+      secretBox.scrollIntoView({behavior:"smooth",block:"nearest"});
+    } catch (error) {
+      const messages = {
+        active_key_limit_reached:"Ya tienes una clave activa. Revócala antes de generar otra.",
+        api_role_required:"Tu cuenta no tiene permiso para gestionar claves API."
+      };
+      showFeedback(messages[error.message] || "No se pudo crear la clave. Inténtalo de nuevo.");
+    } finally {
+      busy = false;
+      updateCreateButton();
+    }
+  });
+
+  copyButton.addEventListener("click", async () => {
+    const value = secretText.textContent;
+    if (!value) return;
+    try {
+      await navigator.clipboard.writeText(value);
+      copyButton.textContent = "¡Copiada!";
+      setTimeout(() => copyButton.textContent = "Copiar clave", 1600);
+    } catch {
+      showFeedback("No se pudo copiar automáticamente. Mantén pulsada la clave para copiarla.");
+    }
+  });
+  hideButton.addEventListener("click", () => {
+    secretText.textContent = "";
+    secretBox.hidden = true;
+    showFeedback("Clave oculta en pantalla.");
+  });
+
+  list.addEventListener("click", async event => {
+    const button = event.target.closest("[data-revoke-key]");
+    if (!button || busy) return;
+    if (!confirm("¿Revocar esta clave? Las conexiones que la utilicen dejarán de funcionar.")) return;
+    busy = true;
+    button.disabled = true;
+    updateCreateButton();
+    try {
+      await invoke("revoke",{key_id:button.dataset.revokeKey});
+      showFeedback("Clave revocada correctamente.");
+      await loadKeys();
+    } catch {
+      showFeedback("No se pudo revocar la clave. Inténtalo de nuevo.");
+      button.disabled = false;
+    } finally {
+      busy = false;
+      updateCreateButton();
+    }
+  });
+
+
+  confirmApiAccess().then(allowed => {
+    if (allowed && !accessCard.hidden) document.querySelector("[data-open-api-panel]")?.click();
+  });
+})();
+</script>
+<script type="module">
+import { supabase } from "./supabase-client.js";
+(() => {
+  const panel=document.getElementById("webhook-panel");
+  const openButton=document.querySelector("[data-open-webhook-panel]");
+  const closeButton=document.querySelector("[data-close-webhook-panel]");
+  const urlInput=document.getElementById("webhook-url");
+  const createButton=document.getElementById("webhook-create");
+  const list=document.getElementById("webhook-list");
+  const feedback=document.getElementById("webhook-feedback");
+  const secretBox=document.getElementById("webhook-secret-box");
+  const secretText=document.getElementById("webhook-secret");
+  const count=document.getElementById("webhook-count");
+  const copyButton=document.getElementById("webhook-copy-secret");
+  const hideButton=document.getElementById("webhook-hide-secret");
+  if(!panel||!openButton||!createButton||!list)return;
+  let busy=false;
+  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  async function invoke(action,payload={}){
+    const {data,error}=await supabase.functions.invoke("reseller-webhook-manager",{body:{action,...payload}});
+    if(error||!data?.ok)throw new Error(data?.error||error?.message||"webhook_manager_unavailable");
+    return data;
+  }
+  function message(value){feedback.textContent=value||"";}
+  function render(rows){
+    const items=Array.isArray(rows)?rows:[];
+    const active=items.filter(x=>x.enabled).length;
+    count.textContent=active+" activos · "+items.length+" total";
+    if(!items.length){list.innerHTML='<p class="api-key-empty">Todavía no has creado webhooks.</p>';return;}
+    list.innerHTML=items.map(item=>{
+      const state=item.enabled?"Activo":"Desactivado";
+      const events=(item.events||[]).join(", ");
+      return '<article class="api-key-item '+(!item.enabled?'revoked':'')+'"><div class="api-key-item-main"><strong>'+esc(item.url)+'</strong><small>'+esc(events)+' · '+state+'</small><small>Creado '+esc(new Date(item.created_at).toLocaleString("es-ES"))+'</small></div>'+
+        (item.enabled?'<div class="webhook-item-actions"><button type="button" class="api-key-test" data-test-webhook="'+esc(item.id)+'">Enviar prueba</button><button type="button" class="api-key-revoke" data-disable-webhook="'+esc(item.id)+'">Desactivar</button></div>':'')+'</article>';
+    }).join("");
+  }
+  async function load(){
+    list.innerHTML='<p class="panel-loading">Cargando webhooks...</p>';
+    try{const data=await invoke("list");render(data.webhooks)}catch(e){list.innerHTML='<p class="api-key-empty">No se pudieron cargar los webhooks. '+esc(e.message)+'</p>'}
+  }
+  openButton.addEventListener("click",async()=>{
+    panel.hidden=false;panel.scrollIntoView({behavior:"smooth",block:"start"});message("");await load();
+  });
+  closeButton?.addEventListener("click",()=>{
+    panel.hidden=true;secretText.textContent="";secretBox.hidden=true;message("");
+  });
+  createButton.addEventListener("click",async()=>{
+    if(busy)return;
+    const url=urlInput.value.trim();
+    const events=[];
+    if(document.getElementById("webhook-completed").checked)events.push("order.completed");
+    if(document.getElementById("webhook-failed").checked)events.push("order.failed");
+    if(!url){message("Introduce la URL HTTPS de tu servidor.");urlInput.focus();return}
+    if(!events.length){message("Selecciona al menos un tipo de evento.");return}
+    busy=true;createButton.disabled=true;createButton.textContent="Creando...";
+    try{
+      const data=await invoke("create",{url,events});
+      secretText.textContent=data.secret;secretBox.hidden=false;urlInput.value="";
+      message("Webhook creado. Copia y guarda el secreto ahora; no volverá a mostrarse.");
+      await load();secretBox.scrollIntoView({behavior:"smooth",block:"nearest"});
+    }catch(e){
+      const errors={webhook_endpoint_limit_reached:"Ya tienes 3 webhooks activos. Desactiva uno antes de crear otro.",webhook_url_not_allowed:"La URL debe ser HTTPS, pública y no puede apuntar a una dirección privada.",invalid_webhook_events:"Selecciona al menos un evento.",api_role_required:"Tu cuenta no tiene permiso para gestionar webhooks."};
+      message(errors[e.message]||"No se pudo crear el webhook. "+e.message);
+    }finally{busy=false;createButton.disabled=false;createButton.textContent="Generar secreto y crear webhook"}
+  });
+  copyButton.addEventListener("click",async()=>{
+    if(!secretText.textContent)return;
+    try{await navigator.clipboard.writeText(secretText.textContent);copyButton.textContent="¡Copiado!";setTimeout(()=>copyButton.textContent="Copiar secreto",1600)}
+    catch{message("No se pudo copiar automáticamente. Mantén pulsado el secreto para copiarlo.")}
+  });
+  hideButton.addEventListener("click",()=>{secretText.textContent="";secretBox.hidden=true;message("Secreto ocultado en pantalla.")});
+  list.addEventListener("click",async event=>{
+    const testButton=event.target.closest("[data-test-webhook]");
+    if(testButton&&!busy){
+      busy=true;testButton.disabled=true;const originalText=testButton.textContent;testButton.textContent="Enviando...";
+      try{
+        const data=await invoke("test",{webhook_id:testButton.dataset.testWebhook});
+        const result=data.test||{};
+        if(result.delivered)message("Prueba recibida correctamente · HTTP "+result.http_status+".");
+        else if(result.http_status)message("El servidor respondió HTTP "+result.http_status+". Revisa el receptor.");
+        else message("No se pudo conectar con el servidor. Comprueba la URL y que esté disponible.");
+      }catch(e){
+        const errors={webhook_not_enabled:"Este webhook está desactivado.",webhook_destination_not_allowed:"El destino ya no supera la validación de seguridad.",webhook_not_found:"No se encontró ese webhook."};
+        message(errors[e.message]||"No se pudo enviar la prueba. Inténtalo de nuevo.");
+      }finally{busy=false;testButton.disabled=false;testButton.textContent=originalText}
+      return;
+    }
+    const button=event.target.closest("[data-disable-webhook]");
+    if(!button||busy)return;
+    if(!confirm("¿Desactivar este webhook? Dejará de recibir nuevos eventos."))return;
+    busy=true;button.disabled=true;
+    try{await invoke("disable",{webhook_id:button.dataset.disableWebhook});message("Webhook desactivado.");await load()}
+    catch(e){message("No se pudo desactivar el webhook.");button.disabled=false}
+    finally{busy=false}
+  });
+})();
+</script>
+<script>
+(async()=>{const {supabase}=await import("./supabase-client.js");const {data:{session}}=await supabase.auth.getSession();if(!session?.user){location.replace("cuenta.html");return}const {data,error}=await supabase.from("user_roles").select("role_id").eq("user_id",session.user.id).eq("role_id","api").maybeSingle();if(error||!data){document.getElementById("reseller-access-denied").hidden=false;return}document.getElementById("developer-api-access").hidden=false;document.querySelector("[data-open-api-panel]").click();document.querySelector("[data-open-webhook-panel]").click()})();
+</script>
+<script src="idioma.js" defer></script>
+</body></html>
