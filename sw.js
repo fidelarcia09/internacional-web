@@ -1,4 +1,4 @@
-const CACHE_NAME = "internacional-web-home-image-v19";
+const CACHE_NAME = "internacional-web-home-image-v20";
 const IMAGE_PATHS = [
   "fuentes/personaje_gamer_cuadrado.webp",
   "fuentes/grok_1795571351069.webp",
@@ -22,6 +22,10 @@ const IMAGE_PATHS = [
   "fuentes/google_play_banner.webp",
   "fuentes/razer_gold_banner.webp",
   "fuentes/gamestop_banner.webp",
+  "fuentes/amazon_banner.webp",
+  "fuentes/disney_fantasy_banner.webp",
+  "fuentes/netflix_banner.webp",
+  "fuentes/nintendo_banner.webp",
   "fuentes/recargas_usdt_24_horas.webp"
 ];
 
