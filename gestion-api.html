@@ -72,13 +72,60 @@ button,a{-webkit-tap-highlight-color:transparent}
 .mobile-nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:520px){.api-shell{padding:18px 14px 100px}.api-topbar{margin-bottom:25px}.api-key-create-row{flex-direction:column}.api-key-create-row button{width:100%;min-height:44px}.api-key-item{align-items:flex-start;flex-wrap:wrap}.webhook-item-actions{width:100%;justify-content:flex-start}.webhook-item-actions button{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Diseño de Acceso API inspirado en la referencia del panel de revendedor */
+body{background:var(--bg)}
+.api-shell{width:min(760px,100%);padding:20px 22px 110px}
+.access-page-header{min-height:92px;display:flex;align-items:center;gap:18px;margin:0 0 25px;padding:15px 22px;border:1px solid #24efff30;border-radius:27px;background:linear-gradient(120deg,#0b2342,#081a35);box-shadow:0 12px 30px #0004}
+.access-page-header>strong{font-size:clamp(23px,4vw,30px);font-weight:900;letter-spacing:-.6px}
+.access-back{width:56px;height:56px;display:grid;place-items:center;flex:0 0 56px;border:1px solid #24efff38;border-radius:50%;background:#050b18;color:var(--cyan);box-shadow:0 5px 16px #0005;text-decoration:none}
+.access-back svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.api-intro{margin:0 0 24px}
+.api-eyebrow{display:block;color:var(--muted);font-size:15px;font-weight:500;letter-spacing:0;text-transform:none}
+.api-intro h1{margin:5px 0 0;font-size:clamp(30px,5vw,38px);letter-spacing:-1.1px}
+.api-section{margin:0 0 23px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.api-section-head{margin:0 0 13px;gap:0}
+.api-section-head .api-section-icon{display:none}
+.api-section-head h2{font-size:23px;letter-spacing:-.5px}
+.api-section-head p{display:none}
+.api-key-create{margin:0 0 12px;padding:16px 18px;border:1px solid #24efff20;border-radius:20px;background:linear-gradient(135deg,#0b2342,#081a35);box-shadow:0 8px 24px #0003}
+.api-key-create label{font-size:13px}
+.api-key-create-row{gap:10px}
+.api-key-create input,.api-key-create input[type=url]{height:45px;border:1px solid #ffffff28;border-radius:10px;background:#050b18}
+.api-key-create button{min-height:44px;border:1px solid #007bff;background:linear-gradient(110deg,#0753c9,#007bff);border-radius:10px;white-space:nowrap}
+.api-key-create p{font-size:11px}
+.api-key-list-head{margin:16px 2px 9px}
+.api-key-item{margin:9px 0;padding:16px 17px;border:1px solid #24efff1c;border-radius:19px;background:linear-gradient(135deg,#0b2342,#081a35);box-shadow:0 8px 22px #0003}
+.api-key-item-main{gap:6px}
+.api-key-item-main strong{font-size:14px}
+.api-key-item-main code{font-size:12px}
+.api-key-item-main small{font-size:11px}
+.api-key-revoke{min-height:39px;padding:0 15px;border:1px solid #ff74745c;border-radius:10px;background:#35151b;color:#ffb6b6;font-size:12px}
+.api-key-secret{border-radius:17px;background:#06283c;border-color:#24efff55}
+.api-key-secret-actions button{border-radius:10px}
+.webhook-events{margin:13px 0}
+#webhook-url{width:100%;margin-bottom:10px}
+#webhook-create{width:100%}
+.api-doc-link{margin:0 0 20px}
+@media(max-width:520px){
+ .api-shell{padding:16px 14px 100px}
+ .access-page-header{min-height:82px;margin-bottom:23px;padding:12px 16px;border-radius:24px}
+ .access-back{width:52px;height:52px;flex-basis:52px}
+ .api-intro{margin-bottom:23px}
+ .api-key-create{padding:15px}
+ .api-key-create-row{flex-direction:column}
+ .api-key-create-row button{width:100%}
+ .api-key-item{padding:15px}
+ .api-key-item .api-key-revoke{width:100%}
+}
+
 </style>
 </head>
 <body>
 <section id="reseller-access-denied" class="api-access-denied" hidden><h1>Acceso restringido</h1><p>Esta sección está disponible únicamente para cuentas autorizadas como revendedor API.</p><a href="revendedores.html">Volver al panel de revendedor</a></section>
 <main class="api-shell" id="developer-api-access" hidden>
-<header class="api-topbar"><div class="api-brand"><span class="api-brand-mark"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-11-4 14"/></svg></span><span>GAMERS GOLD <span style="color:#24efff">TOP-UP</span></span></div><a class="api-back" href="revendedores.html">← Volver</a></header>
-<section class="api-intro"><span class="api-eyebrow">CENTRO DE DESARROLLADORES</span><h1>Gestión <span style="color:#24efff">API</span></h1><p>Administra tus credenciales privadas y las integraciones de tu tienda desde un solo lugar.</p></section>
+<header class="access-page-header"><a class="access-back" href="revendedores.html" aria-label="Volver al panel de revendedor"><svg viewBox="0 0 24 24"><path d="M19 12H5m7 7-7-7 7-7"/></svg></a><strong>Acceso API</strong></header>
+<section class="api-intro"><span class="api-eyebrow">Panel de revendedor</span><h1>Acceso API</h1></section>
 <section class="api-section" aria-labelledby="credentials-title">
 <div class="api-section-head"><span class="api-section-icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8 2 2-2 2 2 2-3 3-2-2-2 2"/></svg></span><div><h2 id="credentials-title">Credenciales API</h2><p>Controla el acceso seguro a tu cuenta</p></div></div>
 <button type="button" data-open-api-panel hidden>Gestionar credenciales</button>
