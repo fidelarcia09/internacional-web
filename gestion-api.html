@@ -183,8 +183,8 @@ body{background:var(--bg)}
   <div class="api-key-secret" id="webhook-secret-box" hidden role="status"><strong>Guarda tu nuevo secreto</strong><p>Actualiza este valor en tu servidor. No volverá a mostrarse.</p><code id="webhook-secret"></code><div class="api-key-secret-actions"><button type="button" id="webhook-copy-secret">Copiar secreto</button><button type="button" id="webhook-hide-secret">Ocultar</button></div></div>
   <p class="api-key-feedback" id="webhook-feedback" role="status" aria-live="polite"></p>
 </div>
-<div class="api-key-list-head"><strong>Webhooks configurados</strong><span id="webhook-count">—</span></div>
-<div id="webhook-list" class="api-key-list" aria-live="polite"><p class="panel-loading">Cargando webhooks...</p></div>
+<span id="webhook-count" hidden></span>
+<div id="webhook-list" class="api-key-list" aria-live="polite" hidden></div>
 </section></section>
 <a class="api-doc-link" href="api-docs.html">Consultar documentación completa de la API ↗</a>
 </main>
