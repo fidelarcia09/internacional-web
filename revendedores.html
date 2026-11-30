@@ -601,20 +601,6 @@ h1 em{display:block;margin-top:12px;color:var(--orange);font-style:italic;font-s
 .api-key-revoke{min-height:34px;padding:0 10px;border-color:#ff6b6b55;background:#35151b;color:#ffb6b6;font-size:10px;flex:0 0 auto}
 .api-key-empty,.api-key-feedback{color:#92949c;font-size:12px;line-height:1.5}
 .api-key-feedback{min-height:16px;margin:12px 0 0;color:#24efff}
-.api-connection-test{margin:16px 0 0;padding:15px;border:1px dashed #24efff55;border-radius:13px;background:#00c6ff08}
-.api-connection-test h3{margin:0 0 7px;color:#f5f4f1;font-size:14px}
-.api-connection-test p{margin:0 0 11px;color:#92949c;font-size:11px;line-height:1.5}
-.api-connection-test-row{display:flex;gap:9px}
-.api-connection-test input{flex:1;min-width:0;height:43px;padding:0 12px;border:1px solid #ffffff24;border-radius:10px;outline:none;background:#050b18;color:#f5f4f1;font:12px ui-monospace,monospace}
-.api-connection-test input:focus{border-color:#24efff;box-shadow:0 0 0 3px #24efff18}
-.api-connection-test button{min-height:43px;padding:0 14px;border:1px solid #24efff66;border-radius:10px;background:linear-gradient(110deg,#07334a,#09223c);color:#f5f4f1;font:750 12px var(--font);cursor:pointer}
-.api-connection-test button:disabled{opacity:.55;cursor:wait}
-.api-connection-result{min-height:16px;margin:10px 0 0;color:#92949c;font-size:12px;line-height:1.5}
-.api-connection-result.success{color:#24efff}
-.api-connection-result.error{color:#ff9b9b}
-@media(max-width:520px){.api-connection-test-row{flex-direction:column}.api-connection-test button{width:100%}}
-@media(max-width:520px){.api-key-panel{width:90%;padding:15px}.api-key-create-row{flex-direction:column}.api-key-create button{width:100%}.api-key-item{align-items:flex-start}.api-key-item-main{max-width:65%}.api-key-secret-actions{flex-wrap:wrap}}
-@media(prefers-reduced-motion:reduce){.api-key-panel *{scroll-behavior:auto!important;transition:none!important}}
 </style>
 
 </head>
@@ -710,15 +696,6 @@ h1 em{display:block;margin-top:12px;color:var(--orange);font-style:italic;font-s
     <div class="api-key-list-head"><strong>Tus claves</strong><span id="api-key-count">—</span></div>
     <div id="api-key-list" class="api-key-list" aria-live="polite"><p class="panel-loading">Cargando claves...</p></div>
     <p class="api-key-feedback" id="api-key-feedback" role="status" aria-live="polite"></p>
-    <section class="api-connection-test" aria-labelledby="api-connection-test-title">
-      <h3 id="api-connection-test-title">Prueba temporal de conexión</h3>
-      <p>Introduce tu clave API aquí para verificarla. Se utiliza solo durante esta prueba y no se guarda en el navegador.</p>
-      <div class="api-connection-test-row">
-        <input id="api-connection-test-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="gg_live_..." aria-label="Clave API para probar">
-        <button type="button" id="api-connection-test-button">Probar conexión</button>
-      </div>
-      <p class="api-connection-result" id="api-connection-test-result" role="status" aria-live="polite"></p>
-    </section>
   </section>
 </main>
 <nav class="mobile-nav" aria-label="Navegación inferior" style="--active-index:2">
@@ -919,9 +896,6 @@ import { supabase } from "./supabase-client.js";
   const secretText = document.getElementById("api-key-secret");
   const copyButton = document.getElementById("api-key-copy-secret");
   const hideButton = document.getElementById("api-key-hide-secret");
-  const testKeyInput = document.getElementById("api-connection-test-key");
-  const testButton = document.getElementById("api-connection-test-button");
-  const testResult = document.getElementById("api-connection-test-result");
   if (!accessCard || !panel || !list || !createButton) return;
 
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({
@@ -1066,58 +1040,6 @@ import { supabase } from "./supabase-client.js";
     }
   });
 
-  testButton?.addEventListener("click", async () => {
-    const apiKey = testKeyInput?.value.trim() || "";
-    if (!/^gg_live_[A-Za-z0-9_-]{43}$/.test(apiKey)) {
-      if (testResult) {
-        testResult.className = "api-connection-result error";
-        testResult.textContent = "Introduce una clave API válida con el formato gg_live_.";
-      }
-      testKeyInput?.focus();
-      return;
-    }
-    testButton.disabled = true;
-    testButton.textContent = "Comprobando...";
-    if (testResult) {
-      testResult.className = "api-connection-result";
-      testResult.textContent = "Verificando autenticación segura...";
-    }
-    try {
-      const response = await fetch("https://fyyebxjysrhcxgmgperf.supabase.co/functions/v1/api-v1/v1/ping", {
-        method: "GET",
-        headers: { "x-api-key": apiKey, "Accept": "application/json" },
-        cache: "no-store"
-      });
-      const data = await response.json().catch(() => null);
-      if (response.ok && data?.ok === true && data?.data?.authenticated === true) {
-        const remaining = response.headers.get("X-RateLimit-Remaining");
-        if (testResult) {
-          testResult.className = "api-connection-result success";
-          testResult.textContent = "¡Conexión correcta! API online y clave autenticada." +
-            (remaining !== null ? " Solicitudes restantes en esta ventana: " + remaining + "/60." : "");
-        }
-      } else {
-        const messages = {
-          invalid_api_key: "La clave no es válida, está revocada o ha caducado.",
-          rate_limit_exceeded: "Se alcanzó el límite temporal de solicitudes. Espera un momento.",
-          temporarily_unavailable: "El servicio de autenticación no está disponible ahora."
-        };
-        if (testResult) {
-          testResult.className = "api-connection-result error";
-          testResult.textContent = messages[data?.error] || ("La prueba no se completó (HTTP " + response.status + ").");
-        }
-      }
-    } catch {
-      if (testResult) {
-        testResult.className = "api-connection-result error";
-        testResult.textContent = "No se pudo contactar con la API. Comprueba tu conexión e inténtalo de nuevo.";
-      }
-    } finally {
-      if (testKeyInput) testKeyInput.value = "";
-      testButton.disabled = false;
-      testButton.textContent = "Probar conexión";
-    }
-  });
 
   confirmApiAccess().then(allowed => {
     if (allowed && !accessCard.hidden) loadKeys();
