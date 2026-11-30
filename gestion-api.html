@@ -267,6 +267,25 @@ body{background:var(--bg)}
  .api-doc-link{font-size:10px}
 }
 </style>
+
+<style id="GG_ACCOUNT_NAV_MATCH">
+/* Navegación inferior con el mismo diseño de Cuenta */
+.mobile-nav{position:fixed!important;z-index:10000!important;left:0!important;right:0!important;bottom:0!important;height:65px!important;display:flex!important;justify-content:space-around!important;align-items:center!important;box-sizing:border-box!important;background:#050B18!important;border-top:1px solid rgba(40,228,255,.16)!important;backdrop-filter:none!important}
+.mobile-nav a{position:relative!important;z-index:1!important;isolation:isolate!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-width:54px!important;height:60px!important;color:#858585!important;transition:color .22s ease!important}
+.mobile-nav svg{width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;filter:none!important}
+.mobile-nav small{font-size:8px!important;letter-spacing:.2px!important;color:inherit!important;text-shadow:none!important}
+.mobile-nav a:hover,.mobile-nav a.current{color:#28e4ff!important}
+.mobile-nav a.current:before{content:none!important;display:none!important}
+.mobile-nav a.current svg{stroke:#28e4ff!important;filter:drop-shadow(0 0 4px rgba(40,228,255,.55))!important}
+.mobile-nav a.current small{color:#28e4ff!important;text-shadow:0 0 8px rgba(0,199,255,.35)!important}
+@media(max-width:850px){
+ .mobile-nav{position:fixed!important;inset:auto 0 0 0!important;z-index:10000!important;width:100%!important;height:calc(64px + env(safe-area-inset-bottom,0px))!important;padding:3px 1% env(safe-area-inset-bottom,0px)!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important;align-items:center!important;justify-content:initial!important;background:#050B18!important;border-top:1px solid rgba(40,228,255,.16)!important;isolation:isolate!important;box-sizing:border-box!important}
+ .mobile-nav:before{content:""!important;position:absolute!important;z-index:0!important;top:5px!important;left:1%!important;width:19.6%!important;height:39px!important;border:0!important;border-radius:50%!important;background:radial-gradient(ellipse at center,rgba(0,184,255,.34) 0%,rgba(0,184,255,.15) 42%,rgba(0,184,255,0) 76%)!important;box-shadow:none!important;filter:blur(2px)!important;transform:translateX(calc(var(--active-index,2)*100%))!important;transition:transform .36s cubic-bezier(.22,.75,.25,1)!important;will-change:transform;pointer-events:none!important}
+ .mobile-nav a{min-width:0!important;height:50px!important;gap:1px!important}
+ .mobile-nav svg{width:20px!important;height:20px!important}
+}
+@media(prefers-reduced-motion:reduce){.mobile-nav:before{transition:none!important}.mobile-nav a{transition:none!important}}
+</style>
 </head>
 <body>
 <section id="reseller-access-denied" class="api-access-denied" hidden><h1>Acceso restringido</h1><p>Esta sección está disponible únicamente para cuentas autorizadas como revendedor API.</p><a href="revendedores.html">Volver al panel de revendedor</a></section>
