@@ -690,7 +690,7 @@ h1 em{display:block;margin-top:12px;color:var(--orange);font-style:italic;font-s
         <input id="api-key-name" type="text" maxlength="60" placeholder="Ej. Mi tienda online" autocomplete="off">
         <button type="button" id="api-key-create">Generar clave</button>
       </div>
-      <p>Puedes tener hasta 5 claves activas. La clave completa solo se muestra una vez.</p>
+      <p>Solo puedes tener 1 clave activa por cuenta. Para generar otra, primero debes revocar la clave actual. La clave completa solo se muestra una vez.</p>
     </div>
     <div class="api-key-secret" id="api-key-secret-box" hidden role="status">
       <strong>Guarda tu clave ahora</strong>
@@ -941,6 +941,13 @@ import { supabase } from "./supabase-client.js";
   }[c]));
   const formatDate = value => value ? new Date(value).toLocaleString("es-ES",{dateStyle:"medium",timeStyle:"short"}) : "Nunca";
   let busy = false;
+  let hasActiveKey = false;
+
+  function updateCreateButton() {
+    createButton.disabled = busy || hasActiveKey;
+    createButton.textContent = busy ? "Generando..." : "Generar clave";
+    createButton.title = hasActiveKey ? "Revoca tu clave activa antes de generar otra." : "";
+  }
 
   async function invoke(action, payload = {}) {
     const result = await supabase.functions.invoke("api-key-manager", { body: { action, ...payload } });
@@ -958,7 +965,9 @@ import { supabase } from "./supabase-client.js";
   function renderKeys(keys) {
     const rows = Array.isArray(keys) ? keys : [];
     const active = rows.filter(key => !key.revoked_at && (!key.expires_at || new Date(key.expires_at) > new Date())).length;
-    if (count) count.textContent = active + " activas · " + rows.length + " total";
+    hasActiveKey = active > 0;
+    updateCreateButton();
+    if (count) count.textContent = active + " activa · " + rows.length + " total";
     if (!rows.length) {
       list.innerHTML = '<p class="api-key-empty">Todavía no has creado claves API.</p>';
       return;
@@ -1011,7 +1020,10 @@ import { supabase } from "./supabase-client.js";
   });
 
   createButton.addEventListener("click", async () => {
-    if (busy) return;
+    if (busy || hasActiveKey) {
+      if (hasActiveKey) showFeedback("Ya tienes una clave activa. Revócala antes de generar otra.");
+      return;
+    }
     const name = nameInput.value.trim();
     if (!name || name.length > 60) {
       showFeedback("Escribe un nombre de entre 1 y 60 caracteres.");
@@ -1019,8 +1031,7 @@ import { supabase } from "./supabase-client.js";
       return;
     }
     busy = true;
-    createButton.disabled = true;
-    createButton.textContent = "Generando...";
+    updateCreateButton();
     showFeedback("");
     try {
       const data = await invoke("create",{name});
@@ -1032,14 +1043,13 @@ import { supabase } from "./supabase-client.js";
       secretBox.scrollIntoView({behavior:"smooth",block:"nearest"});
     } catch (error) {
       const messages = {
-        active_key_limit_reached:"Ya tienes 5 claves activas. Revoca una antes de crear otra.",
+        active_key_limit_reached:"Ya tienes una clave activa. Revócala antes de generar otra.",
         api_role_required:"Tu cuenta no tiene permiso para gestionar claves API."
       };
       showFeedback(messages[error.message] || "No se pudo crear la clave. Inténtalo de nuevo.");
     } finally {
       busy = false;
-      createButton.disabled = false;
-      createButton.textContent = "Generar clave";
+      updateCreateButton();
     }
   });
 
@@ -1066,6 +1076,7 @@ import { supabase } from "./supabase-client.js";
     if (!confirm("¿Revocar esta clave? Las conexiones que la utilicen dejarán de funcionar.")) return;
     busy = true;
     button.disabled = true;
+    updateCreateButton();
     try {
       await invoke("revoke",{key_id:button.dataset.revokeKey});
       showFeedback("Clave revocada correctamente.");
@@ -1075,6 +1086,7 @@ import { supabase } from "./supabase-client.js";
       button.disabled = false;
     } finally {
       busy = false;
+      updateCreateButton();
     }
   });
 
