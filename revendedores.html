@@ -603,6 +603,13 @@ h1 em{display:block;margin-top:12px;color:var(--orange);font-style:italic;font-s
 .api-key-feedback{min-height:16px;margin:12px 0 0;color:#24efff}
 </style>
 
+
+<style id="webhook-test-button-ui">
+.webhook-item-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex:0 0 auto;flex-wrap:wrap}
+.api-key-test{min-height:34px;padding:0 11px;border:1px solid #24efff77;border-radius:10px;background:linear-gradient(110deg,#07334a,#09223c);color:#dffaff;font:750 10px var(--font);cursor:pointer}
+.api-key-test:disabled{opacity:.55;cursor:wait}
+@media(max-width:520px){.webhook-item-actions{width:100%;justify-content:flex-start}.webhook-item-actions button{flex:1 1 auto}}
+</style>
 </head>
 <body>
 <section id="reseller-access-denied" role="status" hidden>
@@ -1112,7 +1119,7 @@ import { supabase } from "./supabase-client.js";
       const state=item.enabled?"Activo":"Desactivado";
       const events=(item.events||[]).join(", ");
       return '<article class="api-key-item '+(!item.enabled?'revoked':'')+'"><div class="api-key-item-main"><strong>'+esc(item.url)+'</strong><small>'+esc(events)+' · '+state+'</small><small>Creado '+esc(new Date(item.created_at).toLocaleString("es-ES"))+'</small></div>'+
-        (item.enabled?'<button type="button" class="api-key-revoke" data-disable-webhook="'+esc(item.id)+'">Desactivar</button>':'')+'</article>';
+        (item.enabled?'<div class="webhook-item-actions"><button type="button" class="api-key-test" data-test-webhook="'+esc(item.id)+'">Enviar prueba</button><button type="button" class="api-key-revoke" data-disable-webhook="'+esc(item.id)+'">Desactivar</button></div>':'')+'</article>';
     }).join("");
   }
   async function load(){
@@ -1151,6 +1158,21 @@ import { supabase } from "./supabase-client.js";
   });
   hideButton.addEventListener("click",()=>{secretText.textContent="";secretBox.hidden=true;message("Secreto ocultado en pantalla.")});
   list.addEventListener("click",async event=>{
+    const testButton=event.target.closest("[data-test-webhook]");
+    if(testButton&&!busy){
+      busy=true;testButton.disabled=true;const originalText=testButton.textContent;testButton.textContent="Enviando...";
+      try{
+        const data=await invoke("test",{webhook_id:testButton.dataset.testWebhook});
+        const result=data.test||{};
+        if(result.delivered)message("Prueba recibida correctamente · HTTP "+result.http_status+".");
+        else if(result.http_status)message("El servidor respondió HTTP "+result.http_status+". Revisa el receptor.");
+        else message("No se pudo conectar con el servidor. Comprueba la URL y que esté disponible.");
+      }catch(e){
+        const errors={webhook_not_enabled:"Este webhook está desactivado.",webhook_destination_not_allowed:"El destino ya no supera la validación de seguridad.",webhook_not_found:"No se encontró ese webhook."};
+        message(errors[e.message]||"No se pudo enviar la prueba. Inténtalo de nuevo.");
+      }finally{busy=false;testButton.disabled=false;testButton.textContent=originalText}
+      return;
+    }
     const button=event.target.closest("[data-disable-webhook]");
     if(!button||busy)return;
     if(!confirm("¿Desactivar este webhook? Dejará de recibir nuevos eventos."))return;
