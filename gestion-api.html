@@ -137,8 +137,6 @@ body{background:var(--bg)}
 <div class="api-section-head"><span class="api-section-icon"><svg viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 1 7.7 1.5M16 17a4 4 0 1 1-7.7-1.5M7 12h10m-2-2 2 2-2 2M9 10l-2 2 2 2"/></svg></span><div><h2 id="webhook-title">Integraciones Webhook</h2><p>Recibe notificaciones automáticas de tus pedidos</p></div></div>
 <button type="button" data-open-webhook-panel hidden>Gestionar webhooks</button>
 <section class="api-key-panel" id="webhook-panel" hidden>
-<div class="api-key-create"><label for="webhook-url">URL HTTPS de tu servidor</label><input id="webhook-url" type="url" maxlength="2048" placeholder="https://tuservidor.com/webhooks/gamers-gold" autocomplete="url"><div class="webhook-events"><label><input type="checkbox" id="webhook-completed" checked> Pedido completado</label><label><input type="checkbox" id="webhook-failed" checked> Pedido fallido</label></div><button type="button" id="webhook-create">Generar secreto y crear webhook</button><p>Máximo 3 webhooks activos. El secreto se genera aquí y solo se muestra una vez.</p></div>
-<div class="api-key-secret" id="webhook-secret-box" hidden role="status"><strong>Guarda tu secreto privado ahora</strong><p>Úsalo en tu servidor para verificar la firma HMAC-SHA256. No volverá a mostrarse.</p><code id="webhook-secret"></code><div class="api-key-secret-actions"><button type="button" id="webhook-copy-secret">Copiar secreto</button><button type="button" id="webhook-hide-secret">Ocultar secreto</button></div></div>
 <div class="api-key-list-head"><strong>Tus webhooks</strong><span id="webhook-count">—</span></div><div id="webhook-list" class="api-key-list" aria-live="polite"><p class="panel-loading">Cargando webhooks...</p></div><p class="api-key-feedback" id="webhook-feedback" role="status" aria-live="polite"></p>
 </section></section>
 <a class="api-doc-link" href="api-docs.html">Consultar documentación completa de la API ↗</a>
@@ -203,7 +201,7 @@ import { supabase } from "./supabase-client.js";
         '<small>'+state+' · Creada '+escapeHtml(formatDate(key.created_at))+
         (key.last_used_at ? ' · Último uso '+escapeHtml(formatDate(key.last_used_at)) : ' · Sin usos todavía')+
         '</small></div>'+
-        (!revoked ? '<button type="button" class="api-key-test" data-change-key="'+escapeHtml(key.id)+'">Cambiar</button>' : '')+
+        (!revoked ? '<div class="webhook-item-actions"><button type="button" class="api-key-test" data-change-key="'+escapeHtml(key.id)+'">Cambiar</button><button type="button" class="api-key-revoke" data-revoke-key="'+escapeHtml(key.id)+'">Revocar</button></div>' : '')+
         '</article>';
     }).join("");
   }
@@ -283,9 +281,17 @@ import { supabase } from "./supabase-client.js";
   });
 
   list.addEventListener("click", async event => {
-    const button = event.target.closest("[data-change-key]");
-    if (!button || busy || !activeKeyRecord) return;
-    await rotateKey(activeKeyRecord);
+    const changeButton = event.target.closest("[data-change-key]");
+    const revokeButton = event.target.closest("[data-revoke-key]");
+    if (busy) return;
+    if (changeButton && activeKeyRecord) { await rotateKey(activeKeyRecord); return; }
+    if (revokeButton && activeKeyRecord && confirm("¿Revocar esta clave API? Dejará de funcionar inmediatamente y no podrás recuperarla.")) {
+      busy = true; revokeButton.disabled = true; revokeButton.textContent = "Revocando...";
+      showFeedback("Revocando clave API...");
+      try { await invoke("revoke", { key_id: activeKeyRecord.id }); showFeedback("Clave API revocada correctamente."); await loadKeys(); }
+      catch (error) { showFeedback("No se pudo revocar la clave: " + (error.message || "error desconocido")); await loadKeys(); }
+      finally { busy = false; }
+    }
   });
 
 
@@ -297,103 +303,16 @@ import { supabase } from "./supabase-client.js";
 <script type="module">
 import { supabase } from "./supabase-client.js";
 (() => {
-  const panel=document.getElementById("webhook-panel");
-  const openButton=document.querySelector("[data-open-webhook-panel]");
-  const closeButton=document.querySelector("[data-close-webhook-panel]");
-  const urlInput=document.getElementById("webhook-url");
-  const createButton=document.getElementById("webhook-create");
-  const list=document.getElementById("webhook-list");
-  const feedback=document.getElementById("webhook-feedback");
-  const secretBox=document.getElementById("webhook-secret-box");
-  const secretText=document.getElementById("webhook-secret");
-  const count=document.getElementById("webhook-count");
-  const copyButton=document.getElementById("webhook-copy-secret");
-  const hideButton=document.getElementById("webhook-hide-secret");
-  if(!panel||!openButton||!createButton||!list)return;
-  let busy=false;
-  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  async function invoke(action,payload={}){
-    const {data,error}=await supabase.functions.invoke("reseller-webhook-manager",{body:{action,...payload}});
-    if(error||!data?.ok)throw new Error(data?.error||error?.message||"webhook_manager_unavailable");
-    return data;
-  }
-  function message(value){feedback.textContent=value||"";}
-  function render(rows){
-    const items=Array.isArray(rows)?rows:[];
-    const active=items.filter(x=>x.enabled).length;
-    count.textContent=active+" activos · "+items.length+" total";
-    if(!items.length){list.innerHTML='<p class="api-key-empty">Todavía no has creado webhooks.</p>';return;}
-    list.innerHTML=items.map(item=>{
-      const state=item.enabled?"Activo":"Desactivado";
-      const events=(item.events||[]).join(", ");
-      return '<article class="api-key-item '+(!item.enabled?'revoked':'')+'"><div class="api-key-item-main"><strong>'+esc(item.url)+'</strong><small>'+esc(events)+' · '+state+'</small><small>Creado '+esc(new Date(item.created_at).toLocaleString("es-ES"))+'</small></div>'+
-        (item.enabled?'<div class="webhook-item-actions"><button type="button" class="api-key-test" data-test-webhook="'+esc(item.id)+'">Enviar prueba</button><button type="button" class="api-key-revoke" data-disable-webhook="'+esc(item.id)+'">Desactivar</button></div>':'')+'</article>';
-    }).join("");
-  }
-  async function load(){
-    list.innerHTML='<p class="panel-loading">Cargando webhooks...</p>';
-    try{const data=await invoke("list");render(data.webhooks)}catch(e){list.innerHTML='<p class="api-key-empty">No se pudieron cargar los webhooks. '+esc(e.message)+'</p>'}
-  }
-  openButton.addEventListener("click",async()=>{
-    panel.hidden=false;panel.scrollIntoView({behavior:"smooth",block:"start"});message("");await load();
-  });
-  closeButton?.addEventListener("click",()=>{
-    panel.hidden=true;secretText.textContent="";secretBox.hidden=true;message("");
-  });
-  createButton.addEventListener("click",async()=>{
-    if(busy)return;
-    const url=urlInput.value.trim();
-    const events=[];
-    if(document.getElementById("webhook-completed").checked)events.push("order.completed");
-    if(document.getElementById("webhook-failed").checked)events.push("order.failed");
-    if(!url){message("Introduce la URL HTTPS de tu servidor.");urlInput.focus();return}
-    if(!events.length){message("Selecciona al menos un tipo de evento.");return}
-    busy=true;createButton.disabled=true;createButton.textContent="Creando...";
-    try{
-      const data=await invoke("create",{url,events});
-      secretText.textContent=data.secret;secretBox.hidden=false;urlInput.value="";
-      message("Webhook creado. Copia y guarda el secreto ahora; no volverá a mostrarse.");
-      await load();secretBox.scrollIntoView({behavior:"smooth",block:"nearest"});
-    }catch(e){
-      const errors={webhook_endpoint_limit_reached:"Ya tienes 3 webhooks activos. Desactiva uno antes de crear otro.",webhook_url_not_allowed:"La URL debe ser HTTPS, pública y no puede apuntar a una dirección privada.",invalid_webhook_events:"Selecciona al menos un evento.",api_role_required:"Tu cuenta no tiene permiso para gestionar webhooks."};
-      message(errors[e.message]||"No se pudo crear el webhook. "+e.message);
-    }finally{busy=false;createButton.disabled=false;createButton.textContent="Generar secreto y crear webhook"}
-  });
-  copyButton.addEventListener("click",async()=>{
-    if(!secretText.textContent)return;
-    try{await navigator.clipboard.writeText(secretText.textContent);copyButton.textContent="¡Copiado!";setTimeout(()=>copyButton.textContent="Copiar secreto",1600)}
-    catch{message("No se pudo copiar automáticamente. Mantén pulsado el secreto para copiarlo.")}
-  });
-  hideButton.addEventListener("click",()=>{secretText.textContent="";secretBox.hidden=true;message("Secreto ocultado en pantalla.")});
-  list.addEventListener("click",async event=>{
-    const testButton=event.target.closest("[data-test-webhook]");
-    if(testButton&&!busy){
-      busy=true;testButton.disabled=true;const originalText=testButton.textContent;testButton.textContent="Enviando...";
-      try{
-        const data=await invoke("test",{webhook_id:testButton.dataset.testWebhook});
-        const result=data.test||{};
-        if(result.delivered)message("Prueba recibida correctamente · HTTP "+result.http_status+".");
-        else if(result.http_status)message("El servidor respondió HTTP "+result.http_status+". Revisa el receptor.");
-        else message("No se pudo conectar con el servidor. Comprueba la URL y que esté disponible.");
-      }catch(e){
-        const errors={webhook_not_enabled:"Este webhook está desactivado.",webhook_destination_not_allowed:"El destino ya no supera la validación de seguridad.",webhook_not_found:"No se encontró ese webhook."};
-        message(errors[e.message]||"No se pudo enviar la prueba. Inténtalo de nuevo.");
-      }finally{busy=false;testButton.disabled=false;testButton.textContent=originalText}
-      return;
-    }
-    const button=event.target.closest("[data-disable-webhook]");
-    if(!button||busy)return;
-    if(!confirm("¿Desactivar este webhook? Dejará de recibir nuevos eventos."))return;
-    busy=true;button.disabled=true;
-    try{await invoke("disable",{webhook_id:button.dataset.disableWebhook});message("Webhook desactivado.");await load()}
-    catch(e){message("No se pudo desactivar el webhook.");button.disabled=false}
-    finally{busy=false}
-  });
-  supabase.auth.getSession().then(async ({data:{session}})=>{
-    if(!session?.user)return;
-    const {data,error}=await supabase.from("user_roles").select("role_id").eq("user_id",session.user.id).eq("role_id","api").maybeSingle();
-    if(!error&&data)openButton.click();
-  });
+ const panel=document.getElementById("webhook-panel"),openButton=document.querySelector("[data-open-webhook-panel]"),list=document.getElementById("webhook-list"),feedback=document.getElementById("webhook-feedback"),count=document.getElementById("webhook-count");
+ if(!panel||!openButton||!list)return;let busy=false;
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const message=v=>{feedback.textContent=v||""};
+ async function invoke(action,payload={}){const {data,error}=await supabase.functions.invoke("reseller-webhook-manager",{body:{action,...payload}});if(error||!data?.ok)throw new Error(data?.error||error?.message||"webhook_manager_unavailable");return data}
+ function render(rows){const items=Array.isArray(rows)?rows:[];count.textContent=items.filter(x=>x.enabled).length+" activos · "+items.length+" total";if(!items.length){list.innerHTML='<p class="api-key-empty">Todavía no hay webhooks configurados.</p>';return}list.innerHTML=items.map(item=>'<article class="api-key-item '+(!item.enabled?'revoked':'')+'"><div class="api-key-item-main"><strong>'+esc(item.url)+'</strong><small>'+esc((item.events||[]).join(", "))+' · '+(item.enabled?"Activo":"Desactivado")+'</small><small>Creado '+esc(new Date(item.created_at).toLocaleString("es-ES"))+'</small></div>'+(item.enabled?'<div class="webhook-item-actions"><button type="button" class="api-key-test" data-test-webhook="'+esc(item.id)+'">Probar webhook</button><button type="button" class="api-key-revoke" data-disable-webhook="'+esc(item.id)+'">Desactivar</button></div>':'')+'</article>').join("")}
+ async function load(){list.innerHTML='<p class="panel-loading">Cargando integraciones...</p>';try{const data=await invoke("list");render(data.webhooks)}catch(e){list.innerHTML='<p class="api-key-empty">No se pudieron cargar las integraciones. '+esc(e.message)+'</p>'}}
+ openButton.addEventListener("click",async()=>{panel.hidden=false;panel.scrollIntoView({behavior:"smooth",block:"start"});message("");await load()});
+ list.addEventListener("click",async event=>{const test=event.target.closest("[data-test-webhook]"),disable=event.target.closest("[data-disable-webhook]");if(busy)return;if(test){busy=true;test.disabled=true;test.textContent="Enviando...";try{const data=await invoke("test",{webhook_id:test.dataset.testWebhook}),r=data.test||{};message(r.delivered?"Prueba recibida correctamente · HTTP "+r.http_status+".":r.http_status?"El servidor respondió HTTP "+r.http_status+". Revisa el receptor.":"No se pudo conectar con el servidor.")}catch(e){message("No se pudo probar el webhook: "+e.message)}finally{busy=false;test.disabled=false;test.textContent="Probar webhook"}return}if(disable&&confirm("¿Desactivar este webhook? Dejará de recibir nuevos eventos.")){busy=true;disable.disabled=true;try{await invoke("disable",{webhook_id:disable.dataset.disableWebhook});message("Webhook desactivado.");await load()}catch(e){message("No se pudo desactivar el webhook: "+e.message);disable.disabled=false}finally{busy=false}}});
+ supabase.auth.getSession().then(async({data:{session}})=>{if(!session?.user)return;const {data,error}=await supabase.from("user_roles").select("role_id").eq("user_id",session.user.id).eq("role_id","api").maybeSingle();if(!error&&data)openButton.click()});
 })();
 </script>
 <script>
