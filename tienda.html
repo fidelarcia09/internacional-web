@@ -1390,6 +1390,7 @@ if ("serviceWorker" in navigator) {
 .gift-grid .product.amazon{--gift-accent:#FF9900;--gift-accent-rgb:255,153,0}
 .gift-grid .product.netflix{--gift-accent:#E50914;--gift-accent-rgb:229,9,20}
 .gift-grid .product.gamestop{--gift-accent:#E31837;--gift-accent-rgb:227,24,55}
+.gift-grid .product.telegram-stars{--gift-accent:#229ED9;--gift-accent-rgb:34,158,217}
 /* El marco se dibuja con SVG porque un border CSS rectangular no puede trazar
    el lado diagonal: el path usa el mismo corte de 16px de la tarjeta. */
 .gift-grid .visual:after{content:none!important;display:none!important}
@@ -1448,7 +1449,7 @@ if ("serviceWorker" in navigator) {
 </script>
 <script id="gg-gift-card-outline-init">
 (()=> {
-  const cards=document.querySelectorAll("#gift-grid .product");
+  const cards=document.querySelectorAll("#gift-grid .product, #services-grid .telegram-stars");
   const makeOutline=(visual)=>{
     if(visual.querySelector(".gift-card-outline"))return;
     const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
