@@ -442,11 +442,90 @@ body{
 </style>
 
 <style id="gg-support-ticket-numbers-clean">
-.ticket-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;max-height:none!important;overflow:visible!important;padding:0!important}
-.ticket-item.ticket-number-only{display:grid!important;place-items:center!important;min-height:62px!important;padding:8px!important;border:1px solid rgba(0,198,255,.25)!important;border-radius:12px!important;background:#081a35!important;color:#f5f4f1!important;font:800 20px var(--font)!important;text-align:center!important;transition:border-color .2s,background .2s,transform .2s!important}
-.ticket-item.ticket-number-only:hover,.ticket-item.ticket-number-only.active{border-color:#00c6ff!important;background:linear-gradient(145deg,#007bff30,#00c6ff1c)!important;color:#24efff!important;transform:translateY(-1px)!important}
-@media(max-width:420px){.ticket-list{gap:7px!important}.ticket-item.ticket-number-only{min-height:56px!important;font-size:18px!important}}
-@media(prefers-reduced-motion:reduce){.ticket-item.ticket-number-only{transition:none!important}}
+/* Cada ticket ocupa una fila completa y muestra sus datos en orden vertical. */
+#ticketList{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ flex-wrap:nowrap!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ gap:8px!important;
+ width:100%!important;
+ max-height:480px!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ padding:0!important;
+}
+#ticketList>.ticket-item{
+ display:block!important;
+ flex:0 0 auto!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:100%!important;
+ min-height:0!important;
+ box-sizing:border-box!important;
+ margin:0!important;
+ padding:13px 14px!important;
+ border:1px solid rgba(0,198,255,.2)!important;
+ border-radius:12px!important;
+ background:linear-gradient(145deg,#0b203b,#081a35)!important;
+ color:#f5f4f1!important;
+ text-align:left!important;
+}
+#ticketList>.ticket-item:hover,#ticketList>.ticket-item.active{
+ border-color:#00c6ff!important;
+ background:linear-gradient(110deg,#0b2b4d,#0a1b32)!important;
+}
+#ticketList .ticket-item-top{
+ display:flex!important;
+ align-items:flex-start!important;
+ justify-content:space-between!important;
+ gap:9px!important;
+ width:100%!important;
+}
+#ticketList .ticket-item strong{
+ display:block!important;
+ flex:1 1 auto!important;
+ min-width:0!important;
+ font-size:12px!important;
+ line-height:1.45!important;
+ overflow-wrap:anywhere!important;
+}
+#ticketList .ticket-item small{
+ display:block!important;
+ margin-top:7px!important;
+ color:#aab8cc!important;
+ font-size:10px!important;
+ line-height:1.45!important;
+}
+#ticketList .ticket-item .ticket-status{
+ display:inline-block!important;
+ flex:0 0 auto!important;
+ margin:0!important;
+ white-space:nowrap!important;
+}
+#ticketList .ticket-item .ticket-code{
+ display:block!important;
+ margin-top:8px!important;
+ color:#24efff!important;
+ font-size:10px!important;
+ font-weight:800!important;
+ letter-spacing:.5px!important;
+}
+#ticketList .ticket-item .ticket-item-category{
+ display:block!important;
+ margin-top:6px!important;
+ color:#c0c7d2!important;
+ font-size:10px!important;
+ font-weight:700!important;
+}
+@media(max-width:620px){
+ #ticketList{max-height:55vh!important;overflow-y:auto!important}
+ #ticketList>.ticket-item{flex:0 0 auto!important;width:100%!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #ticketList>.ticket-item{transition:none!important}
+}
 </style>
 
 
