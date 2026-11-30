@@ -340,6 +340,51 @@ async function createOrder(req: Request, userId: string) {
       playerId.length > 100 || serverId.length > 100) {
     return response({ ok: false, error: "invalid_request" }, 422);
   }
+  const quantity = body.quantity === undefined ? 1 : Number(body.quantity);
+  if (!Number.isInteger(quantity) || quantity !== 1) {
+    return response({ ok: false, error: "quantity_not_supported", message: "Use quantity 1; multi-item orders will be added separately." }, 422);
+  }
+
+  const clientReference = "api-v1:" + buyerRef;
+  const existingQuery = new URLSearchParams({
+    select: "id,order_code,amount_usdt,status,product_sku,player_id,game,server_id,delivery_email",
+    user_id: "eq." + userId,
+    client_reference: "eq." + clientReference,
+    limit: "1",
+  });
+  const existingResult = await rest("usdt_orders?" + existingQuery.toString());
+  if (!existingResult.ok || !Array.isArray(existingResult.data)) throw new Error("idempotency_lookup_failed");
+  const existingOrder = existingResult.data[0] ?? null;
+  if (existingOrder) {
+    const giftCardRequest = productKey.startsWith("giftcard/");
+    const sameRequest = existingOrder.product_sku === productKey &&
+      existingOrder.game === game &&
+      (giftCardRequest
+        ? String(existingOrder.delivery_email ?? "").toLowerCase() === deliveryEmail
+        : String(existingOrder.player_id ?? "") === playerId && String(existingOrder.server_id ?? "") === serverId);
+    if (!sameRequest) return response({ ok: false, error: "buyer_ref_conflict" }, 409);
+
+    const existingLocal = await getOrderByUsdtId(existingOrder.id);
+    if (existingOrder.status === "completed" || existingLocal?.status === "delivered") {
+      try { await rpc("complete_usdt_purchase_order", { p_order_id: existingOrder.id }); }
+      catch (error) {
+        console.error("PUBLIC_API_IDEMPOTENT_COMPLETE_PENDING", existingOrder.id, error);
+        return response({ ok: true, pending_confirmation: true, data: { order: { id: existingOrder.id, code: existingOrder.order_code, buyer_ref: buyerRef, status: "pending" }, amount_usdt: String(existingOrder.amount_usdt), currency: "USDT" } }, 202);
+      }
+      return response({ ok: true, data: { order: { id: existingOrder.id, code: existingOrder.order_code, buyer_ref: buyerRef, status: "completed", delivery_note: existingLocal?.delivery_note ?? null }, amount_usdt: String(existingOrder.amount_usdt), currency: "USDT" } });
+    }
+    if (existingOrder.status === "failed" || existingLocal?.status === "failed") {
+      try { await rpc("fail_usdt_purchase_order", { p_order_id: existingOrder.id }); }
+      catch (error) {
+        console.error("PUBLIC_API_IDEMPOTENT_REFUND_PENDING", existingOrder.id, error);
+        return response({ ok: true, pending_confirmation: true, data: { order: { id: existingOrder.id, code: existingOrder.order_code, buyer_ref: buyerRef, status: "pending" }, amount_usdt: String(existingOrder.amount_usdt), currency: "USDT" } }, 202);
+      }
+      return response({ ok: false, refunded: true, error: "previous_order_failed", data: { order: { id: existingOrder.id, code: existingOrder.order_code, buyer_ref: buyerRef, status: "failed" }, amount_usdt: String(existingOrder.amount_usdt), currency: "USDT" } }, 409);
+    }
+    if (existingLocal?.provider_order_id) {
+      return response({ ok: true, pending_confirmation: true, data: { order: { id: existingOrder.id, code: existingOrder.order_code, buyer_ref: buyerRef, status: "pending" }, amount_usdt: String(existingOrder.amount_usdt), currency: "USDT" } }, 202);
+    }
+  }
 
   const productQuery = new URLSearchParams({
     select: "provider_product_id,game,product_type,name,region,cost,cost_currency,available,requires_player_id,requires_zone_id",
@@ -354,7 +399,12 @@ async function createOrder(req: Request, userId: string) {
   const productResult = await rest("provider_products?" + productQuery.toString());
   if (!productResult.ok || !Array.isArray(productResult.data)) throw new Error("catalog_lookup_failed");
   const product = productResult.data[0];
-  if (!product) return response({ ok: false, error: "product_unavailable" }, 409);
+  if (!product) {
+    if (existingOrder) {
+      return response({ ok: true, pending_confirmation: true, data: { order: { id: existingOrder.id, code: existingOrder.order_code, buyer_ref: buyerRef, status: "pending" }, amount_usdt: String(existingOrder.amount_usdt), currency: "USDT" } }, 202);
+    }
+    return response({ ok: false, error: "product_unavailable" }, 409);
+  }
 
   const isGiftCard = String(product.product_type).toUpperCase() === "GIFTCARD";
   if (!isGiftCard && String(product.product_type).toUpperCase() !== "TOPUP") {
@@ -374,7 +424,28 @@ async function createOrder(req: Request, userId: string) {
 
   const discount = await resellerDiscount(userId);
   const amount = centsToDecimal(priceInCents(product.cost, discount));
-  const clientReference = "api-v1:" + buyerRef;
+  if (body.dry_run === true) {
+    const requiredFields = isGiftCard
+      ? ["delivery_email"]
+      : [
+          ...(product.requires_player_id ? ["player_id"] : []),
+          ...(product.requires_zone_id ? ["server_id"] : []),
+        ];
+    return response({
+      ok: true,
+      data: {
+        dry_run: true,
+        order_will_be_created: false,
+        buyer_ref: buyerRef,
+        product: { product_key: productKey, game, kind: isGiftCard ? "giftcard" : "topup", name: product.name, region: product.region },
+        amount_usdt: amount,
+        currency: "USDT",
+        reseller_discount_percent: discount,
+        required_fields: requiredFields,
+        message: "Quote only. No balance was charged and no supplier order was submitted.",
+      },
+    });
+  }
   let purchaseData: any;
   try {
     purchaseData = await rpc("api_purchase_rechargegames_order", {
