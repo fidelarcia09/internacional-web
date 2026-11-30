@@ -193,7 +193,7 @@ function verifyWebhook(rawBody, headers, secret) {
   const timestamp = headers["x-gg-timestamp"];
   const received = headers["x-gg-signature"] || "";
 
-  if (!/^\\d+$/.test(String(timestamp || ""))) return false;
+  if (!/^\d+$/.test(String(timestamp || ""))) return false;
   if (Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) return false;
   if (!/^sha256=[a-f0-9]{64}$/i.test(received)) return false;
 
