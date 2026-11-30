@@ -90,6 +90,16 @@ footer{padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font
 <pre>curl "https://fyyebxjysrhcxgmgperf.supabase.co/functions/v1/api-v1/v1/products?game=free-fire&amp;page=1&amp;limit=50" \
   -H "Authorization: Bearer $GG_API_KEY"</pre>
 <p>Cada producto incluye <code class="inline-code">product_key</code>, <code class="inline-code">game</code>, <code class="inline-code">kind</code>, <code class="inline-code">name</code>, <code class="inline-code">region</code>, <code class="inline-code">price_usdt</code>, requisitos de ID/servidor y disponibilidad de validación.</p>
+<p>La respuesta del catálogo identifica nuestra API con el campo superior <code class="inline-code">provider</code>, cuyo valor es <code class="inline-code">gamersgoldtopup</code>. Este campo identifica la plataforma que ofrece la API; no indica qué proveedor externo procesa cada recarga.</p>
+<pre>{
+  "ok": true,
+  "provider": "gamersgoldtopup",
+  "data": {
+    "currency": "USDT",
+    "reseller_discount_percent": 1,
+    "products": []
+  }
+}</pre>
 <div class="note">Usa siempre el <code class="inline-code">product_key</code> devuelto por el catálogo. No construyas ni modifiques ese valor manualmente. Los precios pueden cambiar al sincronizarse el catálogo; el servidor vuelve a comprobar el precio al crear el pedido.</div>
 </section>
 <section id="saldo"><h2>4. Consultar saldo</h2>
