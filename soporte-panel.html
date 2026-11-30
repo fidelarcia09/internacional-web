@@ -119,11 +119,15 @@
 .ticket-list-head{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-bottom:1px solid #282b32;color:#f3f3f4;font-size:13px}
 .ticket-list-head button,.ticket-close{border:0;background:transparent;color:#45d9ff;font-size:23px;cursor:pointer}
 .ticket-list{max-height:450px;overflow:auto;padding:7px}
-.ticket-item{display:block;width:100%;padding:11px;text-align:left;border:1px solid transparent;border-radius:10px;background:transparent;color:#f3f3f4;cursor:pointer}
-.ticket-item:hover,.ticket-item.active{border-color:#1f6a75;background:#0f2124}
-.ticket-item strong{display:block;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
-.ticket-item small{display:block;margin-top:5px;color:#9b9da6;font-size:10px}
-.ticket-item .ticket-code{color:#45d9ff;font-weight:800;letter-spacing:.5px}
+.ticket-item{display:block;width:100%;padding:13px 12px;margin:0 0 8px;text-align:left;border:1px solid #252d39;border-radius:12px;background:linear-gradient(145deg,#101a2a,#0b1220);color:#f3f3f4;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.ticket-item:hover,.ticket-item.active{border-color:#087fa8;background:linear-gradient(145deg,#10283b,#0b1929)}
+.ticket-item:active{transform:scale(.99)}
+.ticket-item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:9px}
+.ticket-item strong{display:block;min-width:0;font-size:12px;line-height:1.4;font-weight:800;overflow-wrap:anywhere}
+.ticket-item small{display:block;margin-top:7px;color:#a3aab6;font-size:10px;line-height:1.45}
+.ticket-item .ticket-code{display:block;margin-top:8px;color:#45d9ff;font-size:10px;font-weight:800;letter-spacing:.5px}
+.ticket-item .ticket-item-category{display:inline-block;margin-top:7px;color:#c0c7d2;font-size:9px;font-weight:700}
+.ticket-item .ticket-status{flex:0 0 auto;margin:0;white-space:nowrap}
 .ticket-status{display:inline-block;margin-top:7px;padding:4px 7px;border-radius:20px;background:#272a31;color:#d6d7dc;font-size:9px;font-weight:800}
 .ticket-status.abierto{background:#162c35;color:#7fdcff}.ticket-status.respondido{background:#142c25;color:#9be0bd}.ticket-status.cerrado{background:#292b31;color:#c1c2c8}
 .ticket-empty{padding:18px 10px;color:#92949d;text-align:center;font-size:12px}
@@ -532,10 +536,25 @@ async function loadTickets(){
     else {state.activeTicket=null;renderEmptyDetail();}
   }
 }
+function ticketListDate(value){
+  if(!value)return "";
+  const date=new Date(value);
+  if(Number.isNaN(date.getTime()))return "";
+  return date.toLocaleString("es-ES",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}).replace(",","");
+}
 function renderTickets(){
   const list=$("ticketList");
   if(!state.tickets.length){list.innerHTML='<p class="ticket-empty">'+(state.isSupport?"Todavía no hay tickets.":"Aún no has creado ningún ticket.")+'</p>';return;}
-  list.innerHTML=state.tickets.map(t=>'<button type="button" class="ticket-item '+(state.activeTicket?.id===t.id?"active":"")+'" data-ticket="'+esc(t.id)+'"><strong>'+esc(t.subject)+'</strong><small><span class="ticket-code">'+esc(t.ticket_code)+'</span> · '+esc(t.category)+'</small><span class="ticket-status '+esc(t.status)+'">'+statusLabel(t.status)+'</span>'+(state.isSupport?'<small>Usuario: '+esc(t.user_id.slice(0,8))+'…</small>':'')+'</button>').join("");
+  list.innerHTML=state.tickets.map(t=>{
+    const date=ticketListDate(t.last_message_at||t.created_at);
+    return '<button type="button" class="ticket-item '+(state.activeTicket?.id===t.id?"active":"")+'" data-ticket="'+esc(t.id)+'">'+
+      '<div class="ticket-item-top"><strong>'+esc(t.subject||"Sin asunto")+'</strong><span class="ticket-status '+esc(t.status)+'">'+statusLabel(t.status)+'</span></div>'+
+      (date?'<small>'+esc(date)+'</small>':"")+
+      '<span class="ticket-code">'+esc(t.ticket_code||"")+'</span>'+
+      '<span class="ticket-item-category">'+esc(t.category||"")+'</span>'+
+      (state.isSupport?'<small>Usuario: '+esc((t.user_id||"").slice(0,8))+'…</small>':"")+
+    '</button>';
+  }).join("");
   list.querySelectorAll("[data-ticket]").forEach(btn=>btn.addEventListener("click",()=>{const t=state.tickets.find(x=>x.id===btn.dataset.ticket);if(t)openTicket(t)}));
 }
 function renderEmptyDetail(){
