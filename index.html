@@ -914,6 +914,23 @@ if ("serviceWorker" in navigator) {
  }
 }
 </style>
+<style id="home-drawer-scroll-lock">
+@media(max-width:620px){
+ html.drawer-open,body.drawer-open{
+  overflow:hidden!important;
+  overscroll-behavior:none!important;
+  touch-action:none!important;
+ }
+ .topbar nav.mobile-open{
+  overscroll-behavior:contain!important;
+  touch-action:pan-y!important;
+  -webkit-overflow-scrolling:touch!important;
+ }
+ .topbar nav.mobile-open .community-heading{
+  top:40%!important;
+ }
+}
+</style>
 </head>
 <body>
 <header class="topbar"><button class="menu" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><a class="brand" href="#" aria-label="Gamers Gold Top-Up, inicio">
@@ -1021,11 +1038,15 @@ if (menu && desktopNav) {
   const closeButton = desktopNav.querySelector(".drawer-close");
   const closeMenu = () => {
     desktopNav.classList.remove("mobile-open");
+    document.documentElement.classList.remove("drawer-open");
+    document.body.classList.remove("drawer-open");
     menu.setAttribute("aria-expanded", "false");
   };
   closeButton?.addEventListener("click", closeMenu);
   menu.addEventListener("click", () => {
     const opened = desktopNav.classList.toggle("mobile-open");
+    document.documentElement.classList.toggle("drawer-open", opened);
+    document.body.classList.toggle("drawer-open", opened);
     menu.setAttribute("aria-expanded", String(opened));
   });
   desktopNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
