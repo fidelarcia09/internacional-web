@@ -206,7 +206,7 @@ function verifyWebhook(rawBody, headers, secret) {
 <tr><td>409</td><td>product_unavailable / buyer_ref_conflict</td><td>Producto no disponible o referencia reutilizada con datos diferentes.</td></tr>
 <tr><td>422</td><td>invalid_request / validation_not_supported</td><td>Parámetros inválidos o función no disponible para ese juego.</td></tr>
 <tr><td>409</td><td>webhook_endpoint_limit_reached</td><td>La cuenta ya tiene 3 destinos activos.</td></tr>
-<tr><td>422</td><td>webhook_url_not_allowed / invalid_webhook_events</td><td>Destino no permitido o eventos inválidos.</td></tr>
+<tr><td>422</td><td>invalid_webhook_url / webhook_url_not_allowed / invalid_webhook_events</td><td>Destino no permitido o eventos inválidos.</td></tr>
 <tr><td>429</td><td>rate_limit_exceeded</td><td>Se alcanzó el límite de 60 solicitudes por minuto por clave.</td></tr>
 <tr><td>503</td><td>temporarily_unavailable</td><td>Servicio temporalmente no disponible; consulta el estado antes de reintentar una compra.</td></tr>
 </tbody></table>
