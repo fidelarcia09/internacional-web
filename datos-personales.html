@@ -28,6 +28,10 @@ h1{font:900 clamp(39px,10vw,56px)/.95 var(--display);text-align:center;letter-sp
 .field-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:29px;height:29px;color:#c5c7ce}
 .field-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
  .field-icon .accent{stroke:#2ecfff}
+/* Iconos de datos personales: marco cuadrado a juego con las opciones de Cuenta */
+.field-icon{left:12px;width:36px;height:36px;display:grid;place-items:center;border:1px solid #00c6ff78;border-radius:11px;background:linear-gradient(145deg,#0d2342,#081a35 70%);box-shadow:inset 0 0 12px #00c6ff0b}
+.field-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:620px){.field-icon{left:11px;width:35px;height:35px}}
 label{display:block;color:#aeb0b8;font-size:10px;font-weight:700;letter-spacing:.35px;margin:0 0 8px}
 .field input{display:block;width:100%;padding:0;border:0;outline:0;background:transparent;color:#f5f4f1;font:600 13px var(--font);min-width:0}
 .field input::placeholder{color:#62656e;opacity:1}
