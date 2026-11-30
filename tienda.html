@@ -427,10 +427,11 @@
  overflow:visible;pointer-events:none;
 }
 .game-grid .game-card-outline path{
- fill:none;stroke:var(--image-dominant-color,#00C6FF);stroke-width:3;
+ fill:none;stroke:rgb(var(--image-dominant-rgb,0 198 255));stroke-width:3;
  vector-effect:non-scaling-stroke;stroke-linejoin:round;
- filter:drop-shadow(0 0 3px var(--image-dominant-color,#00C6FF))
-        drop-shadow(0 0 7px var(--image-dominant-color,#00C6FF));
+ /* Misma intensidad exacta de las Gift Cards: 90% + 58%, con el mismo radio. */
+ filter:drop-shadow(0 0 3px rgba(var(--image-dominant-rgb,0 198 255),.9))
+        drop-shadow(0 0 7px rgba(var(--image-dominant-rgb,0 198 255),.58));
 }
 .game-grid .game-card-image{
  position:absolute;
@@ -1232,8 +1233,9 @@ function applyImageDominantBorder(img){
       const g=Math.round(winner.g/winner.count);
       const b=Math.round(winner.b/winner.count);
       // El borde conserva el RGB promedio real del grupo dominante, sin aclararlo ni cambiar su tono.
-      const color=`rgb(${r} ${g} ${b})`;
-      img.closest(".visual")?.style.setProperty("--image-dominant-color",color);
+      const rgb=`${r} ${g} ${b}`;
+      img.closest(".visual")?.style.setProperty("--image-dominant-rgb",rgb);
+      img.closest(".visual")?.style.setProperty("--image-dominant-color",`rgb(${rgb})`);
       img.dataset.dominantBorderReady="1";
     }catch(error){
       console.warn("No se pudo extraer el color de la imagen:",error);
