@@ -1380,13 +1380,18 @@ if ("serviceWorker" in navigator) {
 .gift-grid .product.amazon{--gift-accent:#FF9900;--gift-accent-rgb:255,153,0}
 .gift-grid .product.netflix{--gift-accent:#E50914;--gift-accent-rgb:229,9,20}
 .gift-grid .product.gamestop{--gift-accent:#E31837;--gift-accent-rgb:227,24,55}
-.gift-grid .visual:after{
-  z-index:2!important;
-  inset:0!important;
-  border:3px solid var(--gift-accent)!important;
-  border-radius:0!important;
-  clip-path:polygon(0 10px,1px 6px,3px 3px,6px 1px,10px 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)!important;
-  box-shadow:0 0 13px rgba(var(--gift-accent-rgb),.72),0 0 23px rgba(var(--gift-accent-rgb),.42)!important;
+/* El marco se dibuja con SVG porque un border CSS rectangular no puede trazar
+   el lado diagonal: el path usa el mismo corte de 16px de la tarjeta. */
+.gift-grid .visual:after{content:none!important;display:none!important}
+.gift-grid .gift-card-outline{
+  position:absolute;inset:0;z-index:4;width:100%;height:100%;
+  overflow:visible;pointer-events:none;
+}
+.gift-grid .gift-card-outline path{
+  fill:none;stroke:var(--gift-accent);stroke-width:3;
+  vector-effect:non-scaling-stroke;stroke-linejoin:round;
+  filter:drop-shadow(0 0 3px rgba(var(--gift-accent-rgb),.9))
+         drop-shadow(0 0 7px rgba(var(--gift-accent-rgb),.58));
 }
 .gift-grid .product:hover{
   filter:drop-shadow(0 6px 10px rgba(var(--gift-accent-rgb),.24));
@@ -1399,4 +1404,36 @@ if ("serviceWorker" in navigator) {
 
 
 
+<script id="gg-gift-card-outline-init">
+(()=> {
+  const cards=document.querySelectorAll("#gift-grid .product");
+  const makeOutline=(visual)=>{
+    if(visual.querySelector(".gift-card-outline"))return;
+    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("class","gift-card-outline");
+    svg.setAttribute("aria-hidden","true");
+    const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+    svg.appendChild(path);
+    visual.appendChild(svg);
+    const update=()=>{
+      const width=visual.clientWidth;
+      const height=visual.clientHeight;
+      if(width<=16||height<=0)return;
+      svg.setAttribute("viewBox",`0 0 ${width} ${height}`);
+      path.setAttribute("d",`M1.5 1.5 H${width-16} L${width-1.5} 16 V${height-1.5} H1.5 Z`);
+    };
+    update();
+    if("ResizeObserver" in window){
+      const observer=new ResizeObserver(update);
+      observer.observe(visual);
+    }else{
+      window.addEventListener("resize",update,{passive:true});
+    }
+  };
+  cards.forEach(card=>{
+    const visual=card.querySelector(".visual");
+    if(visual)makeOutline(visual);
+  });
+})();
+</script>
 </body></html>
