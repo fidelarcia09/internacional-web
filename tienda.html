@@ -405,12 +405,14 @@
  border-radius:20px;
  background:#081A35;
  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);
- box-shadow:0 8px 20px rgba(0,0,0,.24),0 0 12px rgba(0,198,255,.18);
+ --game-accent:#00C6FF;
+ --game-accent-rgb:0,198,255;
+ box-shadow:0 8px 20px rgba(0,0,0,.24),0 0 12px rgba(var(--game-accent-rgb),.18);
  transition:transform .22s ease,filter .22s ease;
 }
 .game-grid .product:hover{
  transform:translateY(-2px);
- filter:drop-shadow(0 6px 10px rgba(0,198,255,.24));
+ filter:drop-shadow(0 6px 10px rgba(var(--game-accent-rgb),.24));
 }
 .game-grid .visual{
  position:relative;
@@ -433,11 +435,11 @@
  overflow:visible;pointer-events:none;
 }
 .game-grid .game-card-outline path{
- fill:none;stroke:#00C6FF;stroke-width:3;
+ fill:none;stroke:var(--game-accent,#00C6FF);stroke-width:3;
  vector-effect:non-scaling-stroke;stroke-linejoin:round;
- /* Mismo cian, grosor y resplandor que el marco base de Gift Cards. */
- filter:drop-shadow(0 0 3px rgba(0,198,255,.9))
-        drop-shadow(0 0 7px rgba(0,198,255,.58));
+ /* Cada juego toma el tono de su propia imagen, con el grosor y glow de Gift Cards. */
+ filter:drop-shadow(0 0 3px rgba(var(--game-accent-rgb,0,198,255),.9))
+        drop-shadow(0 0 7px rgba(var(--game-accent-rgb,0,198,255),.58));
 }
 .game-grid .game-card-image{
  position:absolute;
@@ -1205,7 +1207,52 @@ searchInput?.addEventListener("input",updateStoreSearch);
 updateStoreCategoryIcon(tabs.find(tab=>tab.classList.contains("active")));
 updateStoreSearch();
 
-// Los marcos de juegos usan un único cian eléctrico de marca; no dependen del color de cada imagen.
+// Extrae el tono dominante de cada banner y lo aplica al marco y al brillo de su tarjeta.
+function applyGameImageAccent(img){
+ if(!img||img.dataset.gameAccentReady==="1")return;
+ const sample=()=>{
+  if(!img.naturalWidth||!img.naturalHeight)return;
+  try{
+   const canvas=document.createElement("canvas");
+   const size=48;
+   canvas.width=size;canvas.height=size;
+   const ctx=canvas.getContext("2d",{willReadFrequently:true});
+   if(!ctx)return;
+   ctx.drawImage(img,0,0,size,size);
+   const pixels=ctx.getImageData(0,0,size,size).data;
+   const buckets=new Map();
+   for(let i=0;i<pixels.length;i+=4){
+    const alpha=pixels[i+3]/255;
+    if(alpha<.65)continue;
+    const red=pixels[i],green=pixels[i+1],blue=pixels[i+2];
+    const max=Math.max(red,green,blue),min=Math.min(red,green,blue);
+    const saturation=max===0?0:(max-min)/max;
+    if(max<42||saturation<.2)continue;
+    const key=[red>>4,green>>4,blue>>4].join(",");
+    const bucket=buckets.get(key)||{count:0,r:0,g:0,b:0};
+    bucket.count++;bucket.r+=red;bucket.g+=green;bucket.b+=blue;
+    buckets.set(key,bucket);
+   }
+   let winner=null;
+   buckets.forEach(bucket=>{if(!winner||bucket.count>winner.count)winner=bucket});
+   if(!winner)return;
+   const r=Math.round(winner.r/winner.count);
+   const g=Math.round(winner.g/winner.count);
+   const b=Math.round(winner.b/winner.count);
+   const rgb=`${r},${g},${b}`;
+   const card=img.closest(".product");
+   if(!card)return;
+   card.style.setProperty("--game-accent",`rgb(${rgb})`);
+   card.style.setProperty("--game-accent-rgb",rgb);
+   img.dataset.gameAccentReady="1";
+  }catch(error){
+   console.warn("No se pudo obtener el color del banner del juego:",error);
+  }
+ };
+ if(img.complete)sample();
+ else img.addEventListener("load",sample,{once:true});
+}
+document.querySelectorAll("#games-grid .game-card-image").forEach(applyGameImageAccent);
 
 
 
