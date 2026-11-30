@@ -1361,4 +1361,33 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 
+
+<style id="gg-gift-card-image-color-diagonal-frame">
+/* Marco eléctrico del panel de imagen: sigue también el corte diagonal.
+   El panel inferior con el nombre conserva su diseño actual. */
+.gift-grid .product{
+  --gift-accent:#00C6FF;
+  --gift-accent-rgb:0,198,255;
+  box-shadow:0 8px 20px rgba(0,0,0,.24),0 0 12px rgba(var(--gift-accent-rgb),.18)!important;
+}
+.gift-grid .product.nintendo{--gift-accent:#E60012;--gift-accent-rgb:230,0,18}
+.gift-grid .product.disney{--gift-accent:#168BFF;--gift-accent-rgb:22,139,255}
+.gift-grid .product.amazon{--gift-accent:#FF9900;--gift-accent-rgb:255,153,0}
+.gift-grid .product.netflix{--gift-accent:#E50914;--gift-accent-rgb:229,9,20}
+.gift-grid .visual:after{
+  z-index:2!important;
+  inset:0!important;
+  border:3px solid var(--gift-accent)!important;
+  border-radius:0!important;
+  clip-path:polygon(0 10px,1px 6px,3px 3px,6px 1px,10px 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)!important;
+  box-shadow:0 0 13px rgba(var(--gift-accent-rgb),.72),0 0 23px rgba(var(--gift-accent-rgb),.42)!important;
+}
+.gift-grid .product:hover{
+  filter:drop-shadow(0 6px 10px rgba(var(--gift-accent-rgb),.24));
+}
+@media(prefers-reduced-motion:reduce){
+  .gift-grid .product:hover{filter:none}
+}
+</style>
+
 </body></html>
