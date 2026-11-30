@@ -136,9 +136,10 @@ footer{padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font
 </section>
 
 <section id="webhooks"><h2>8. Webhooks de pedidos</h2>
-<p>Recibe avisos automáticos en tu servidor cuando un pedido de tu cuenta pase a completado o fallido. Los webhooks son independientes de la consulta periódica de pedidos: conserva también <code class="inline-code">GET /orders/{id}</code> como mecanismo de verificación.</p>
-<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><code>/webhooks</code></div><p>Lista tus destinos configurados. Nunca devuelve los secretos.</p></div>
-<div class="endpoint"><div class="endpoint-head"><span class="method post">POST</span><code>/webhooks</code></div><p>Registra un destino HTTPS. Se permiten hasta 3 destinos activos por cuenta.</p></div>
+<p>Los webhooks notifican a tu servidor cuando un pedido creado mediante la API de Gamers Gold Top-Up queda completado o fallido. Cada revendedor registra sus propios destinos HTTPS y recibe únicamente los eventos de sus pedidos API. No son los webhooks internos del proveedor ni modifican la integración de recargas de tu tienda.</p>
+<div class="note">También puedes administrar los destinos desde <a href="revendedores.html">Revendedores → Gestionar Webhooks</a>. La API y el panel administran los mismos destinos: si creas uno desde cualquiera de los dos, aparecerá en el otro.</div>
+<h3>1. Registrar un destino</h3>
+<div class="endpoint"><div class="endpoint-head"><span class="method post">POST</span><code>/webhooks</code></div><p>Registra una URL de tu servidor. Solo se aceptan direcciones HTTPS públicas; no se permiten hosts locales, direcciones privadas ni puertos distintos del 443. Máximo 3 destinos activos por cuenta.</p></div>
 <pre>curl -X POST "https://fyyebxjysrhcxgmgperf.supabase.co/functions/v1/api-v1/v1/webhooks" \
   -H "Authorization: Bearer $GG_API_KEY" \
   -H "Content-Type: application/json" \
@@ -146,35 +147,68 @@ footer{padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font
     "url": "https://tu-dominio.com/webhooks/gamers-gold",
     "events": ["order.completed", "order.failed"]
   }'</pre>
-<p>La respuesta incluye el identificador del webhook y un secreto <code class="inline-code">ggwhsec_...</code>. Guárdalo inmediatamente en una variable secreta de tu servidor: solo se muestra al crearlo. Si omites <code class="inline-code">events</code>, se activan ambos eventos.</p>
-<div class="endpoint"><div class="endpoint-head"><span class="method">DELETE</span><code>/webhooks/{id}</code></div><p>Desactiva uno de tus destinos sin borrar el historial de entregas.</p></div>
-<h3>Eventos disponibles</h3>
+<p>El campo <code class="inline-code">url</code> es obligatorio. <code class="inline-code">events</code> es opcional; si lo omites, se activan ambos eventos. No se aceptan otros nombres de evento.</p>
+<p>Respuesta HTTP <code class="inline-code">201</code> (el secreto se muestra una sola vez):</p>
+<pre>{
+  "ok": true,
+  "data": {
+    "webhook": {
+      "id": "UUID_DEL_WEBHOOK",
+      "url": "https://tu-dominio.com/webhooks/gamers-gold",
+      "events": ["order.completed", "order.failed"],
+      "enabled": true,
+      "created_at": "2026-11-30T12:00:00.000Z"
+    },
+    "secret": "ggwhsec_SECRETO_GENERADO",
+    "secret_notice": "Guarda este secreto ahora; no volverá a mostrarse."
+  }
+}</pre>
+<p>Guarda <code class="inline-code">data.secret</code> en una variable de entorno secreta de tu backend. Nunca lo publiques, lo envíes al navegador ni lo incluyas en el repositorio. Gamers Gold Top-Up no puede volver a mostrar el secreto después de crear el destino.</p>
+<h3>2. Consultar y desactivar destinos</h3>
+<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><code>/webhooks</code></div><p>Lista únicamente tus destinos. La respuesta contiene <code class="inline-code">data.webhooks</code> con <code class="inline-code">id</code>, <code class="inline-code">url</code>, <code class="inline-code">events</code>, <code class="inline-code">enabled</code>, <code class="inline-code">created_at</code> y <code class="inline-code">disabled_at</code>. Nunca devuelve secretos.</p></div>
+<pre>curl "https://fyyebxjysrhcxgmgperf.supabase.co/functions/v1/api-v1/v1/webhooks" \
+  -H "Authorization: Bearer $GG_API_KEY"</pre>
+<div class="endpoint"><div class="endpoint-head"><span class="method">DELETE</span><code>/webhooks/{id}</code></div><p>Desactiva uno de tus destinos usando el UUID devuelto al crearlo. No elimina el historial. Las entregas pendientes de ese destino se cancelan.</p></div>
+<pre>curl -X DELETE "https://fyyebxjysrhcxgmgperf.supabase.co/functions/v1/api-v1/v1/webhooks/UUID_DEL_WEBHOOK" \
+  -H "Authorization: Bearer $GG_API_KEY"</pre>
+<h3>3. Eventos disponibles</h3>
 <table><thead><tr><th>Evento</th><th>Cuándo se envía</th></tr></thead><tbody>
-<tr><td><code class="inline-code">order.completed</code></td><td>Cuando el pedido queda completado.</td></tr>
-<tr><td><code class="inline-code">order.failed</code></td><td>Cuando el pedido queda fallido.</td></tr>
+<tr><td><code class="inline-code">order.completed</code></td><td>Cuando el pedido de la API queda completado.</td></tr>
+<tr><td><code class="inline-code">order.failed</code></td><td>Cuando el pedido de la API queda fallido.</td></tr>
 </tbody></table>
-<h3>Encabezados de firma</h3>
-<p>Cada petición incluye <code class="inline-code">X-GG-Event</code>, <code class="inline-code">X-GG-Delivery</code>, <code class="inline-code">X-GG-Timestamp</code> y <code class="inline-code">X-GG-Signature</code>. La firma es HMAC-SHA256 del texto timestamp + punto + cuerpo JSON, usando tu secreto como clave; se envía como <code class="inline-code">sha256=HEX</code>.</p>
-<pre>// Node.js: verifica la firma antes de procesar el evento
+<p>Los eventos se generan para pedidos de revendedores creados mediante esta API. No se envían por pedidos normales realizados desde la tienda web.</p>
+<h3>4. Verificar la firma HMAC-SHA256</h3>
+<p>Cada notificación es una petición <code class="inline-code">POST</code> a tu URL y contiene estos encabezados:</p>
+<table><thead><tr><th>Encabezado</th><th>Contenido</th></tr></thead><tbody>
+<tr><td><code class="inline-code">X-GG-Event</code></td><td>Nombre del evento, por ejemplo <code class="inline-code">order.completed</code>.</td></tr>
+<tr><td><code class="inline-code">X-GG-Delivery</code></td><td>Identificador UUID del evento; úsalo para evitar procesarlo más de una vez.</td></tr>
+<tr><td><code class="inline-code">X-GG-Timestamp</code></td><td>Marca de tiempo Unix en segundos.</td></tr>
+<tr><td><code class="inline-code">X-GG-Signature</code></td><td>Firma con formato <code class="inline-code">sha256=HEX</code>.</td></tr>
+</tbody></table>
+<p>La firma se calcula como HMAC-SHA256 usando el secreto completo <code class="inline-code">ggwhsec_...</code> como clave y el texto exacto <code class="inline-code">timestamp + "." + cuerpo HTTP original</code> como mensaje. Verifica la firma antes de interpretar o procesar el JSON. No vuelvas a serializar el objeto JSON para calcularla: usa los bytes originales recibidos.</p>
+<pre>// Node.js: verificación de firma
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 function verifyWebhook(rawBody, headers, secret) {
   const timestamp = headers["x-gg-timestamp"];
   const received = headers["x-gg-signature"] || "";
-  if (!timestamp || Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) return false;
+
+  if (!/^\\d+$/.test(String(timestamp || ""))) return false;
+  if (Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) return false;
+  if (!/^sha256=[a-f0-9]{64}$/i.test(received)) return false;
 
   const expected = "sha256=" + createHmac("sha256", secret)
-    .update(timestamp + "." + rawBody)
+    .update(String(timestamp) + "." + rawBody)
     .digest("hex");
 
-  const a = Buffer.from(received);
-  const b = Buffer.from(expected);
+  const a = Buffer.from(received, "utf8");
+  const b = Buffer.from(expected, "utf8");
   return a.length === b.length && timingSafeEqual(a, b);
 }</pre>
-<p>Verifica la firma usando el cuerpo original sin modificarlo y rechaza marcas de tiempo con más de 5 minutos de diferencia. Responde con cualquier código HTTP 2xx solo después de aceptar el evento.</p>
-<h3>Ejemplo de evento</h3>
+<p>En Express, configura la ruta para conservar el cuerpo sin parsearlo previamente (por ejemplo, con <code class="inline-code">express.raw({ type: "application/json" })</code>). Rechaza marcas de tiempo con más de 5 minutos de diferencia. Devuelve HTTP 2xx únicamente después de verificar y aceptar el evento.</p>
+<h3>5. Estructura del evento</h3>
 <pre>{
-  "id": "ID_UNICO_DEL_EVENTO",
+  "id": "UUID_UNICO_DEL_EVENTO",
   "type": "order.completed",
   "created_at": "2026-11-30T12:00:00.000Z",
   "data": {
@@ -188,13 +222,18 @@ function verifyWebhook(rawBody, headers, secret) {
       "server_id": null,
       "status": "completed",
       "amount_usdt": 1.25,
-      "currency": "USDT"
+      "currency": "USDT",
+      "created_at": "2026-11-30T11:55:00.000Z",
+      "completed_at": "2026-11-30T12:00:00.000Z",
+      "failed_at": null
     }
   }
 }</pre>
-<h3>Reintentos e idempotencia</h3>
-<p>Si tu servidor no responde con 2xx, el evento se reintentará automáticamente hasta 8 intentos, con esperas progresivas. Usa <code class="inline-code">X-GG-Delivery</code> o el campo <code class="inline-code">id</code> para no procesar dos veces el mismo evento. Si un evento no llega, consulta el pedido con la API; el webhook es una notificación y no la fuente definitiva del estado.</p>
-<div class="note warning">Registra únicamente destinos HTTPS públicos. No incluyas el secreto en el navegador, en aplicaciones públicas ni en repositorios.</div>
+<p>Para <code class="inline-code">order.failed</code>, <code class="inline-code">data.order.status</code> será <code class="inline-code">failed</code>, <code class="inline-code">failed_at</code> contendrá la fecha del fallo y <code class="inline-code">completed_at</code> será <code class="inline-code">null</code>. Los campos de jugador o servidor pueden ser <code class="inline-code">null</code> cuando no correspondan al producto.</p>
+<h3>6. Reintentos e idempotencia</h3>
+<p>El receptor debe responder rápidamente. Cada intento tiene un tiempo máximo de espera de 8 segundos y los redireccionamientos HTTP no se siguen. Si tu servidor no devuelve un código HTTP 2xx, se programan hasta 8 intentos en total, con esperas progresivas: 30 segundos, 2 minutos, 10 minutos, 30 minutos, 1 hora, 3 horas y 6 horas.</p>
+<p>Guarda el valor de <code class="inline-code">X-GG-Delivery</code> en tu base de datos y procesa cada identificador una sola vez: una misma notificación puede llegar más de una vez debido a los reintentos. Si no recibes un evento, consulta el estado actual mediante <code class="inline-code">GET /orders/{id}</code>. El webhook es una notificación; la consulta del pedido permite confirmar su estado actual.</p>
+<div class="note warning">No compartas el secreto con terceros. Si crees que se ha filtrado, desactiva ese destino y crea uno nuevo con un secreto nuevo. No configures una URL de prueba que no controle tu servidor.</div>
 </section>
 <section id="errores"><h2>9. Errores y límites</h2>
 <table><thead><tr><th>HTTP</th><th>Error</th><th>Significado</th></tr></thead><tbody>
