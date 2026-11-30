@@ -45,7 +45,7 @@ h1{font:900 clamp(39px,10vw,56px)/.95 var(--display);text-align:center;letter-sp
 @media(max-width:620px){main{margin:22px auto 28px;width:94%}h1{margin-bottom:22px}.methods{gap:10px}.method{min-height:82px;padding:12px 13px;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;border-radius:15px}.method-icon{width:44px;height:44px;border-radius:12px}.method-copy strong{font-size:13px}.method-copy small{font-size:9px}.method-status{font-size:10px;padding:7px 9px;gap:6px;min-height:32px}.method-status svg{width:15px;height:15px;flex-basis:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
-.page-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px;min-width:0}.page-topline .back{margin:0;flex:0 0 auto}.page-username{min-width:0;max-width:65%;overflow-wrap:anywhere;text-align:right;color:var(--white);font-size:13px;font-weight:700;letter-spacing:.1px}
+.page-username{min-width:0;max-width:65%;overflow-wrap:anywhere;text-align:right;color:var(--white);font-size:13px;font-weight:700;letter-spacing:.1px}
 </style>
 <style id="mobile-nav-final-unified">
 @media(max-width:620px){
@@ -108,7 +108,7 @@ h1{font:900 clamp(39px,10vw,56px)/.95 var(--display);text-align:center;letter-sp
 </head>
 <body>
 <main>
-<div class="page-topline"><a class="back" href="cuenta.html" aria-label="Atrás"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Atrás</span></a><strong class="page-username" id="pageUsername">Usuario</strong></div>
+<div class="page-topline"><a class="back" href="cuenta.html" aria-label="Atrás"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Atrás</span></a></div>
 
 <h1>MÉTODOS DE ACCESO</h1>
 <section class="methods" aria-label="Métodos de acceso disponibles">
@@ -261,30 +261,5 @@ Object.entries(statusElements).forEach(([method, element]) => {
 loadAccessMethods();
 </script>
 <script src="idioma.js" defer></script>
-<script type="module" id="account-page-identity">
-import { supabase } from "./supabase-client.js";
-const nameElement=document.getElementById("pageUsername");
-(async()=>{
-  try{
-    const auth=JSON.parse(localStorage.getItem("sb-fyyebxjysrhcxgmgperf-auth-token")||"null");
-    const userId=auth?.user?.id||auth?.currentSession?.user?.id;
-    if(userId){
-      const cached=localStorage.getItem("iw-account-identity:"+userId);
-      if(cached){const identity=JSON.parse(cached);if(nameElement)nameElement.textContent=identity.username||"Usuario";}
-    }
-    const {data:{user},error:authError}=await supabase.auth.getUser();
-    if(authError||!user)return;
-    const {data:profile,error}=await supabase.from("profiles").select("username").eq("id",user.id).maybeSingle();
-    if(!error&&profile?.username){
-      if(nameElement)nameElement.textContent=profile.username;
-      try{
-        const key="iw-account-identity:"+user.id;
-        const previous=JSON.parse(localStorage.getItem(key)||"{}");
-        localStorage.setItem(key,JSON.stringify({...previous,username:profile.username}));
-      }catch(_){}
-    }
-  }catch(error){console.warn("No se pudo cargar el nombre de la cuenta:",error);}
-})();
-</script>
 </body>
 </html>
