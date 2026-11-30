@@ -199,6 +199,48 @@ async function getProducts(url: URL, userId: string) {
   });
 }
 
+async function validatePlayer(req: Request, userId: string) {
+  let body: any;
+  try { body = await req.json(); } catch { return response({ ok: false, error: "invalid_json" }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return response({ ok: false, error: "invalid_request" }, 422);
+  const game = typeof body.game === "string" ? body.game.trim().toLowerCase() : "";
+  const playerId = typeof body.player_id === "string" ? body.player_id.trim() : "";
+  const regionInput = typeof body.region === "string" ? body.region.trim() : "";
+  const aliases: Record<string, string> = { latam: "LATAM", "latin america": "LATAM", brasil: "Brazil", brazil: "Brazil", indonesia: "Indonesia" };
+  const region = aliases[regionInput.toLowerCase()] ?? regionInput;
+  if (game !== "free-fire") return response({ ok: false, error: "validation_not_supported" }, 422);
+  if (!playerId || playerId.length > 100 || !/^[A-Za-z0-9_-]+$/.test(playerId) || !region || region.length > 60) return response({ ok: false, error: "invalid_player_or_region" }, 422);
+  const rate = await rpc("consume_api_player_validation_limit", { p_user_id: userId });
+  if (!rate?.allowed) return response({ ok: false, error: "validation_rate_limit_exceeded", retry_after: Number(rate?.retry_after ?? 60) }, 429);
+  const target = new URL("https://api.rechargegame.games/v1/region-check");
+  target.searchParams.set("game", game); target.searchParams.set("uid", playerId); target.searchParams.set("region", region);
+  let upstream: Response;
+  try {
+    upstream = await fetch(target.toString(), { method: "GET", headers: { Accept: "application/json", "User-Agent": "GamersGoldTopUp/1.0" }, signal: AbortSignal.timeout(15000) });
+  } catch (error) {
+    console.error("PUBLIC_API_PLAYER_VALIDATION_UNAVAILABLE", error instanceof Error ? error.message : "unknown");
+    return response({ ok: false, error: "validation_temporarily_unavailable" }, 502);
+  }
+  const raw = await upstream.text();
+  let result: any = null;
+  try { result = raw ? JSON.parse(raw) : null; } catch { result = null; }
+  if (!upstream.ok || !result || typeof result !== "object") {
+    console.error("PUBLIC_API_PLAYER_VALIDATION_FAILED", upstream.status);
+    return response({ ok: false, error: "validation_temporarily_unavailable" }, 502);
+  }
+  const statusValue = String(result.status ?? result.validation_status ?? result.result?.status ?? "").toLowerCase();
+  const validValue = result.valid ?? result.is_valid ?? result.result?.valid;
+  const nicknameValue = result.nickname ?? result.player_name ?? result.name ?? result.result?.nickname ?? result.result?.player_name;
+  const valid = validValue === true || ["valid", "success", "verified"].includes(statusValue);
+  const invalid = validValue === false || ["invalid", "not_found", "failed"].includes(statusValue);
+  return response({ ok: true, data: {
+    game, player_id: playerId, region,
+    status: valid ? "valid" : invalid ? "invalid" : "unavailable",
+    valid: valid ? true : invalid ? false : null,
+    ...(typeof nicknameValue === "string" && nicknameValue.trim() ? { nickname: nicknameValue.trim().slice(0, 100) } : {}),
+  } });
+}
+
 async function getBalance(userId: string) {
   const query = new URLSearchParams({
     select: "balance",
@@ -662,6 +704,7 @@ Deno.serve(async (req: Request) => {
   const path = url.pathname.replace(/\/+$/, "");
   const isOrderDetail = path.match(/\/v1\/orders\/([^/]+)$/);
   const endpoint = path.endsWith("/v1/ping") ? "ping"
+    : path.endsWith("/v1/players/validate") ? "player_validate"
     : path.endsWith("/v1/products") ? "products"
     : path.endsWith("/v1/balance") ? "balance"
     : path.endsWith("/v1/orders") ? "orders"
@@ -671,7 +714,10 @@ Deno.serve(async (req: Request) => {
   if (endpoint === "orders" && req.method !== "GET" && req.method !== "POST") {
     return response({ ok: false, error: "method_not_allowed" }, 405, { "Allow": "GET, POST, OPTIONS" });
   }
-  if (endpoint !== "orders" && req.method !== "GET") {
+  if (endpoint === "player_validate" && req.method !== "POST") {
+    return response({ ok: false, error: "method_not_allowed" }, 405, { "Allow": "POST, OPTIONS" });
+  }
+  if (endpoint !== "orders" && endpoint !== "player_validate" && req.method !== "GET") {
     return response({ ok: false, error: "method_not_allowed" }, 405, { "Allow": "GET, OPTIONS" });
   }
 
@@ -709,6 +755,8 @@ Deno.serve(async (req: Request) => {
       result = await getProducts(url, auth.user_id);
     } else if (endpoint === "balance") {
       result = await getBalance(auth.user_id);
+    } else if (endpoint === "player_validate") {
+      result = await validatePlayer(req, auth.user_id);
     } else if (endpoint === "order_detail") {
       result = await getOrder(url, auth.user_id, isOrderDetail![1]);
     } else if (req.method === "POST") {
