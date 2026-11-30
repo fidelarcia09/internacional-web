@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b18">
+<meta name="description" content="Documentación oficial de la API para revendedores de Gamers Gold Top-Up.">
+<title>Documentación API — Gamers Gold Top-Up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050b18;--panel:#081a35;--cyan:#24efff;--blue:#007bff;--text:#f5f4f1;--muted:#92949c;--line:#24efff28;--font:Inter,Arial,sans-serif;--display:"Barlow Condensed",Impact,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;padding:24px 0 60px;background:radial-gradient(ellipse at 50% 0,#00c6ff18,transparent 42%),var(--bg);color:var(--text);font-family:var(--font)}
+a{color:var(--cyan);text-decoration:none}a:hover{color:#fff}
+.wrap{width:min(1040px,92%);margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}
+.back{display:inline-flex;align-items:center;gap:8px;color:#b9c5d4;font-size:13px;font-weight:700}
+.brand{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero{padding:28px 0 24px;border-bottom:1px solid var(--line)}
+.kicker{display:flex;align-items:center;gap:8px;color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+h1{margin:12px 0 8px;font:900 clamp(44px,8vw,76px)/.9 var(--display);letter-spacing:-.5px}
+h1 em{color:var(--cyan);font-style:normal}
+.lead{max-width:720px;margin:12px 0 0;color:#c4cfdd;font-size:15px;line-height:1.7}
+.base{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px;padding:13px 15px;border:1px solid #24efff44;border-radius:12px;background:#00c6ff0b}
+.base small{display:block;margin-bottom:5px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.base code{overflow-wrap:anywhere;color:var(--cyan);font:12px/1.6 ui-monospace,monospace}
+.copy{border:1px solid #24efff66;border-radius:8px;padding:9px 12px;background:#082944;color:var(--text);font:700 11px var(--font);cursor:pointer}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding-top:25px}
+aside{position:sticky;top:18px;align-self:start;padding:14px;border:1px solid var(--line);border-radius:14px;background:#081a35aa}
+aside strong{display:block;margin:0 0 10px;color:#fff;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+aside a{display:block;padding:8px 9px;border-radius:7px;color:#b7c4d4;font-size:12px}
+aside a:hover{background:#24efff10;color:var(--cyan)}
+main{min-width:0}
+section{margin:0 0 28px;scroll-margin-top:18px}
+h2{margin:0 0 12px;font:800 29px/1 var(--display);letter-spacing:.3px}
+h3{margin:18px 0 8px;font-size:14px}
+p,li{color:#c2cbd8;font-size:13px;line-height:1.7}
+ul{padding-left:20px}
+.note{margin:14px 0;padding:13px 15px;border-left:3px solid var(--cyan);border-radius:0 9px 9px 0;background:#24efff0b;color:#d7e2ef;font-size:12px;line-height:1.65}
+.warning{border-left-color:var(--blue);background:#007bff0c}
+.endpoint{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,#081a35,#071225)}
+.endpoint-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:8px}
+.method{display:inline-block;min-width:49px;padding:5px 7px;border-radius:6px;background:#24efff16;color:var(--cyan);font-size:10px;font-weight:900;text-align:center}
+.method.post{background:#007bff20;color:#64aaff}
+.endpoint code,.inline-code{color:var(--cyan);font:12px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
+.endpoint p{margin:6px 0 0;font-size:12px}
+pre{position:relative;margin:10px 0 14px;padding:14px;overflow-x:auto;border:1px solid #ffffff14;border-radius:10px;background:#030914;color:#e2edf7;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:12px}
+th,td{padding:10px 9px;border-bottom:1px solid #ffffff16;text-align:left;vertical-align:top}
+th{color:var(--cyan);font-size:10px;letter-spacing:.6px;text-transform:uppercase}
+td{color:#c4cfdd;line-height:1.55}
+footer{padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+@media(max-width:720px){body{padding-top:16px}.layout{grid-template-columns:1fr;gap:18px}aside{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}aside strong{grid-column:1/-1}.hero{padding-top:18px}.lead{font-size:13px}h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="back" href="revendedores.html">← Volver al panel</a><span class="brand">Gamers Gold Top-Up</span></header>
+<div class="hero">
+ <div class="kicker"><i></i> Portal para desarrolladores</div>
+ <h1>API PARA <em>REVendedores</em></h1>
+ <p class="lead">Conecta tu tienda con Gamers Gold Top-Up. Consulta el catálogo y tus precios, revisa el saldo, valida jugadores y crea pedidos desde tu propio sistema.</p>
+ <div class="base"><div><small>URL base · versión 1</small><code id="base-url">https://fyyebxjysrhcxgmgperf.supabase.co/functions/v1/api-v1/v1</code></div><button class="copy" type="button" data-copy="base-url">Copiar URL</button></div>
+</div>
+<div class="layout">
+<aside><strong>Contenido</strong>
+<a href="#inicio">Primeros pasos</a><a href="#auth">Autenticación</a><a href="#catalogo">Catálogo</a><a href="#saldo">Saldo</a><a href="#validar">Validar jugador</a><a href="#crear">Crear pedido</a><a href="#pedidos">Consultar pedidos</a><a href="#errores">Errores y límites</a>
+</aside>
+<main>
+<section id="inicio"><h2>1. Primeros pasos</h2>
+<p>El acceso API debe estar habilitado para tu cuenta. Entra en <a href="revendedores.html">Revendedores → Acceso API → Gestionar API</a> y genera una clave con un nombre que identifique tu integración.</p>
+<ol><li>Copia la clave completa cuando se genere. Solo se muestra una vez.</li><li>Guárdala como variable secreta en el servidor de tu tienda.</li><li>Haz una petición de prueba a <code class="inline-code">GET /ping</code>.</li><li>Consulta el catálogo para obtener los <code class="inline-code">product_key</code> reales disponibles.</li></ol>
+<div class="note warning"><strong>Importante:</strong> nunca incluyas tu clave API en HTML, JavaScript del navegador, aplicaciones móviles públicas ni repositorios. Las peticiones deben salir desde tu backend.</div>
+</section>
+<section id="auth"><h2>2. Autenticación</h2>
+<p>Envía tu clave en cada petición usando el encabezado Bearer o el encabezado <code class="inline-code">x-api-key</code>.</p>
+<pre>Authorization: Bearer TU_CLAVE_API</pre>
+<p>Ejemplo de comprobación:</p>
+<pre>curl -X GET "https://fyyebxjysrhcxgmgperf.supabase.co/functions/v1/api-v1/v1/ping" \
+  -H "Authorization: Bearer $GG_API_KEY"</pre>
+<p>La respuesta correcta confirma el servicio y la cuenta asociada. La ruta de ping también requiere autenticación.</p>
+</section>
+<section id="catalogo"><h2>3. Consultar catálogo</h2>
+<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><code>/products</code></div><p>Devuelve productos disponibles y el precio calculado para tu cuenta.</p></div>
+<p>Parámetros opcionales: <code class="inline-code">game</code>, <code class="inline-code">region</code>, <code class="inline-code">kind</code> (<code class="inline-code">TOPUP</code> o <code class="inline-code">GIFTCARD</code>), <code class="inline-code">page</code> y <code class="inline-code">limit</code>. El límite permitido es de 1 a 100 productos por página.</p>
+<pre>curl "https://fyyebxjysrhcxgmgperf.supabase.co/functions/v1/api-v1/v1/products?game=free-fire&amp;page=1&amp;limit=50" \
+  -H "Authorization: Bearer $GG_API_KEY"</pre>
+<p>Cada producto incluye <code class="inline-code">product_key</code>, <code class="inline-code">game</code>, <code class="inline-code">kind</code>, <code class="inline-code">name</code>, <code class="inline-code">region</code>, <code class="inline-code">price_usdt</code>, requisitos de ID/servidor y disponibilidad de validación.</p>
+<div class="note">Usa siempre el <code class="inline-code">product_key</code> devuelto por el catálogo. No construyas ni modifiques ese valor manualmente. Los precios pueden cambiar al sincronizarse el catálogo; el servidor vuelve a comprobar el precio al crear el pedido.</div>
+</section>
+<section id="saldo"><h2>4. Consultar saldo</h2>
+<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><code>/balance</code></div><p>Devuelve el saldo USDT disponible en la billetera de la cuenta revendedora.</p></div>
+<pre>curl "https://fyyebxjysrhcxgmgperf.supabase.co/functions/v1/api-v1/v1/balance" \
+  -H "Authorization: Bearer $GG_API_KEY"</pre>
+</section>
+<section id="validar"><h2>5. Validar jugador</h2>
+<div class="endpoint"><div class="endpoint-head"><span class="method post">POST</span><code>/players/validate</code></div><p>Actualmente la validación previa está habilitada únicamente para Free Fire.</p></div>
+<pre>{
+  "game": "free-fire",
+  "player_id": "ID_DEL_JUGADOR",
+  "region": "LATAM"
+}</pre>
+<p>La respuesta indica <code class="inline-code">valid</code>, <code class="inline-code">invalid</code> o <code class="inline-code">unavailable</code>. Un resultado <code class="inline-code">unavailable</code> no confirma que el ID sea correcto ni incorrecto. Esta validación tiene un límite independiente por cuenta.</p>
+</section>
+<section id="crear"><h2>6. Crear pedido</h2>
+<div class="endpoint"><div class="endpoint-head"><span class="method post">POST</span><code>/orders</code></div><p>Crea un pedido, descuenta el importe del saldo USDT y envía la operación al proveedor configurado.</p></div>
+<h3>Recarga de juego</h3>
+<pre>{
+  "product_key": "COPIAR_DEL_CATALOGO",
+  "game": "free-fire",
+  "buyer_ref": "pedido-tienda-10001",
+  "player_id": "ID_DEL_JUGADOR",
+  "server_id": "ID_DEL_SERVIDOR"
+}</pre>
+<h3>Gift Card</h3>
+<pre>{
+  "product_key": "COPIAR_DEL_CATALOGO",
+  "game": "steam",
+  "buyer_ref": "pedido-tienda-10002",
+  "delivery_email": "cliente@ejemplo.com"
+}</pre>
+<p>Los campos obligatorios dependen del producto. Para Gift Cards se exige <code class="inline-code">delivery_email</code>; para recargas se exigen <code class="inline-code">player_id</code> y/o <code class="inline-code">server_id</code> cuando el catálogo así lo indique.</p>
+<h3>Cotizar sin crear ni cobrar</h3>
+<p>Envía los mismos datos del pedido con <code class="inline-code">"dry_run": true</code>. El servidor devuelve el precio y los campos requeridos, pero no crea el pedido, no descuenta saldo y no contacta al proveedor.</p>
+<h3>Idempotencia</h3>
+<p><code class="inline-code">buyer_ref</code> es tu identificador único para ese pedido y evita duplicados al reintentar. Si repites una referencia con datos distintos, recibirás <code class="inline-code">buyer_ref_conflict</code>. Si el proveedor todavía está procesando, la API puede responder HTTP <code class="inline-code">202</code> con estado <code class="inline-code">pending</code>; consulta el pedido después, no crees otra referencia para el mismo intento.</p>
+</section>
+<section id="pedidos"><h2>7. Consultar pedidos</h2>
+<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><code>/orders?page=1&amp;limit=20</code></div><p>Lista únicamente los pedidos creados mediante tu API Key. Admite paginación de 1 a 100 registros.</p></div>
+<div class="endpoint"><div class="endpoint-head"><span class="method">GET</span><code>/orders/{id}</code></div><p>Consulta un pedido usando el UUID devuelto por la API o su código de pedido.</p></div>
+<p>Los estados públicos son <code class="inline-code">pending</code>, <code class="inline-code">completed</code> y <code class="inline-code">failed</code>. La respuesta puede incluir la nota de entrega y el estado de envío del correo en Gift Cards.</p>
+</section>
+<section id="errores"><h2>8. Errores y límites</h2>
+<table><thead><tr><th>HTTP</th><th>Error</th><th>Significado</th></tr></thead><tbody>
+<tr><td>400</td><td>invalid_json</td><td>El cuerpo JSON no se pudo interpretar.</td></tr>
+<tr><td>401</td><td>invalid_api_key</td><td>Clave ausente, incorrecta, revocada o vencida.</td></tr>
+<tr><td>402</td><td>insufficient_usdt_balance</td><td>Saldo insuficiente para realizar la compra.</td></tr>
+<tr><td>403</td><td>api_role_required</td><td>La cuenta ya no tiene acceso al sistema API.</td></tr>
+<tr><td>404</td><td>order_not_found / wallet_not_found</td><td>El pedido o billetera no existe para esa cuenta.</td></tr>
+<tr><td>409</td><td>product_unavailable / buyer_ref_conflict</td><td>Producto no disponible o referencia reutilizada con datos diferentes.</td></tr>
+<tr><td>422</td><td>invalid_request / validation_not_supported</td><td>Parámetros inválidos o función no disponible para ese juego.</td></tr>
+<tr><td>429</td><td>rate_limit_exceeded</td><td>Se alcanzó el límite de 60 solicitudes por minuto por clave.</td></tr>
+<tr><td>503</td><td>temporarily_unavailable</td><td>Servicio temporalmente no disponible; consulta el estado antes de reintentar una compra.</td></tr>
+</tbody></table>
+<p>La API utiliza un límite general de 60 solicitudes por minuto por clave (con recuperación gradual). La validación de jugador tiene además un límite independiente. Las respuestas incluyen encabezados <code class="inline-code">X-RateLimit-Limit</code>, <code class="inline-code">X-RateLimit-Remaining</code> y <code class="inline-code">X-RateLimit-Reset</code> cuando la autenticación se completa.</p>
+<div class="note warning">Si una creación de pedido responde <code class="inline-code">202 pending</code> o un error temporal después de enviar la petición, consulta primero usando el mismo <code class="inline-code">buyer_ref</code>. No repitas la compra con una referencia nueva hasta confirmar el estado.</div>
+</section>
+<footer>Gamers Gold Top-Up · API v1 · Mantén tu clave privada y consulta siempre el catálogo actualizado antes de vender.</footer>
+</main>
+</div>
+</div>
+<script>
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+ const target=document.getElementById(button.dataset.copy);if(!target)return;
+ try{await navigator.clipboard.writeText(target.textContent.trim());button.textContent="Copiado";}
+ catch{button.textContent="No se pudo copiar";}
+ setTimeout(()=>button.textContent="Copiar URL",1500);
+}));
+</script>
+</body>
+</html>
