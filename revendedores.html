@@ -670,14 +670,14 @@ import { supabase } from "./supabase-client.js";
   const { data: assignedRoles, error: roleError } = await supabase.from("user_roles")
     .select("role_id,assigned_at,manual_reseller_level")
     .eq("user_id", session.user.id)
-    .in("role_id", ["revendedor","desarrollador_api"]);
+    .in("role_id", ["revendedor","api"]);
   if (roleError) {
     console.warn("No se pudieron cargar los permisos de la cuenta:", roleError);
     if (accessNotice) accessNotice.hidden = false;
     return;
   }
   const resellerRole = assignedRoles?.find(role => role.role_id === "revendedor" && role.assigned_at) || null;
-  const hasApiRole = assignedRoles?.some(role => role.role_id === "desarrollador_api") || false;
+  const hasApiRole = assignedRoles?.some(role => role.role_id === "api") || false;
   if (!resellerRole && !hasApiRole) {
     if (accessNotice) accessNotice.hidden = false;
     return;
