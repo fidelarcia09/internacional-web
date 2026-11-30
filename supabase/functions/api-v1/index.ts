@@ -414,9 +414,6 @@ async function createOrder(req: Request, userId: string) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(deliveryEmail) || deliveryEmail.length > 254) {
       return response({ ok: false, error: "invalid_delivery_email" }, 422);
     }
-    if (!Deno.env.get("RESEND_API_KEY") || !Deno.env.get("GIFT_CARD_FROM_EMAIL")) {
-      return response({ ok: false, error: "giftcard_email_not_configured" }, 503);
-    }
   } else {
     if (product.requires_player_id && !playerId) return response({ ok: false, error: "player_id_required" }, 422);
     if (product.requires_zone_id && !serverId) return response({ ok: false, error: "server_id_required" }, 422);
@@ -445,6 +442,9 @@ async function createOrder(req: Request, userId: string) {
         message: "Quote only. No balance was charged and no supplier order was submitted.",
       },
     });
+  }
+  if (isGiftCard && (!Deno.env.get("RESEND_API_KEY") || !Deno.env.get("GIFT_CARD_FROM_EMAIL"))) {
+    return response({ ok: false, error: "giftcard_email_not_configured" }, 503);
   }
   let purchaseData: any;
   try {
