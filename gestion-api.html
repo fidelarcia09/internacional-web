@@ -194,15 +194,30 @@ body{background:var(--bg)}
  .api-key-item .webhook-item-actions button{height:38px;min-height:38px}
 }
 
+
+.activity-tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 13px;padding:5px;border:1px solid #24efff25;border-radius:14px;background:#081a35}
+.activity-tab{min-height:42px;padding:8px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:#92949c;font-size:12px;font-weight:800;cursor:pointer}
+.activity-tab.active{border-color:#24efff55;background:linear-gradient(110deg,#07334a,#09223c);color:#24efff;box-shadow:0 0 16px #24efff12}
+.activity-panel{min-height:118px;margin:0 0 21px;padding:13px;border:1px solid #24efff20;border-radius:16px;background:linear-gradient(135deg,#0b2342,#081a35);box-shadow:0 8px 22px #0003}
+.activity-list{display:grid;gap:8px}
+.activity-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border:1px solid #ffffff13;border-radius:11px;background:#050b1870}
+.activity-main{min-width:0;display:grid;gap:5px}
+.activity-main strong{font-size:12px;overflow-wrap:anywhere;color:#f5f4f1}
+.activity-main small{font-size:10px;line-height:1.4;color:#92949c;overflow-wrap:anywhere}
+.activity-meta{flex:0 0 auto;text-align:right;display:grid;gap:5px}
+.activity-status{font-size:11px;font-weight:850;color:#24efff}
+.activity-meta small{font-size:10px;color:#92949c}
+.activity-empty{padding:18px 8px;text-align:center;color:#92949c;font-size:12px;line-height:1.5}
+@media(max-width:520px){.activity-tabs{gap:6px}.activity-tab{font-size:11px;padding:7px 5px;min-height:40px}.activity-panel{padding:10px}.activity-row{padding:10px;gap:7px}.activity-meta small{font-size:9px}}
 </style>
 </head>
 <body>
 <section id="reseller-access-denied" class="api-access-denied" hidden><h1>Acceso restringido</h1><p>Esta sección está disponible únicamente para cuentas autorizadas como revendedor API.</p><a href="revendedores.html">Volver al panel de revendedor</a></section>
 <main class="api-shell" id="developer-api-access" hidden>
-<header class="access-page-header"><a class="access-back" href="revendedores.html" aria-label="Volver al panel de revendedor"><svg viewBox="0 0 24 24"><path d="M19 12H5m7 7-7-7 7-7"/></svg></a><strong>Acceso API</strong></header>
-<section class="api-intro"><span class="api-eyebrow">Panel de revendedor</span><h1>Acceso API</h1></section>
+<header class="access-page-header"><a class="access-back" href="revendedores.html" aria-label="Volver al panel de revendedor"><svg viewBox="0 0 24 24"><path d="M19 12H5m7 7-7-7 7-7"/></svg></a></header><section class="activity-tabs" aria-label="Actividad de la API"><button type="button" class="activity-tab active" data-activity-tab="deliveries" aria-selected="true">Historial de Entregas</button><button type="button" class="activity-tab" data-activity-tab="requests" aria-selected="false">Requests recientes</button></section><section class="activity-panel" id="activity-panel" aria-live="polite"><div class="activity-list" id="activity-list"><p class="api-key-empty">Cargando historial...</p></div></section>
+
 <section class="api-section" aria-labelledby="credentials-title">
-<div class="api-section-head"><span class="api-section-icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8 2 2-2 2 2 2-3 3-2-2-2 2"/></svg></span><div><h2 id="credentials-title">Credenciales API</h2><p>Controla el acceso seguro a tu cuenta</p></div></div>
+<div class="api-section-head"><span class="api-section-icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8 2 2-2 2 2 2-3 3-2-2-2 2"/></svg></span><div><h2 id="credentials-title">Clave API</h2><p>Controla el acceso seguro a tu cuenta</p></div></div>
 <button type="button" data-open-api-panel hidden>Gestionar credenciales</button>
 <section class="api-key-panel" id="api-key-panel" hidden>
 <div class="api-key-secret" id="api-key-secret-box" hidden role="status"><strong>Guarda tu clave ahora</strong><p>Por seguridad no podremos volver a mostrarla. Guárdala en el servidor de tu tienda, nunca en el navegador.</p><code id="api-key-secret"></code><div class="api-key-secret-actions"><button type="button" id="api-key-copy-secret">Copiar clave</button><button type="button" id="api-key-hide-secret">Ocultar clave</button></div></div>
@@ -238,6 +253,35 @@ body{background:var(--bg)}
 <a href="soporte.html"><svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12H2v6h4v-6H4Zm16 0h2v6h-4v-6h2Z"/></svg><small>Soporte</small></a>
 <a href="cuenta.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4 3.4-6 8-6s7.3 2 8 6"/></svg><small>Cuenta</small></a>
 </nav>
+
+<script type="module">
+import { supabase } from "./supabase-client.js";
+(() => {
+ const tabs=[...document.querySelectorAll("[data-activity-tab]")],list=document.getElementById("activity-list");
+ if(!tabs.length||!list)return;
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const date=v=>v?new Date(v).toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short"}):"—";
+ const status=v=>({delivered:"Entregado",pending:"Pendiente",processing:"Procesando",failed:"Fallido",completed:"Completado"}[String(v||"").toLowerCase()]||String(v||"—"));
+ async function load(kind){
+  list.innerHTML='<p class="activity-empty">Cargando '+(kind==="deliveries"?"entregas":"requests")+'...</p>';
+  try{
+   const {data,error}=await supabase.functions.invoke("reseller-webhook-manager",{body:{action:kind}});
+   if(error||!data?.ok)throw new Error(data?.error||error?.message||"No disponible");
+   if(kind==="deliveries"){
+    const rows=Array.isArray(data.deliveries)?data.deliveries:[];
+    if(!rows.length){list.innerHTML='<p class="activity-empty">Todavía no hay entregas registradas.</p>';return;}
+    list.innerHTML=rows.map(x=>'<article class="activity-row"><div class="activity-main"><strong>'+esc(x.event_type||"Evento webhook")+'</strong><small>'+esc(date(x.created_at))+' · '+Number(x.attempts||0)+' intento(s)'+(x.last_http_status?' · HTTP '+Number(x.last_http_status):'')+'</small>'+(x.last_error?'<small>'+esc(x.last_error)+'</small>':'')+'</div><div class="activity-meta"><span class="activity-status">'+esc(status(x.status))+'</span><small>'+(x.delivered_at?'Entregado '+esc(date(x.delivered_at)):'')+'</small></div></article>').join("");
+   }else{
+    const rows=Array.isArray(data.requests)?data.requests:[];
+    if(!rows.length){list.innerHTML='<p class="activity-empty">Todavía no hay llamadas registradas. Las nuevas solicitudes aparecerán aquí.</p>';return;}
+    list.innerHTML=rows.map(x=>'<article class="activity-row"><div class="activity-main"><strong>'+esc(x.method)+' /v1/'+esc(x.endpoint)+'</strong><small>'+esc(date(x.created_at))+' · '+Number(x.duration_ms||0)+' ms</small></div><div class="activity-meta"><span class="activity-status">HTTP '+Number(x.status_code||0)+'</span><small>Request</small></div></article>').join("");
+   }
+  }catch(error){list.innerHTML='<p class="activity-empty">No se pudo cargar el historial. '+esc(error.message)+'</p>';}
+ }
+ tabs.forEach(tab=>tab.addEventListener("click",()=>{tabs.forEach(item=>{const active=item===tab;item.classList.toggle("active",active);item.setAttribute("aria-selected",String(active));});load(tab.dataset.activityTab);}));
+ load("deliveries");
+})();
+</script>
 <script type="module" id="api-key-management-script">
 import { supabase } from "./supabase-client.js";
 
