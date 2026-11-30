@@ -49,6 +49,8 @@ label{display:block;color:#aeb0b8;font-size:10px;font-weight:700;letter-spacing:
 .save-notice{display:none;margin:12px 0 0;padding:12px;border:1px solid #2bc5ff70;border-radius:12px;background:#2cd5ff12;color:#9de3ff;text-align:center;font-size:11px;line-height:1.5}
 .save-notice.show{display:block}
 .field input[readonly]{color:#aeb0b8;cursor:not-allowed}
+
+.page-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px;min-width:0}.page-topline .back{margin:0;flex:0 0 auto}.page-username{min-width:0;max-width:65%;overflow-wrap:anywhere;text-align:right;color:var(--white);font-size:13px;font-weight:700;letter-spacing:.1px}
 </style>
 <style id="mobile-nav-final-unified">
 @media(max-width:620px){
@@ -139,8 +141,8 @@ label{display:block;color:#aeb0b8;font-size:10px;font-weight:700;letter-spacing:
 </head>
 <body>
 <main>
-<a class="back" href="cuenta.html" aria-label="Atrás"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Atrás</span></a>
-<p class="page-kicker">TU PERFIL</p>
+<div class="page-topline"><a class="back" href="cuenta.html" aria-label="Atrás"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Atrás</span></a><strong class="page-username" id="pageUsername">Usuario</strong></div>
+
 <h1>DATOS PERSONALES</h1>
 
 <section class="profile-card" aria-label="Perfil de usuario">
@@ -361,5 +363,30 @@ saveButton.addEventListener("click", async () => {
 loadPersonalData();
 </script>
 <script src="idioma.js" defer></script>
+<script type="module" id="account-page-identity">
+import { supabase } from "./supabase-client.js";
+const nameElement=document.getElementById("pageUsername");
+(async()=>{
+  try{
+    const auth=JSON.parse(localStorage.getItem("sb-fyyebxjysrhcxgmgperf-auth-token")||"null");
+    const userId=auth?.user?.id||auth?.currentSession?.user?.id;
+    if(userId){
+      const cached=localStorage.getItem("iw-account-identity:"+userId);
+      if(cached){const identity=JSON.parse(cached);if(nameElement)nameElement.textContent=identity.username||"Usuario";}
+    }
+    const {data:{user},error:authError}=await supabase.auth.getUser();
+    if(authError||!user)return;
+    const {data:profile,error}=await supabase.from("profiles").select("username").eq("id",user.id).maybeSingle();
+    if(!error&&profile?.username){
+      if(nameElement)nameElement.textContent=profile.username;
+      try{
+        const key="iw-account-identity:"+user.id;
+        const previous=JSON.parse(localStorage.getItem(key)||"{}");
+        localStorage.setItem(key,JSON.stringify({...previous,username:profile.username}));
+      }catch(_){}
+    }
+  }catch(error){console.warn("No se pudo cargar el nombre de la cuenta:",error);}
+})();
+</script>
 </body>
 </html>
