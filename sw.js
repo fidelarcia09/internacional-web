@@ -1,4 +1,4 @@
-const CACHE_NAME = "internacional-web-home-image-v22";
+const CACHE_NAME = "internacional-web-home-image-v23";
 const IMAGE_PATHS = [
   "fuentes/personaje_gamer_cuadrado.webp",
   "fuentes/grok_1795571351069.webp",
@@ -78,7 +78,7 @@ self.addEventListener("fetch", (event) => {
   const requestUrl = new URL(event.request.url);
   const imageUrl = IMAGE_PATHS
     .map((path) => new URL(path, self.registration.scope))
-    .find((url) => url.href === requestUrl.href);
+    .find((url) => url.origin === requestUrl.origin && url.pathname === requestUrl.pathname);
   if (!imageUrl) return;
 
   event.respondWith((async () => {
