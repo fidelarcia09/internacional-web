@@ -116,8 +116,8 @@ function render(row){
  const player=gift?"":row.player_id?'<span><b>Player ID:</b> '+safe(row.player_id)+'</span>':"";
  const server=gift?"":row.server_id?'<span><b>Servidor / Zona:</b> '+safe(row.server_id)+'</span>':"";
  const email=gift&&row.delivery_email?'<span><b>Correo de entrega:</b> '+safe(row.delivery_email)+'</span>':"";
- const steps=failed?0:completed?100:received?50:0;
- document.getElementById("progress-fill").style.width=steps+"%";
+ const progressWidth=failed?0:completed?66.6667:received?33.3333:0;
+ document.getElementById("progress-fill").style.width=progressWidth+"%";
  [["step-received",failed?false:received||completed, !received&&!completed&&!failed],
   ["step-processing",completed||received,received&&!completed&&!failed],
   ["step-completed",completed,false]].forEach(([id,done,active])=>{
