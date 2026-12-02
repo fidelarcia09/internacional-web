@@ -136,7 +136,7 @@ function render(row){
 }
 async function loadOrder(showLoading=true){
  if(showLoading)content.innerHTML='<div class="loading"><div class="spinner"></div>Estamos cargando los datos reales de tu pedido…</div>';
- const {data,error}=await supabase.from("usdt_orders").select("id,order_code,user_id,amount_usdt,description,status,created_at,completed_at,failed_at,product_sku,player_id,game,server_id,delivery_email").eq("order_code",orderCode).maybeSingle();
+ const {data,error}=await supabase.from("usdt_orders").select("id,order_code,user_id,created_by,amount_usdt,description,status,created_at,completed_at,failed_at,product_sku,player_id,game,server_id,delivery_email").eq("order_code",orderCode).maybeSingle();
  if(error)throw error;
  if(!data)throw new Error("No encontramos este pedido en tu cuenta.");
  currentOrder=data;render(data);return data;
@@ -157,7 +157,7 @@ async function start(){
  if(error||!user){const next="checkout.html"+location.search;location.replace("login.html?returnTo="+encodeURIComponent(next));return;}
  try{
   const order=await loadOrder();
-  if(order.user_id!==user.id)throw new Error("No tienes permiso para consultar este pedido.");
+  if(order.user_id!==user.id&&order.created_by!==user.id)throw new Error("No tienes permiso para consultar este pedido.");
   channel=supabase.channel("checkout-order-"+order.id).on("postgres_changes",{event:"UPDATE",schema:"public",table:"usdt_orders",filter:"id=eq."+order.id},payload=>{
    if(payload.new?.id!==currentOrder?.id)return;
    render({...currentOrder,...payload.new});
