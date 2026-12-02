@@ -643,17 +643,17 @@ h1 em{display:block;margin-top:12px;color:var(--orange);font-style:italic;font-s
 
   <section class="plan-combined" aria-label="Tu plan y niveles">
   <section class="current-plan">
-    <div class="plan-top"><span>Tu plan actual</span><b class="plan-status" id="current-level-status"><i></i> Nivel 1</b></div>
-    <div class="current-plan-name"><span class="plan-emblem" id="current-level-number">1</span><div><strong id="current-level-name">Nivel 1</strong><small id="current-level-progress">0 recargas completadas</small></div></div>
+    <div class="plan-top"><span>Tu plan actual</span><b class="plan-status" id="current-level-status"><i></i> NL Revendedor</b></div>
+    <div class="current-plan-name"><span class="plan-emblem" id="current-level-number">1</span><div><strong id="current-level-name">NL Revendedor</strong><small id="current-level-progress">0 recargas completadas</small></div></div>
   </section>
 
   <section class="plan-section" aria-label="Niveles de revendedor">
     <div class="section-title"><span></span><h2>Planes y niveles</h2></div>
     <div class="plan-grid">
-      <article class="plan-tile" data-level-card="1"><span class="plan-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4 3 5-6 5 6 4-3-2 11H5L3 7Z"/><path d="M5 21h14"/></svg></span><strong>Nivel 1</strong><small>0 recargas · 1%</small></article>
-      <article class="plan-tile" data-level-card="2"><span class="plan-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4 3 5-6 5 6 4-3-2 11H5L3 7Z"/><path d="M5 21h14"/></svg></span><strong>Nivel 2</strong><small>25 recargas · 2%</small></article>
-      <article class="plan-tile" data-level-card="3"><span class="plan-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.4-5 6-5s6 1.5 6 5m1-10 2 2 3-3"/></svg></span><strong>Nivel 3</strong><small>50 recargas · 3%</small></article>
-      <article class="plan-tile" data-level-card="4"><span class="plan-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.4 8.7-8 11-4.6-2.3-8-6-8-11V5l8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><strong>Nivel 4</strong><small>90 recargas · 5%</small></article>
+      <article class="plan-tile" data-level-card="1"><span class="plan-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4 3 5-6 5 6 4-3-2 11H5L3 7Z"/><path d="M5 21h14"/></svg></span><strong>NL Revendedor</strong><small>0 recargas · 1%</small></article>
+      <article class="plan-tile" data-level-card="2"><span class="plan-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4 3 5-6 5 6 4-3-2 11H5L3 7Z"/><path d="M5 21h14"/></svg></span><strong>NLElite</strong><small>25 recargas · 2%</small></article>
+      <article class="plan-tile" data-level-card="3"><span class="plan-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.4-5 6-5s6 1.5 6 5m1-10 2 2 3-3"/></svg></span><strong>NLReseller</strong><small>50 recargas · 3%</small></article>
+      <article class="plan-tile" data-level-card="4"><span class="plan-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.4 8.7-8 11-4.6-2.3-8-6-8-11V5l8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><strong>NLPartner</strong><small>90 recargas · 5%</small></article>
     </div>
   </section>
 
@@ -819,10 +819,10 @@ import { supabase } from "./supabase-client.js";
   }
   const total = count ?? 0;
   const levels = [
-    { number: 1, min: 0, rate: 1 },
-    { number: 2, min: 25, rate: 2 },
-    { number: 3, min: 50, rate: 3 },
-    { number: 4, min: 90, rate: 5 }
+    { number: 1, min: 0, rate: 1, name: "NL Revendedor" },
+    { number: 2, min: 25, rate: 2, name: "NLElite" },
+    { number: 3, min: 50, rate: 3, name: "NLReseller" },
+    { number: 4, min: 90, rate: 5, name: "NLPartner" }
   ];
   const automatic = [...levels].reverse().find(level => total >= level.min) || levels[0];
   const manualLevel = Number(resellerRole.manual_reseller_level);
@@ -830,12 +830,12 @@ import { supabase } from "./supabase-client.js";
   const isManual = levels.some(level => level.number === manualLevel);
   const next = isManual ? null : levels.find(level => level.min > total);
   counter.textContent = String(total);
-  if (levelStatus) levelStatus.innerHTML = '<i></i> Nivel ' + current.number;
+  if (levelStatus) levelStatus.innerHTML = '<i></i> ' + current.name;
   if (levelNumber) levelNumber.textContent = String(current.number);
-  if (levelName) levelName.textContent = 'Nivel ' + current.number;
+  if (levelName) levelName.textContent = current.name;
   if (levelProgress) levelProgress.textContent = total + ' recargas completadas';
   if (discount) discount.textContent = current.rate + '%';
-  if (nextHint) nextHint.textContent = isManual ? 'Nivel asignado manualmente' : (next ? (next.min - total) + ' recargas para Nivel ' + next.number : '¡Nivel máximo alcanzado!');
+  if (nextHint) nextHint.textContent = isManual ? 'Nivel asignado manualmente' : (next ? (next.min - total) + ' recargas para ' + next.name : '¡Nivel máximo alcanzado!');
   document.querySelectorAll('[data-level-card]').forEach(card => {
     card.classList.toggle('is-current', Number(card.dataset.levelCard) === current.number);
   });
