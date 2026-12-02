@@ -610,6 +610,24 @@ h1 em{display:block;margin-top:12px;color:var(--orange);font-style:italic;font-s
 .api-key-test:disabled{opacity:.55;cursor:wait}
 @media(max-width:520px){.webhook-item-actions{width:100%;justify-content:flex-start}.webhook-item-actions button{flex:1 1 auto}}
 </style>
+
+<style id="gg-reseller-heading-plan-combined">
+/* Encabezado con la misma tipografía de MI CUENTA */
+.reseller-header{padding:8px 1px 14px}
+.reseller-header h1{display:table;width:auto;margin:0;font:900 clamp(39px,10vw,56px)/.95 var(--display);letter-spacing:.4px;color:#f5f4f1;text-align:left;text-transform:uppercase}
+/* El plan actual y los niveles forman una sola tarjeta */
+.plan-combined{overflow:hidden;padding:14px;border:1px solid #24efff;border-radius:20px;background:linear-gradient(145deg,#0d2342 0%,#081a35 58%,#0e1617 100%);box-shadow:0 12px 30px #0006,0 0 20px #24efff16,inset 0 1px 0 #ffffff0c}
+.plan-combined .current-plan{padding:3px 3px 15px;border:0;border-radius:0;background:transparent;box-shadow:none}
+.plan-combined .plan-section{margin:0;padding:14px 3px 2px;border-top:1px solid #24efff2b}
+.plan-combined .section-title{margin-bottom:11px}
+.plan-combined .plan-tile{background:linear-gradient(145deg,#0d2342,#081a35 75%);border-color:#00c6ff78;border-radius:14px}
+@media(max-width:620px){
+ .reseller-header{padding:8px 1px 14px}
+ .reseller-header h1{font-size:clamp(39px,10vw,56px)}
+ .plan-combined{padding:12px}
+ .plan-combined .plan-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+}
+</style>
 </head>
 <body>
 <section id="reseller-access-denied" role="status" hidden>
@@ -620,9 +638,10 @@ h1 em{display:block;margin-top:12px;color:var(--orange);font-style:italic;font-s
 </section>
 <main class="partner-page reseller-dashboard" hidden>
   <header class="reseller-header">
-    <h1>Panel de <em>revendedor</em></h1>
+    <h1>REVENDEDORES</h1>
     </header>
 
+  <section class="plan-combined" aria-label="Tu plan y niveles">
   <section class="current-plan">
     <div class="plan-top"><span>Tu nivel actual</span><b class="plan-status" id="current-level-status"><i></i> Nivel 1</b></div>
     <div class="current-plan-name"><span class="plan-emblem" id="current-level-number">1</span><div><strong id="current-level-name">Nivel 1</strong><small id="current-level-progress">0 recargas completadas</small></div></div>
@@ -636,6 +655,8 @@ h1 em{display:block;margin-top:12px;color:var(--orange);font-style:italic;font-s
       <article class="plan-tile" data-level-card="3"><span class="plan-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.4-5 6-5s6 1.5 6 5m1-10 2 2 3-3"/></svg></span><strong>Nivel 3</strong><small>50 recargas · 3%</small></article>
       <article class="plan-tile" data-level-card="4"><span class="plan-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.4 8.7-8 11-4.6-2.3-8-6-8-11V5l8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><strong>Nivel 4</strong><small>90 recargas · 5%</small></article>
     </div>
+  </section>
+
   </section>
 
   <section class="reseller-stats">
