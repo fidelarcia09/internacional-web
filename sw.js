@@ -1,4 +1,4 @@
-const CACHE_NAME = "internacional-web-home-image-v24";
+const CACHE_NAME = "internacional-web-home-image-v25";
 const IMAGE_PATHS = [
   "fuentes/personaje_gamer_cuadrado.webp",
   "fuentes/grok_1795571351069.webp",
