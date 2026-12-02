@@ -823,17 +823,17 @@ h1 em{display:block;margin-top:12px;color:var(--orange);font-style:italic;font-s
 
   <section class="plan-combined" aria-label="Tu plan y niveles">
   <section class="current-plan">
-    <div class="plan-top"><span>Tu plan actual</span><b class="plan-status" id="current-level-status"><i></i> NL Revendedor</b></div>
-    <div class="current-plan-name"><span class="plan-emblem" id="current-level-number">1</span><div><strong id="current-level-name">NL Revendedor</strong><small id="current-level-progress">0 recargas completadas</small></div></div>
+    <div class="plan-top"><span>Tu plan actual</span><b class="plan-status" id="current-level-status"><i></i> GT Revendedor</b></div>
+    <div class="current-plan-name"><span class="plan-emblem" id="current-level-number">1</span><div><strong id="current-level-name">GT Revendedor</strong><small id="current-level-progress">0 recargas completadas</small></div></div>
   </section>
 
   <section class="plan-section" aria-label="Niveles de revendedor">
     
     <div class="plan-grid">
-      <article class="plan-tile" data-level-card="1"><span class="plan-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4 3 5-6 5 6 4-3-2 11H5L3 7Z"/><path d="M5 21h14"/></svg></span><strong>NL Revendedor</strong><small>0 recargas · 1%</small></article>
-      <article class="plan-tile" data-level-card="2"><span class="plan-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4 3 5-6 5 6 4-3-2 11H5L3 7Z"/><path d="M5 21h14"/></svg></span><strong>NLElite</strong><small>25 recargas · 2%</small></article>
-      <article class="plan-tile" data-level-card="3"><span class="plan-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.4-5 6-5s6 1.5 6 5m1-10 2 2 3-3"/></svg></span><strong>NLReseller</strong><small>50 recargas · 3%</small></article>
-      <article class="plan-tile" data-level-card="4"><span class="plan-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.4 8.7-8 11-4.6-2.3-8-6-8-11V5l8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><strong>NLPartner</strong><small>90 recargas · 5%</small></article>
+      <article class="plan-tile" data-level-card="1"><span class="plan-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4 3 5-6 5 6 4-3-2 11H5L3 7Z"/><path d="M5 21h14"/></svg></span><strong>GT Revendedor</strong><small>0 recargas · 1%</small></article>
+      <article class="plan-tile" data-level-card="2"><span class="plan-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4 3 5-6 5 6 4-3-2 11H5L3 7Z"/><path d="M5 21h14"/></svg></span><strong>GTElite</strong><small>25 recargas · 2%</small></article>
+      <article class="plan-tile" data-level-card="3"><span class="plan-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.4-5 6-5s6 1.5 6 5m1-10 2 2 3-3"/></svg></span><strong>GTReseller</strong><small>50 recargas · 3%</small></article>
+      <article class="plan-tile" data-level-card="4"><span class="plan-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.4 8.7-8 11-4.6-2.3-8-6-8-11V5l8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><strong>GTPartner</strong><small>90 recargas · 5%</small></article>
     </div>
   </section>
 
@@ -1010,10 +1010,10 @@ import { supabase } from "./supabase-client.js";
   }
   const total = count ?? 0;
   const levels = [
-    { number: 1, min: 0, rate: 1, name: "NL Revendedor" },
-    { number: 2, min: 25, rate: 2, name: "NLElite" },
-    { number: 3, min: 50, rate: 3, name: "NLReseller" },
-    { number: 4, min: 90, rate: 5, name: "NLPartner" }
+    { number: 1, min: 0, rate: 1, name: "GT Revendedor" },
+    { number: 2, min: 25, rate: 2, name: "GTElite" },
+    { number: 3, min: 50, rate: 3, name: "GTReseller" },
+    { number: 4, min: 90, rate: 5, name: "GTPartner" }
   ];
   const automatic = [...levels].reverse().find(level => total >= level.min) || levels[0];
   const manualLevel = Number(resellerRole.manual_reseller_level);
