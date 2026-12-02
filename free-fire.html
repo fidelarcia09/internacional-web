@@ -324,6 +324,30 @@ body{overflow-x:hidden}
 }
 
 </style>
+
+<style id="gg-freefire-package-diagonal-cut">
+/* Corte diagonal superior derecho, igual al de las tarjetas de juegos de Tienda. */
+.package{
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);
+}
+.package::after{
+  content:"";
+  position:absolute;
+  z-index:3;
+  top:8px;
+  right:-4px;
+  width:22px;
+  height:1.5px;
+  background:#00c6ff;
+  box-shadow:0 0 4px rgba(0,198,255,.9),0 0 8px rgba(0,198,255,.45);
+  transform:rotate(45deg);
+  transform-origin:center;
+  pointer-events:none;
+}
+@media(prefers-reduced-motion:reduce){
+  .package::after{transition:none}
+}
+</style>
 </head>
 <body>
 <header class="topbar">
