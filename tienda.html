@@ -1242,13 +1242,8 @@ function applyGameImageAccent(img){
    const rgb=`${r},${g},${b}`;
    const card=img.closest(".product");
    if(!card)return;
-   if(card.closest("#gift-grid")){
-    card.style.setProperty("--gift-accent",`rgb(${rgb})`);
-    card.style.setProperty("--gift-accent-rgb",rgb);
-   }else{
-    card.style.setProperty("--game-accent",`rgb(${rgb})`);
-    card.style.setProperty("--game-accent-rgb",rgb);
-   }
+   card.style.setProperty("--game-accent",`rgb(${rgb})`);
+   card.style.setProperty("--game-accent-rgb",rgb);
    img.dataset.gameAccentReady="1";
   }catch(error){
    console.warn("No se pudo obtener el color del banner del juego:",error);
@@ -1257,7 +1252,7 @@ function applyGameImageAccent(img){
  if(img.complete)sample();
  else img.addEventListener("load",sample,{once:true});
 }
-document.querySelectorAll("#games-grid .game-card-image, #gift-grid .gift-art").forEach(applyGameImageAccent);
+document.querySelectorAll("#games-grid .game-card-image").forEach(applyGameImageAccent);
 
 
 
@@ -1386,7 +1381,7 @@ if ("serviceWorker" in navigator) {
 .gift-grid .product{
   --gift-accent:#00C6FF;
   --gift-accent-rgb:0,198,255;
-  box-shadow:0 8px 20px rgba(0,0,0,.24),0 0 8px rgba(var(--gift-accent-rgb),.12)!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.24),0 0 12px rgba(var(--gift-accent-rgb),.18)!important;
 }
 .gift-grid .product.steam{--gift-accent:#66C0F4;--gift-accent-rgb:102,192,244}
 .gift-grid .product.playstation{--gift-accent:#087BFF;--gift-accent-rgb:8,123,255}
@@ -1407,11 +1402,10 @@ if ("serviceWorker" in navigator) {
   overflow:visible;pointer-events:none;
 }
 .gift-grid .gift-card-outline path{
-  fill:none;stroke:var(--gift-accent);stroke-width:2;
+  fill:none;stroke:var(--gift-accent);stroke-width:3;
   vector-effect:non-scaling-stroke;stroke-linejoin:round;
-  /* El tono se obtiene de la imagen de cada Gift Card, con un brillo discreto. */
-  filter:drop-shadow(0 0 2px rgba(var(--gift-accent-rgb),.68))
-         drop-shadow(0 0 5px rgba(var(--gift-accent-rgb),.32));
+  filter:drop-shadow(0 0 3px rgba(var(--gift-accent-rgb),.9))
+         drop-shadow(0 0 7px rgba(var(--gift-accent-rgb),.58));
 }
 .gift-grid .product:hover{
   filter:drop-shadow(0 6px 10px rgba(var(--gift-accent-rgb),.24));
