@@ -785,6 +785,29 @@ h1 em{display:block;margin-top:12px;color:var(--orange);font-style:italic;font-s
   }
 }
 </style>
+<style id="reseller-team-ui">
+.team-add-form{padding:13px;border:1px solid #24efff40;border-radius:13px;background:#07172d}
+.team-add-form>label{display:block;margin-bottom:8px;color:#dfeaf4;font-size:11px;font-weight:800}
+.team-add-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.team-add-row input{min-width:0;width:100%;height:43px;padding:0 12px;border:1px solid #24efff55;border-radius:10px;outline:none;background:#050b18;color:#f5f4f1;font:500 12px var(--font)}
+.team-add-row input:focus{border-color:#24efff;box-shadow:0 0 0 3px #24efff18}
+.team-add-row button{min-height:43px;padding:0 15px;border:1px solid #24efff;border-radius:10px;background:linear-gradient(100deg,#00c6ff,#007bff);color:#041323;font:800 11px var(--font);cursor:pointer}
+.team-add-row button:disabled{opacity:.55;cursor:wait}
+.team-security-note{margin:9px 0 0;color:#9aaec2;font-size:10px;line-height:1.5}
+.team-feedback{min-height:16px;margin:8px 2px;color:#24efff;font-size:11px;line-height:1.45}
+.team-feedback.error{color:#ff9a9a}
+.team-members-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 0;color:#f5f4f1;font-size:12px}
+.team-members-heading span{color:#24efff;font-weight:900}
+.team-members-list{display:grid;gap:8px}
+.team-member-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:11px;border:1px solid #24efff35;border-radius:11px;background:#081a35}
+.team-member-main{min-width:0;display:grid;gap:4px}
+.team-member-main strong{overflow-wrap:anywhere;color:#f5f4f1;font-size:12px}
+.team-member-main small{overflow-wrap:anywhere;color:#92949c;font-size:10px}
+.team-member-remove{flex:0 0 auto;min-height:34px;padding:0 10px;border:1px solid #ff777755;border-radius:9px;background:#ff777710;color:#ffaaaa;font:750 10px var(--font);cursor:pointer}
+.team-member-remove:disabled{opacity:.5;cursor:wait}
+@media(max-width:430px){.team-add-row{grid-template-columns:1fr}.team-add-row button{width:100%}.team-member-row{align-items:flex-start}.team-member-remove{min-height:32px;padding:0 8px}}
+</style>
+
 </head>
 <body>
 <section id="reseller-access-denied" role="status" hidden>
@@ -829,7 +852,7 @@ h1 em{display:block;margin-top:12px;color:var(--orange);font-style:italic;font-s
       <a class="business-option" href="mis-compras.html"><span class="business-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17 9 12l4 3 7-8"/><path d="M14 7h6v6"/></svg></span><span><strong>Mis ventas</strong><small>Actividad e historial</small></span><b>›</b></a>
       <button class="business-option business-action" type="button" data-open-panel="price-list-panel"><span class="business-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></span><span><strong>Lista de precios</strong><small>Ganancia y compartir</small></span><b>›</b></button>
       <button class="business-option business-action" type="button" data-open-panel="frequent-customers-panel"><span class="business-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.4-5 6-5s6 1.5 6 5m2-11a3 3 0 0 1 0 6m1 2c2 .5 3 1.5 3 3"/></svg></span><span><strong>Clientes frecuentes</strong><small>Top 10 por recargas</small></span><b>›</b></button>
-      <a class="business-option coming-soon" href="#" aria-disabled="true"><span class="business-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="8" r="2.5"/><circle cx="12" cy="5" r="2.5"/><path d="M2.5 19c0-2.5 1.8-4 4.5-4m14.5 4c0-2.5-1.8-4-4.5-4M6 21c0-3.5 2.2-5 6-5s6 1.5 6 5"/></svg></span><span><strong>Equipo de trabajo</strong><small>Miembros y permisos</small></span></a>
+      <button class="business-option business-action" type="button" data-open-panel="reseller-team-panel"><span class="business-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="8" r="2.5"/><circle cx="12" cy="5" r="2.5"/><path d="M2.5 19c0-2.5 1.8-4 4.5-4m14.5 4c0-2.5-1.8-4-4.5-4M6 21c0-3.5 2.2-5 6-5s6 1.5 6 5"/></svg></span><span><strong>Equipo de trabajo</strong><small>Hasta 3 miembros · compras con tu saldo</small></span><b>›</b></button>
     </div>
   </section>
 
@@ -847,6 +870,18 @@ h1 em{display:block;margin-top:12px;color:var(--orange);font-style:italic;font-s
     </div>
     <div class="price-toolbar"><label for="price-game-filter">Juego</label><select id="price-game-filter"><option value="all">Todos los juegos</option></select><button type="button" id="copy-price-list">Copiar precios visibles</button></div>
     <div id="reseller-price-list" class="price-list"><p class="panel-loading">Cargando catálogo...</p></div>
+  </section>
+
+  <section class="business-panel" id="reseller-team-panel" hidden>
+    <div class="business-panel-head"><div><span class="panel-kicker">TU NEGOCIO</span><h2>Equipo de trabajo</h2><p>Administra quién puede comprar usando tu saldo.</p></div><button type="button" class="panel-close" data-close-panel aria-label="Cerrar">×</button></div>
+    <div class="team-add-form">
+      <label for="team-member-email">Correo de la cuenta existente</label>
+      <div class="team-add-row"><input id="team-member-email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="correo@ejemplo.com"><button id="team-add-member" type="button">Añadir miembro</button></div>
+      <p class="team-security-note">Al añadirlo, podrá realizar compras con tu saldo inmediatamente. No necesita tu contraseña y puedes revocarle el acceso cuando quieras.</p>
+    </div>
+    <p class="team-feedback" id="team-feedback" role="status" aria-live="polite"></p>
+    <div class="team-members-heading"><strong>Miembros del equipo</strong><span id="team-count">0/3</span></div>
+    <div class="team-members-list" id="team-members-list"><p class="panel-loading">Cargando equipo...</p></div>
   </section>
 
   <section class="api-panel" id="developer-api-access" hidden>
@@ -1373,4 +1408,87 @@ import { supabase } from "./supabase-client.js";
 </script>
 
 <script src="idioma.js" defer></script>
+<script type="module" id="reseller-team-management">
+import { supabase } from "./supabase-client.js";
+
+(() => {
+  const openButton=document.querySelector('[data-open-panel="reseller-team-panel"]');
+  const emailInput=document.getElementById("team-member-email");
+  const addButton=document.getElementById("team-add-member");
+  const list=document.getElementById("team-members-list");
+  const count=document.getElementById("team-count");
+  const feedback=document.getElementById("team-feedback");
+  if(!openButton||!emailInput||!addButton||!list||!count||!feedback)return;
+
+  let busy=false;
+  const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const showFeedback=(message,isError=false)=>{feedback.textContent=message||"";feedback.classList.toggle("error",!!isError);};
+  const errorMessage=error=>{
+    const value=String(error?.message||"");
+    if(value.includes("account_not_found"))return "No existe una cuenta confirmada con ese correo.";
+    if(value.includes("team_limit_reached"))return "Ya alcanzaste el máximo de 3 miembros.";
+    if(value.includes("member_already_in_team"))return "Esa cuenta ya pertenece a un equipo.";
+    if(value.includes("cannot_add_self"))return "No puedes añadir tu propia cuenta.";
+    if(value.includes("invalid_email"))return "Introduce un correo válido.";
+    if(value.includes("reseller_required"))return "Esta función está disponible para cuentas revendedoras.";
+    return "No se pudo completar la operación. Inténtalo de nuevo.";
+  };
+
+  async function loadTeam(){
+    list.innerHTML='<p class="panel-loading">Cargando miembros...</p>';
+    const {data,error}=await supabase.rpc("reseller_team_list_members");
+    if(error){
+      list.innerHTML='<p class="panel-empty">No se pudo cargar el equipo.</p>';
+      showFeedback(errorMessage(error),true);
+      return;
+    }
+    const members=Array.isArray(data)?data:[];
+    count.textContent=members.length+"/3";
+    if(!members.length){
+      list.innerHTML='<p class="panel-empty">Todavía no has añadido miembros a tu equipo.</p>';
+      return;
+    }
+    list.innerHTML=members.map(member=>{
+      const name=member.full_name?'<strong>'+escapeHtml(member.full_name)+'</strong>':'<strong>'+escapeHtml(member.email)+'</strong>';
+      const email=member.full_name?'<small>'+escapeHtml(member.email)+'</small>':'';
+      return '<article class="team-member-row"><div class="team-member-main">'+name+email+'</div><button class="team-member-remove" type="button" data-remove-team-member="'+escapeHtml(member.member_id)+'">Retirar acceso</button></article>';
+    }).join("");
+  }
+
+  openButton.addEventListener("click",()=>{showFeedback("");loadTeam();});
+
+  addButton.addEventListener("click",async()=>{
+    if(busy)return;
+    const email=emailInput.value.trim().toLowerCase();
+    if(!email){showFeedback("Escribe el correo de una cuenta existente.",true);emailInput.focus();return;}
+    if(!confirm("¿Dar permiso a "+email+" para realizar compras usando tu saldo? Podrás retirarle el acceso cuando quieras."))return;
+    busy=true;addButton.disabled=true;addButton.textContent="Añadiendo...";
+    showFeedback("");
+    try{
+      const {error}=await supabase.rpc("reseller_team_add_member",{p_email:email});
+      if(error)throw error;
+      emailInput.value="";
+      showFeedback("Miembro añadido. Ya puede comprar usando tu saldo.");
+      await loadTeam();
+    }catch(error){showFeedback(errorMessage(error),true);}
+    finally{busy=false;addButton.disabled=false;addButton.textContent="Añadir miembro";}
+  });
+
+  list.addEventListener("click",async event=>{
+    const button=event.target.closest("[data-remove-team-member]");
+    if(!button||busy)return;
+    if(!confirm("¿Retirar el acceso de este miembro? Ya no podrá realizar nuevas compras con tu saldo."))return;
+    busy=true;button.disabled=true;
+    try{
+      const {data,error}=await supabase.rpc("reseller_team_remove_member",{p_member_id:button.dataset.removeTeamMember});
+      if(error)throw error;
+      if(!data)throw new Error("member_not_found");
+      showFeedback("Acceso retirado correctamente.");
+      await loadTeam();
+    }catch(error){showFeedback(errorMessage(error),true);button.disabled=false;}
+    finally{busy=false;}
+  });
+})();
+</script>
+
 </body></html>
