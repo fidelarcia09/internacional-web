@@ -1206,14 +1206,15 @@ searchInput?.addEventListener("input",updateStoreSearch);
 updateStoreCategoryIcon(tabs.find(tab=>tab.classList.contains("active")));
 updateStoreSearch();
 
-// Extrae el tono dominante de cada banner y lo aplica al marco y al brillo de su tarjeta.
+// Extrae el tono dominante de cada banner y lo convierte en un acento vivo,
+// siguiendo el mismo acabado luminoso de los marcos de Gift Cards.
 function applyGameImageAccent(img){
  if(!img||img.dataset.gameAccentReady==="1")return;
  const sample=()=>{
   if(!img.naturalWidth||!img.naturalHeight)return;
   try{
    const canvas=document.createElement("canvas");
-   const size=48;
+   const size=64;
    canvas.width=size;canvas.height=size;
    const ctx=canvas.getContext("2d",{willReadFrequently:true});
    if(!ctx)return;
@@ -1221,12 +1222,11 @@ function applyGameImageAccent(img){
    const pixels=ctx.getImageData(0,0,size,size).data;
    const buckets=new Map();
    for(let i=0;i<pixels.length;i+=4){
-    const alpha=pixels[i+3]/255;
-    if(alpha<.65)continue;
+    if(pixels[i+3]<180)continue;
     const red=pixels[i],green=pixels[i+1],blue=pixels[i+2];
     const max=Math.max(red,green,blue),min=Math.min(red,green,blue);
     const saturation=max===0?0:(max-min)/max;
-    if(max<42||saturation<.2)continue;
+    if(max<38||saturation<.24)continue;
     const key=[red>>4,green>>4,blue>>4].join(",");
     const bucket=buckets.get(key)||{count:0,r:0,g:0,b:0};
     bucket.count++;bucket.r+=red;bucket.g+=green;bucket.b+=blue;
@@ -1235,9 +1235,38 @@ function applyGameImageAccent(img){
    let winner=null;
    buckets.forEach(bucket=>{if(!winner||bucket.count>winner.count)winner=bucket});
    if(!winner)return;
-   const r=Math.round(winner.r/winner.count);
-   const g=Math.round(winner.g/winner.count);
-   const b=Math.round(winner.b/winner.count);
+   let r=Math.round(winner.r/winner.count);
+   let g=Math.round(winner.g/winner.count);
+   let b=Math.round(winner.b/winner.count);
+
+   // Refuerza saturación y luminosidad sin cambiar el tono propio del juego.
+   const rn=r/255,gn=g/255,bn=b/255;
+   const max=Math.max(rn,gn,bn),min=Math.min(rn,gn,bn),delta=max-min;
+   let h=0,sat=0;
+   let light=(max+min)/2;
+   if(delta!==0){
+    sat=delta/(1-Math.abs(2*light-1));
+    if(max===rn)h=60*(((gn-bn)/delta)%6);
+    else if(max===gn)h=60*((bn-rn)/delta+2);
+    else h=60*((rn-gn)/delta+4);
+   }
+   if(h<0)h+=360;
+   sat=Math.min(.94,Math.max(.78,sat));
+   light=Math.min(.62,Math.max(.49,light));
+   const chroma=(1-Math.abs(2*light-1))*sat;
+   const x=chroma*(1-Math.abs((h/60)%2-1));
+   const m=light-chroma/2;
+   let rr=0,gg=0,bb=0;
+   if(h<60){rr=chroma;gg=x}
+   else if(h<120){rr=x;gg=chroma}
+   else if(h<180){gg=chroma;bb=x}
+   else if(h<240){gg=x;bb=chroma}
+   else if(h<300){rr=x;bb=chroma}
+   else{rr=chroma;bb=x}
+   r=Math.round((rr+m)*255);
+   g=Math.round((gg+m)*255);
+   b=Math.round((bb+m)*255);
+
    const rgb=`${r},${g},${b}`;
    const card=img.closest(".product");
    if(!card)return;
