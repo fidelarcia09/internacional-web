@@ -1,4 +1,4 @@
-const CACHE_NAME = "internacional-web-home-image-v21";
+const CACHE_NAME = "internacional-web-home-image-v22";
 const IMAGE_PATHS = [
   "fuentes/personaje_gamer_cuadrado.webp",
   "fuentes/grok_1795571351069.webp",
@@ -6,7 +6,8 @@ const IMAGE_PATHS = [
   "fuentes/usdt_banner_G_azul.webp",
   "fuentes/tienda_azul_neon.webp",
   "fuentes/blood_strike.webp",
-  "fuentes/free_fire.webp",
+  "fuentes/free_fire_banner.webp",
+  "fuentes/mobile_legends_banner.webp",
   "fuentes/honor_of_kings.webp",
   "fuentes/arena_breakout.webp",
   "fuentes/call_of_duty.webp",
