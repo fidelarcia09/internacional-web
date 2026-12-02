@@ -602,7 +602,7 @@ async function loadHistory() {
     }
 
     const [ordersResult,depositsResult,ledgerResult]=await Promise.all([
-      supabase.from("usdt_orders").select("id,order_code,description,player_id,amount_usdt,status,created_at,game,product_sku").eq("user_id",session.user.id).order("created_at",{ascending:false}),
+      supabase.from("usdt_orders").select("id,order_code,description,player_id,amount_usdt,status,created_at,game,product_sku,created_by").or("user_id.eq."+session.user.id+",created_by.eq."+session.user.id).order("created_at",{ascending:false}),
       supabase.from("usdt_deposits").select("id,deposit_code,amount_usdt,payment_method,status,created_at").eq("user_id",session.user.id).eq("status","confirmed").order("created_at",{ascending:false}),
       supabase.from("usdt_transactions").select("transaction_code,order_id,deposit_id,kind").eq("user_id",session.user.id)
     ]);
@@ -619,8 +619,8 @@ async function loadHistory() {
           supabase.functions.invoke("rechargegames-consultar-pedido",{body:{usdt_order_id:order.id}})
         ));
         const refreshed=await supabase.from("usdt_orders")
-          .select("id,order_code,description,player_id,amount_usdt,status,created_at,game,product_sku")
-          .eq("user_id",session.user.id)
+          .select("id,order_code,description,player_id,amount_usdt,status,created_at,game,product_sku,created_by")
+          .or("user_id.eq."+session.user.id+",created_by.eq."+session.user.id)
           .order("created_at",{ascending:false});
         if(!refreshed.error) orderRows=refreshed.data||orderRows;
       }
