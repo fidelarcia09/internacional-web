@@ -326,9 +326,22 @@ body{overflow-x:hidden}
 </style>
 
 <style id="gg-freefire-package-diagonal-cut">
-/* Mismo corte diagonal limpio que las tarjetas de Tienda, sin línea ni brillo añadido. */
+/* Mantiene el corte diagonal y prolonga el borde fino por toda la diagonal. */
 .package{
   clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);
+}
+.package::after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  top:7px;
+  right:-4px;
+  width:23px;
+  height:1px;
+  background:#00c6ff78;
+  transform:rotate(45deg);
+  transform-origin:center;
+  pointer-events:none;
 }
 </style>
 </head>
