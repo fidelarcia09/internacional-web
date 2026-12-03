@@ -18,7 +18,7 @@ jobs:
           ref: main
       - name: Validar y guardar decoración
         env:
-          CAMPAIGN_JSON: \${{ inputs.campaign_json }}
+          CAMPAIGN_JSON: ${{ inputs.campaign_json }}
         run: |
           node <<'NODE'
           const fs = require('fs');
@@ -37,7 +37,7 @@ jobs:
               }
             }
           }
-          fs.writeFileSync('campaign-config.json', JSON.stringify(data, null, 2) + '\\n');
+          fs.writeFileSync('campaign-config.json', JSON.stringify(data, null, 2) + '\n');
           NODE
       - name: Commit y publicar
         run: |
