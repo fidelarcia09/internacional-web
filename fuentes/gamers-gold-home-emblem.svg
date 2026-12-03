@@ -1,47 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 180" role="img" aria-labelledby="title desc">
-  <title id="title">Gamers Gold Top-Up</title>
-  <desc id="desc">Insignia circular tecnológica de segmentos metálicos cian y azules, con una G geométrica central.</desc>
+  <title id="title">G de Gamers Gold Top-Up</title>
+  <desc id="desc">Monograma G tridimensional y angular en cian eléctrico y azul, acompañado de trazos de energía. Sin escudo ni marco exterior.</desc>
   <defs>
-    <linearGradient id="ring" x1="22" y1="20" x2="140" y2="160" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#D9FFFF"/>
-      <stop offset=".2" stop-color="#24EFFF"/>
-      <stop offset=".56" stop-color="#007BFF"/>
-      <stop offset="1" stop-color="#06315F"/>
+    <linearGradient id="gFace" x1="38" y1="30" x2="119" y2="145" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5FFFF"/>
+      <stop offset=".24" stop-color="#24EFFF"/>
+      <stop offset=".66" stop-color="#00A7FF"/>
+      <stop offset="1" stop-color="#007BFF"/>
     </linearGradient>
-    <linearGradient id="face" x1="42" y1="35" x2="120" y2="145" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#153D60"/>
-      <stop offset=".55" stop-color="#081A35"/>
-      <stop offset="1" stop-color="#050B18"/>
+    <linearGradient id="gSide" x1="45" y1="40" x2="125" y2="151" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0877A8"/>
+      <stop offset="1" stop-color="#032B5B"/>
     </linearGradient>
-    <linearGradient id="letter" x1="48" y1="42" x2="116" y2="137" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF"/>
-      <stop offset=".3" stop-color="#24EFFF"/>
+    <linearGradient id="slash" x1="18" y1="20" x2="143" y2="155" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DFFFFF"/>
+      <stop offset=".48" stop-color="#24EFFF"/>
       <stop offset="1" stop-color="#007BFF"/>
     </linearGradient>
   </defs>
 
-  <!-- Núcleo circular con aro mecánico segmentado; no es un escudo -->
-  <circle cx="80" cy="90" r="72" fill="#020711" stroke="#007BFF" stroke-width="2"/>
-  <circle cx="80" cy="90" r="65" fill="url(#face)" stroke="url(#ring)" stroke-width="10"
-          stroke-dasharray="88 8 72 9 88 8 72 9" transform="rotate(-18 80 90)"/>
-  <circle cx="80" cy="90" r="54" fill="#050B18" stroke="#24EFFF" stroke-opacity=".42" stroke-width="1.5"/>
+  <!-- Trazos cinéticos independientes: el símbolo no está encerrado en un marco -->
+  <path d="M22 42 43 31 34 49 17 58Z" fill="url(#slash)" opacity=".92"/>
+  <path d="m121 23 20-10-10 20-17 8Z" fill="#24EFFF"/>
+  <path d="m126 145 17-9-8 17-19 8Z" fill="#007BFF"/>
+  <path d="m17 126 15-8-7 16-14 8Z" fill="#007BFF"/>
 
-  <!-- Cortes diagonales que interrumpen el aro y le dan acabado de pieza mecanizada -->
-  <path d="m25 38 13 5-8 15-13-7ZM135 38l-13 5 8 15 13-7ZM25 142l13-5-8-15-13 7ZM135 142l-13-5 8-15 13 7Z"
-        fill="url(#ring)"/>
-  <path d="m28 29 14 8M132 29l-14 8M28 151l14-8M132 151l-14-8"
-        stroke="#E9FFFF" stroke-opacity=".9" stroke-width="2.2" stroke-linecap="square"/>
+  <!-- Sombra/extrusión lateral de la G -->
+  <path d="M112 49 96 66Q88 58 76 58 48 58 48 91 48 123 78 123 94 123 104 111V101H75V82H132V119L113 138Q99 151 76 151 24 151 24 91 24 31 77 31 101 31 112 49Z"
+        fill="url(#gSide)" transform="translate(5 5)"/>
 
-  <!-- G angular de bloque, integrada en el núcleo -->
-  <path d="M111 55 99 68Q91 60 80 60 55 60 55 89 55 117 81 117 95 117 103 107V99H79V82H122V116L108 130Q96 139 79 139 37 139 37 89 37 39 80 39 101 39 111 55Z"
-        fill="url(#letter)" stroke="#D9FFFF" stroke-width="2.2" stroke-linejoin="bevel"/>
-  <path d="M82 92H121V107H82Z" fill="#081A35"/>
-  <path d="M101 92H121V107H101Z" fill="#007BFF"/>
-  <path d="m94 67-13 23h12l-8 20 25-30H97l8-13Z"
-        fill="#050B18" stroke="#24EFFF" stroke-width="1.6" stroke-linejoin="bevel"/>
+  <!-- Monograma G macizo, de cortes rectos y construcción contundente -->
+  <path d="M112 49 96 66Q88 58 76 58 48 58 48 91 48 123 78 123 94 123 104 111V101H75V82H132V119L113 138Q99 151 76 151 24 151 24 91 24 31 77 31 101 31 112 49Z"
+        fill="url(#gFace)" stroke="#D9FFFF" stroke-width="2.5" stroke-linejoin="bevel"/>
 
-  <!-- Reflejos de precisión -->
-  <path d="M80 18v7M80 155v7M8 90h7M145 90h7"
-        stroke="#D9FFFF" stroke-opacity=".82" stroke-width="2" stroke-linecap="square"/>
-  <circle cx="80" cy="90" r="3" fill="#FFFFFF"/>
+  <!-- Canal oscuro y barra de la G -->
+  <path d="M78 91H130V109H78Z" fill="#061A32"/>
+  <path d="M103 91H130V109H103Z" fill="#007BFF"/>
+  <path d="m95 66-15 26h14l-10 25 30-36h-16l10-15Z"
+        fill="#061A32" stroke="#24EFFF" stroke-width="2" stroke-linejoin="bevel"/>
+
+  <!-- Reflejos mecanizados sobre la cara del monograma -->
+  <path d="m44 65 9-12M37 91h6M78 36l13 2"
+        fill="none" stroke="#FFFFFF" stroke-opacity=".86" stroke-width="2.2" stroke-linecap="square"/>
+  <path d="m116 132 13-12M22 111l-7 5"
+        fill="none" stroke="#24EFFF" stroke-width="2" stroke-linecap="square"/>
 </svg>
