@@ -2,6 +2,12 @@
 (() => {
   "use strict";
 
+  /* Carga la capa visual opcional de campañas en las páginas que comparten este motor. */
+  const campaignScript = document.createElement("script");
+  campaignScript.src = new URL("campanas.js", document.baseURI).href;
+  campaignScript.defer = true;
+  document.head.appendChild(campaignScript);
+
   const LANGS = [
     ["es","Español"],["en","English"],["pt","Português"],["fr","Français"],["de","Deutsch"],
     ["it","Italiano"],["ru","Русский"],["zh-CN","中文"],["ja","日本語"],["ar","العربية"]
