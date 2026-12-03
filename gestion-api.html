@@ -537,4 +537,5 @@ import { supabase } from "./supabase-client.js";
 (async()=>{const {supabase}=await import("./supabase-client.js");const {data:{session}}=await supabase.auth.getSession();if(!session?.user){location.replace("cuenta.html");return}const {data,error}=await supabase.from("user_roles").select("role_id").eq("user_id",session.user.id).eq("role_id","api").maybeSingle();if(error||!data){document.getElementById("reseller-access-denied").hidden=false;return}document.getElementById("developer-api-access").hidden=false})();
 </script>
 <script src="idioma.js" defer></script>
+<script src="campanas.js" defer></script>
 </body></html>
