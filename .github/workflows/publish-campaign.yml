@@ -31,7 +31,7 @@ jobs:
             const pages = Object.entries(data.pages);
             if (pages.length > 60) throw new Error('Demasiadas páginas.');
             for (const [page, decorations] of pages) {
-              if (!/^[a-z0-9-]+\\.html$/i.test(page) || !Array.isArray(decorations) || decorations.length > 40) throw new Error('Página o cantidad de adornos no válida.');
+              if (!/^[a-z0-9-]+\.html$/i.test(page) || !Array.isArray(decorations) || decorations.length > 40) throw new Error('Página o cantidad de adornos no válida.');
               for (const d of decorations) {
                 if (!allowed.has(d.id) || ![d.x,d.y,d.w,d.r].every(Number.isFinite) || d.x < 0 || d.x > 100 || d.y < 0 || d.y > 100 || d.w < 20 || d.w > 500 || d.r < -360 || d.r > 360) throw new Error('Adorno o posición no válida.');
               }
