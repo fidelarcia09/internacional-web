@@ -457,7 +457,7 @@ function makeHistoryItem({title,code,transaction,amount,status,date,kind,isDepos
     const fields=[
       ["Producto",title||"No disponible"],
       ["ID del jugador",playerId||"No indicado"],
-      ["Precio",amount===null||amount===undefined?"No disponible":Number(amount).toLocaleString("en-US",{maximumFractionDigits:2})+" USDT"],
+      ["Precio",amount===null||amount===undefined?"No disponible":Number(amount).toLocaleString("en-US",{maximumFractionDigits:2})+" GGT"],
       ["Pedido",code||"No disponible"],
       ["Fecha y hora",parts.date+" · "+parts.hour]
     ];
@@ -484,7 +484,7 @@ function makeHistoryItem({title,code,transaction,amount,status,date,kind,isDepos
   const right=document.createElement("div"); right.className="history-right";
   const value=document.createElement("div"); value.className="history-amount";
   const sign=isDeposit?(status==="confirmed"?"+":""):(status==="failed"?"+":"−");
-  value.textContent=amount===null || amount===undefined ? "PRUEBA" : sign+Number(amount).toLocaleString("en-US",{maximumFractionDigits:2})+" USDT";
+  value.textContent=amount===null || amount===undefined ? "PRUEBA" : sign+Number(amount).toLocaleString("en-US",{maximumFractionDigits:2})+" GGT";
   const badge=document.createElement("span"); badge.className="history-status "+status; badge.textContent=statusLabel(status);
   right.append(value,badge); item.append(main,right);
   return item;
@@ -560,13 +560,13 @@ function renderOrders(rows) {
 }
 function renderDeposits(rows, ledgerRows) {
   if (!Array.isArray(rows) || !rows.length) {
-    depositsPanel.replaceChildren(makeEmpty("Sin depósitos acreditados","Aquí aparecerán únicamente los depósitos que ya se hayan acreditado a tu saldo USDT."));
+    depositsPanel.replaceChildren(makeEmpty("Sin depósitos acreditados","Aquí aparecerán únicamente los depósitos que ya se hayan acreditado a tu saldo GGT."));
     return;
   }
   const ledgerByDeposit=new Map((ledgerRows||[]).filter(x=>x.deposit_id).map(x=>[x.deposit_id,x.transaction_code]));
   const list=document.createElement("div"); list.className="history-list";
   rows.forEach(deposit=>list.append(makeHistoryItem({
-    title:"Depósito USDT",code:"Depósito "+deposit.deposit_code,transaction:ledgerByDeposit.get(deposit.id),
+    title:"Recarga GGT",code:"Depósito "+deposit.deposit_code,transaction:ledgerByDeposit.get(deposit.id),
     amount:deposit.amount_usdt,status:deposit.status,date:deposit.created_at,kind:deposit.payment_method,isDeposit:true
   })));
   depositsPanel.replaceChildren(list);
