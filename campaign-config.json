@@ -1,22 +1,5 @@
 {
-  "schema": 1,
-  "enabled": true,
-  "campaign": {
-    "id": "ggc-mx7z70ku",
-    "name": "Kkn",
-    "message": "Kkk",
-    "page": "index.html",
-    "decorations": [
-      {
-        "id": "deco-mx7z6esk-8blv",
-        "kind": "asset",
-        "asset": "gg-ornament-1126",
-        "x": 19.790593624507803,
-        "y": 59.570704644340324,
-        "w": 73,
-        "r": 57,
-        "page": "index.html"
-      }
-    ]
-  }
+  "schema": 2,
+  "enabled": false,
+  "pages": {}
 }
