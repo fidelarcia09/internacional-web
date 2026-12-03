@@ -19,7 +19,7 @@ function mount(item){
    el.setAttribute("viewBox","0 0 120 120");
    const use=document.createElementNS("http://www.w3.org/2000/svg","use");
    use.setAttribute("href",assetUrl+"#"+d.asset);el.appendChild(use);
-  }else if(d.kind==="image"&&typeof d.src==="string"&&/^data:image\/(png|webp|jpeg);base64,/.test(d.src)){
+  }else if((d.kind==="image"||!d.kind)&&typeof d.src==="string"&&/^data:image\/(png|webp|jpeg);base64,/.test(d.src)){
    el=document.createElement("img");el.src=d.src;el.alt="";el.decoding="async";
   }else return;
   Object.assign(el.style,{position:"absolute",left:d.x+"%",top:d.y+"%",width:d.w+"px",height:d.w+"px",maxWidth:"none",transform:"translate(-50%,-50%) rotate("+d.r+"deg)",filter:"drop-shadow(0 5px 10px #0008)",pointerEvents:"none"});
