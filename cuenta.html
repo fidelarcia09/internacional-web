@@ -168,6 +168,31 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
  .identity-card .add-usdt{min-height:30px;padding:0 8px;font-size:8px}
 }
 
+
+/* Haz ultravioleta continuo recorriendo el perímetro del carnet */
+.identity-card{position:relative}
+.identity-card .id-card-energy{
+  position:absolute;inset:0;width:100%;height:100%;
+  z-index:4;overflow:visible;pointer-events:none;
+}
+.identity-card .id-card-energy path{
+  fill:none;stroke:#a855f7;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:17 83;stroke-dashoffset:0;
+  opacity:.95;vector-effect:non-scaling-stroke;
+  filter:drop-shadow(0 0 2px #a855f7)
+         drop-shadow(0 0 5px #8b5cf6a6);
+  animation:id-card-ultraviolet-travel 10s linear infinite;
+}
+@keyframes id-card-ultraviolet-travel{
+  to{stroke-dashoffset:-100}
+}
+@media(prefers-reduced-motion:reduce){
+  .identity-card .id-card-energy path{
+    animation:none;stroke-dasharray:none;opacity:.48;filter:none
+  }
+}
+
 </style>
 <style id="mobile-nav-strong-travel">
 @media (max-width:620px){
@@ -409,6 +434,7 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
 <main>
 <h1 class="account-heading">Mi Cuenta</h1>
 <section class="account-panel identity-card" aria-label="Carnet digital de cuenta">
+<svg class="id-card-energy" aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="100" d="M 70 1 H 95 Q 99 1 99 5 V 95 Q 99 99 95 99 H 5 Q 1 99 1 95 V 5 Q 1 1 5 1 H 70"/></svg>
 <div class="id-card-header"><span class="id-card-brand"><img class="id-card-crest" src="fuentes/gamers-gold-escudo.svg" alt="Escudo GVR"><span>GAMERS GOLD<br><small>TOP-UP</small></span></span><span class="id-card-label">CARNET DIGITAL</span></div>
 <div class="profile">
 <div class="avatar" id="accountAvatar" aria-label="Foto de perfil"><svg id="accountAvatarFallback" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="21" r="13"/><path d="M7 57c1.5-13 10-20 25-20s23.5 7 25 20H7Z"/></svg><img id="accountAvatarImage" class="avatar-image" alt="Foto de perfil" loading="eager" fetchpriority="high" decoding="sync" hidden><input id="accountAvatarInput" type="file" accept="image/jpeg,image/png,image/webp" hidden><button class="avatar-upload" id="accountAvatarUpload" type="button" aria-label="Añadir foto de perfil" title="Añadir foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3l1.4-2h7.2l1.4 2h3A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button><div class="avatar-actions" id="avatarActions" role="menu" hidden><button type="button" id="changeAvatarAction" role="menuitem"><svg viewBox="0 0 24 24"><path d="M4 7.5h3l1.4-2h7.2l1.4 2h3A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Cambiar foto</button><button type="button" id="removeAvatarAction" class="remove-avatar" role="menuitem"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 3v6m4-6v6"/></svg>Quitar foto</button></div></div>
