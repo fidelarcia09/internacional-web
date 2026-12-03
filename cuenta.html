@@ -170,68 +170,43 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
 }
 
 
-/* Dos destellos de color en una sola capa animada: menos repintados por fotograma */
-@property --gg-uv-angle{
-  syntax:"<angle>";
-  inherits:false;
-  initial-value:0deg;
+/* Destello localizado: solo atraviesa el escudo y el nombre de marca. */
+.id-card-brand{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-radius:3px;
 }
-.identity-card{position:relative}
-.identity-card:after{
+.id-card-brand::after{
   content:"";
   position:absolute;
-  inset:-1px;
-  z-index:5;
-  padding:1.9px;
-  border-radius:inherit;
+  z-index:2;
+  top:-35%;
+  bottom:-35%;
+  left:-42%;
+  width:34%;
   pointer-events:none;
-  background:conic-gradient(
-    from var(--gg-uv-angle),
-    transparent 0deg 106deg,
-    #007bff 122deg,
-    #24efff 140deg,
-    #b5f4ff 150deg,
-    #00c6ff 158deg,
-    #007bff 166deg,
-    transparent 182deg 286deg,
-    #7c3aed 302deg,
-    #a855f7 320deg,
-    #e9b5ff 330deg,
-    #c084fc 338deg,
-    #9333ea 346deg,
-    transparent 358deg 360deg
+  background:linear-gradient(105deg,
+    transparent 0%,
+    #24efff12 25%,
+    #baf8ffb8 48%,
+    #24efff55 62%,
+    transparent 100%
   );
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  mask-composite:exclude;
-  animation:gg-uv-border-travel 14s linear infinite;
+  opacity:0;
+  transform:translate3d(-120%,0,0) skewX(-18deg);
+  animation:gg-brand-shine 8s cubic-bezier(.22,.68,.24,1) infinite;
+  mix-blend-mode:screen;
 }
-@keyframes gg-uv-border-travel{
-  to{--gg-uv-angle:360deg}
+@keyframes gg-brand-shine{
+  0%,70%{opacity:0;transform:translate3d(-120%,0,0) skewX(-18deg)}
+  74%{opacity:.9}
+  88%{opacity:.72;transform:translate3d(430%,0,0) skewX(-18deg)}
+  89%,100%{opacity:0;transform:translate3d(430%,0,0) skewX(-18deg)}
 }
 @media(prefers-reduced-motion:reduce){
-  .identity-card:after{
-    animation:none;
-    background:conic-gradient(
-      transparent 0deg 106deg,
-      #007bff 122deg,
-      #24efff 140deg,
-      #b5f4ff 150deg,
-      #00c6ff 158deg,
-      #007bff 166deg,
-      transparent 182deg 286deg,
-      #7c3aed 302deg,
-      #a855f7 320deg,
-      #e9b5ff 330deg,
-      #c084fc 338deg,
-      #9333ea 346deg,
-      transparent 358deg 360deg
-    );
-    opacity:.45;
-  }
+  .id-card-brand::after{animation:none;display:none}
 }
-
 
 /* Unidad visual GGT junto al saldo del carnet. */
 .ggt-unit{display:inline-flex;align-items:center;justify-content:center;width:1em;height:1em;vertical-align:-.12em;flex:0 0 auto}
