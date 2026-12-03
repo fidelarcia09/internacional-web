@@ -1,16 +1,13 @@
-name: Publicar ambientación Gamers Gold
-
+name: Publicar decoración Gamers Gold
 on:
   workflow_dispatch:
     inputs:
       campaign_json:
-        description: "JSON copiado desde Control Admin → Ir a decorar"
+        description: "JSON generado desde Control Admin → Decoración visual"
         required: true
         type: string
-
 permissions:
   contents: write
-
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -19,30 +16,28 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
-      - name: Validar y guardar configuración
+      - name: Validar y guardar decoración
         env:
-          CAMPAIGN_JSON: ${{ inputs.campaign_json }}
+          CAMPAIGN_JSON: \${{ inputs.campaign_json }}
         run: |
           node <<'NODE'
           const fs = require('fs');
           const raw = process.env.CAMPAIGN_JSON || '';
-          if (!raw || raw.length > 60000) throw new Error('Configuración vacía o demasiado grande.');
+          if (!raw || raw.length > 60000) throw new Error('JSON vacío o demasiado grande.');
           const data = JSON.parse(raw);
-          if (data.schema !== 1 || typeof data.enabled !== 'boolean') throw new Error('Formato de campaña no válido.');
+          const allowed = new Set(['gg-web-corner','gg-santa-hat','gg-light-garland','gg-snow-crystal','gg-ornament-ball','gg-wreath','gg-gift-box','gg-balloons','gg-anniversary-ribbon']);
+          if (data.schema !== 2 || typeof data.enabled !== 'boolean' || !data.pages || typeof data.pages !== 'object' || Array.isArray(data.pages)) throw new Error('Formato de decoración no válido.');
           if (data.enabled) {
-            const c = data.campaign;
-            if (!c || typeof c.name !== 'string' || !Array.isArray(c.decorations) || c.decorations.length > 100) throw new Error('Campaña incompleta o con demasiados adornos.');
-            for (const d of c.decorations) {
-              if (!Number.isFinite(d.x) || !Number.isFinite(d.y) || !Number.isFinite(d.w) || !Number.isFinite(d.r) || d.x < 0 || d.x > 100 || d.y < 0 || d.y > 100 || d.w < 12 || d.w > 500 || d.r < -360 || d.r > 360) throw new Error('Posición, tamaño o rotación no válidos.');
-              if (d.kind === 'asset') {
-                if (!/^gg-ornament-(?:0[0-9]{3}|1[01][0-9]{2}|1200)$/.test(d.asset || '')) throw new Error('Adorno vectorial no válido.');
-              } else if (d.kind === 'image' || (!d.kind && typeof d.src === 'string')) {
-                if (typeof d.src !== 'string' || !/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(d.src) || d.src.length > 50000) throw new Error('Imagen propia no válida o demasiado grande.');
-              } else throw new Error('Tipo de adorno no permitido.');
-              if (d.page !== undefined && d.page !== '*' && !/^[a-z0-9-]+\.html$/i.test(d.page)) throw new Error('Página de destino no válida.');
+            const pages = Object.entries(data.pages);
+            if (pages.length > 60) throw new Error('Demasiadas páginas.');
+            for (const [page, decorations] of pages) {
+              if (!/^[a-z0-9-]+\\.html$/i.test(page) || !Array.isArray(decorations) || decorations.length > 40) throw new Error('Página o cantidad de adornos no válida.');
+              for (const d of decorations) {
+                if (!allowed.has(d.id) || ![d.x,d.y,d.w,d.r].every(Number.isFinite) || d.x < 0 || d.x > 100 || d.y < 0 || d.y > 100 || d.w < 20 || d.w > 500 || d.r < -360 || d.r > 360) throw new Error('Adorno o posición no válida.');
+              }
             }
           }
-          fs.writeFileSync('campaign-config.json', JSON.stringify(data, null, 2) + '\n');
+          fs.writeFileSync('campaign-config.json', JSON.stringify(data, null, 2) + '\\n');
           NODE
       - name: Commit y publicar
         run: |
@@ -50,5 +45,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add campaign-config.json
           git diff --cached --quiet && { echo "Sin cambios que publicar."; exit 0; }
-          git commit -m "Publish Gamers Gold visual campaign"
+          git commit -m "Publish Gamers Gold page decorations"
           git push origin HEAD:main
