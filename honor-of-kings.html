@@ -47,6 +47,9 @@ main{width:min(1100px,calc(100% - 16px));margin:0 auto}.hero{height:245px;positi
 body{overflow-x:hidden}
 
 .category-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 13px;padding:5px;border:1px solid #25d1ff55;border-radius:14px;background:linear-gradient(145deg,#081a35,#050b18)}.category-tab{appearance:none;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:47px;padding:8px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:#aeb8c8;font:800 13px var(--font);cursor:pointer;transition:background .18s,border-color .18s,color .18s,box-shadow .18s}.category-tab .tab-icon{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;flex:0 0 23px;line-height:1}.category-tab .tab-icon svg{display:block;width:100%;height:100%;overflow:visible}.category-tab .tab-icon:first-child{color:#65d9ff}.category-tab.active{border-color:#25d1ff99;background:linear-gradient(135deg,#10345a,#0a2340);color:#fff;box-shadow:inset 0 -2px 0 #00c6ff,0 0 13px #00c6ff22}.category-tab:focus-visible{outline:2px solid #25d1ff;outline-offset:2px}.package-empty{grid-column:1/-1;padding:14px 8px;border:1px dashed #25d1ff55;border-radius:12px;color:#aeb8c8;font-size:11px;text-align:center}@media(max-width:650px){.category-tabs{gap:6px;padding:4px}.category-tab{min-height:43px;padding:7px 5px;font-size:12px}.category-tab .tab-icon{width:21px;height:21px;flex-basis:21px}}@media(max-width:370px){.category-tab{font-size:11px;gap:5px}}}
+
+/* Identidad visual del crédito interno GGT: icono ligero y reutilizable. */
+.package .price-usdt:before,.package .price-before:before{content:"";display:inline-block;width:13px;height:13px;margin-right:4px;vertical-align:-2px;background:url("fuentes/gamers-gold-token.svg") center/contain no-repeat}
 </style>
 <style id="mobile-nav-final-unified">
 @media(max-width:620px){
@@ -489,7 +492,7 @@ function renderProducts(){
       button.className="package"+(selectedProduct?.productId===product.productId?" selected":"");
       button.dataset.productId=product.productId;
       const icon=product.type==="GIFT_CARD"?"🎁":"🪙";
-      button.innerHTML=(resellerDiscountPercent>0?'<span class="reseller-discount-badge">-'+resellerDiscountPercent+'%</span>':'')+'<span class="diamond">'+icon+'</span><strong>'+safeText(product.name)+'</strong>'+(typeof product.priceUSDT==="number"?(resellerDiscountPercent>0&&priceForProduct(product)<Number(product.priceUSDT)?'<span class="price-line"><del class="price-before">'+Number(product.priceUSDT).toFixed(2)+' USDT</del><small class="price-usdt price-current">'+priceForProduct(product).toFixed(2)+' USDT</small></span>':'<small class="price-usdt">'+priceForProduct(product).toFixed(2)+' USDT</small>'):'<small class="price-usdt">Precio no disponible</small>');
+      button.innerHTML=(resellerDiscountPercent>0?'<span class="reseller-discount-badge">-'+resellerDiscountPercent+'%</span>':'')+'<span class="diamond">'+icon+'</span><strong>'+safeText(product.name)+'</strong>'+(typeof product.priceUSDT==="number"?(resellerDiscountPercent>0&&priceForProduct(product)<Number(product.priceUSDT)?'<span class="price-line"><del class="price-before">'+Number(product.priceUSDT).toFixed(2)+' GGT</del><small class="price-usdt price-current">'+priceForProduct(product).toFixed(2)+' GGT</small></span>':'<small class="price-usdt">'+priceForProduct(product).toFixed(2)+' GGT</small>'):'<small class="price-usdt">Precio no disponible</small>');
       const productTitle=button.querySelector("strong");
       if(productTitle){
         const titleLength=productTitle.textContent.trim().length;
@@ -630,7 +633,7 @@ buyButton.addEventListener("click",async()=>{
  if(!resellerPricingLoaded){notify("No se pudo comprobar tu nivel de revendedor. Actualiza el catálogo antes de comprar.");return;}
   const price=priceForProduct(selectedProduct);
  if(!Number.isFinite(price)||price<=0){notify("No se pudo comprobar el precio. Actualiza el catálogo.");return;}
- const accepted=window.confirm("¿Confirmas "+selectedProduct.name+" por "+price.toFixed(2)+" USDT? Se descontará de tu saldo.");
+ const accepted=window.confirm("¿Confirmas "+selectedProduct.name+" por "+price.toFixed(2)+" GGT? Se descontará de tu saldo.");
  if(!accepted) return;
  purchaseInProgress=true;
  buyButton.disabled=true;
@@ -648,9 +651,9 @@ buyButton.addEventListener("click",async()=>{
    const data=await response.json().catch(()=>({}));
    if(response.status===402&&data.error==="insufficient_usdt_balance"){
      clearPendingReference();
-     notify("Saldo USDT insuficiente. No se realizó el pedido.");
+     notify("Saldo GGT insuficiente. No se realizó el pedido.");
    }else if(data.refunded===true){clearPendingReference();window.location.assign("checkout.html?order="+encodeURIComponent(data.order?.code||"")+"&received=0");return;}else if(response.status===202||data.error==="provider_submission_pending_confirmation"){window.location.assign("checkout.html?order="+encodeURIComponent(data.order?.code||"")+"&received=0");return;}else if(!response.ok||!data.ok){
-     throw new Error(data.error==="wallet_not_found"?"No encontramos tu monedero USDT.":data.error==="price_changed"?"El precio cambió. Actualiza el catálogo y confirma de nuevo.":(data.error||"No se pudo crear el pedido."));
+     throw new Error(data.error==="wallet_not_found"?"No encontramos tu monedero GGT.":data.error==="price_changed"?"El precio cambió. Actualiza el catálogo y confirma de nuevo.":(data.error||"No se pudo crear el pedido."));
    }else{const status=data.order?.status||"pending";if(["completed","delivered","failed"].includes(status))clearPendingReference();window.location.assign("checkout.html?order="+encodeURIComponent(data.order?.code||"")+"&received=1");return;}
   }catch(error){
    notify(error instanceof Error?error.message:"Error al procesar. Si no sabes si se creó, consulta soporte antes de reintentar.");
