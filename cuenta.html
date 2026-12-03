@@ -169,46 +169,52 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
 }
 
 
-/* Un único destello ultravioleta recorre el borde exterior del carnet */
-@property --gg-uv-angle{
-  syntax:"<angle>";
-  inherits:false;
-  initial-value:0deg;
-}
+/* Dos destellos ultravioleta independientes recorren los bordes superior e inferior */
 .identity-card{position:relative}
-.identity-card .id-card-energy{display:none!important}
-.identity-card:after{
-  content:"";
+.identity-card .id-card-energy{
   position:absolute;
-  inset:-1px;
   z-index:5;
-  padding:1.9px;
+  inset:0;
+  display:block!important;
+  overflow:hidden;
   border-radius:inherit;
   pointer-events:none;
-  background:conic-gradient(
-    from var(--gg-uv-angle),
-    transparent 0deg 286deg,
-    #7c3aed 302deg,
-    #a855f7 320deg,
-    #e9b5ff 330deg,
-    #c084fc 338deg,
-    #9333ea 346deg,
-    transparent 358deg 360deg
-  );
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  mask-composite:exclude;
-  animation:gg-uv-border-travel 14s linear infinite;
+  contain:paint;
 }
-@keyframes gg-uv-border-travel{
-  to{--gg-uv-angle:360deg}
+.identity-card .id-card-energy:before,
+.identity-card .id-card-energy:after{
+  content:"";
+  position:absolute;
+  left:0;
+  width:31%;
+  height:2px;
+  border-radius:999px;
+  background:linear-gradient(90deg,transparent 0%,#7c3aed 24%,#a855f7 48%,#e9b5ff 58%,#c084fc 73%,#9333ea 86%,transparent 100%);
+  box-shadow:0 0 5px #a855f7a8,0 0 9px #7c3aed55;
+  will-change:transform;
+}
+.identity-card .id-card-energy:before{
+  top:0;
+  animation:gg-uv-top-travel 12s linear infinite;
+}
+.identity-card .id-card-energy:after{
+  bottom:0;
+  animation:gg-uv-bottom-travel 12s linear infinite;
+}
+@keyframes gg-uv-top-travel{
+  from{transform:translate3d(-105%,0,0)}
+  to{transform:translate3d(330%,0,0)}
+}
+@keyframes gg-uv-bottom-travel{
+  from{transform:translate3d(330%,0,0)}
+  to{transform:translate3d(-105%,0,0)}
 }
 @media(prefers-reduced-motion:reduce){
-  .identity-card:after{
+  .identity-card .id-card-energy:before,
+  .identity-card .id-card-energy:after{
     animation:none;
-    background:linear-gradient(90deg,transparent 20%,#a855f7 50%,transparent 80%);
-    opacity:.45;
+    transform:translate3d(0,0,0);
+    opacity:.5;
   }
 }
 
@@ -453,6 +459,7 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
 <main>
 <h1 class="account-heading">Mi Cuenta</h1>
 <section class="account-panel identity-card" aria-label="Carnet digital de cuenta">
+<span class="id-card-energy" aria-hidden="true"></span>
 
 <div class="id-card-header"><span class="id-card-brand"><img class="id-card-crest" src="fuentes/gamers-gold-escudo.svg" alt="Escudo GVR"><span>GAMERS GOLD<br><small>TOPUP</small></span></span><span class="id-card-label">CARNET DIGITAL</span></div>
 <div class="profile">
