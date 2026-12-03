@@ -24,6 +24,16 @@
       <stop offset=".38" stop-color="#24EFFF"/>
       <stop offset="1" stop-color="#007BFF"/>
     </linearGradient>
+  
+    <linearGradient id="shine-gradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".48" stop-color="#E9FFFF" stop-opacity=".82"/>
+      <stop offset=".58" stop-color="#24EFFF" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="ggt-shine-clip">
+      <path d="M20.4 4.5H43.6L59.5 20.4V43.6L43.6 59.5H20.4L4.5 43.6V20.4Z"/>
+    </clipPath>
   </defs>
 
   <!-- Carcasa mecanizada -->
@@ -44,4 +54,23 @@
   <path d="M34.8 24.8 27 34.4h6.2l-3.8 9.2 11.1-13.1h-6.2l3-5.7Z" fill="#007BFF" stroke="#D8FFFF" stroke-width=".7" stroke-linejoin="bevel"/>
 
   <path d="M17.5 32h2.2M44.3 32h2.2" stroke="#24EFFF" stroke-opacity=".75" stroke-width="1.1" stroke-linecap="square"/>
+
+  <style>
+    .ggt-shine{
+      opacity:0;
+      animation:ggt-shine-sweep 8s ease-in-out infinite;
+    }
+    @keyframes ggt-shine-sweep{
+      0%,4%{transform:translateX(-88px);opacity:0}
+      9%{opacity:.78}
+      22%{transform:translateX(88px);opacity:0}
+      100%{transform:translateX(88px);opacity:0}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .ggt-shine{animation:none;display:none}
+    }
+  </style>
+  <g class="ggt-shine" clip-path="url(#ggt-shine-clip)">
+    <path d="M-34 -4H-22L98 68H86Z" fill="url(#shine-gradient)"/>
+  </g>
 </svg>
