@@ -15,9 +15,9 @@
    #${ROOT_ID} .gg-campaign-title{display:block;font:800 17px/1.15 Inter,Arial,sans-serif}
    #${ROOT_ID} .gg-campaign-message{display:block;margin-top:4px;color:#b9c9dc;font:500 11px/1.4 Inter,Arial,sans-serif}
    #${ROOT_ID} .gg-campaign-spark{position:absolute;color:#24efff;opacity:.72;font-size:12px;animation:gg-campaign-float 3.8s ease-in-out infinite}
-   #${ROOT_ID} .gg-campaign-spark:nth-of-type(1){top:9px;right:13px}
-   #${ROOT_ID} .gg-campaign-spark:nth-of-type(2){bottom:9px;right:27px;animation-delay:-1.5s;color:#007bff}
-   #${ROOT_ID} .gg-campaign-spark:nth-of-type(3){top:26px;right:8px;font-size:8px;animation-delay:-2.3s}
+   #${ROOT_ID} .gg-campaign-spark:nth-last-child(3){top:9px;right:13px}
+   #${ROOT_ID} .gg-campaign-spark:nth-last-child(2){bottom:9px;right:27px;animation-delay:-1.5s;color:#007bff}
+   #${ROOT_ID} .gg-campaign-spark:last-child{top:26px;right:8px;font-size:8px;animation-delay:-2.3s}
    #${ROOT_ID}[data-effect="confetti"] .gg-campaign-spark{transform:rotate(35deg)}
    #${ROOT_ID}[data-effect="snow"] .gg-campaign-spark{font-size:13px}
    #${ROOT_ID}[data-effect="orbit"] .gg-campaign-spark{font-size:16px}
