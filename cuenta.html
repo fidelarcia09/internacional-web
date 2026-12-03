@@ -169,35 +169,44 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
 }
 
 
-/* Dos destellos violetas cortos y suaves recorren el borde exterior del carnet */
+/* Un único destello ultravioleta recorre suavemente el borde exterior del carnet */
+@property --gg-uv-angle{
+  syntax:"<angle>";
+  inherits:false;
+  initial-value:0deg;
+}
 .identity-card{position:relative}
-.identity-card .id-card-energy{
+.identity-card:after{
+  content:"";
   position:absolute;
+  inset:-1px;
   z-index:5;
-  inset:0;
-  width:100%;
-  height:100%;
-  overflow:visible;
+  padding:1.9px;
+  border-radius:inherit;
   pointer-events:none;
+  background:conic-gradient(
+    from var(--gg-uv-angle),
+    transparent 0deg 286deg,
+    #7c3aed 302deg,
+    #a855f7 320deg,
+    #e9b5ff 330deg,
+    #c084fc 338deg,
+    #9333ea 346deg,
+    transparent 358deg 360deg
+  );
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  animation:gg-uv-border-travel 14s linear infinite;
 }
-.identity-card .id-card-energy path{
-  fill:none;
-  stroke:#c084fc;
-  stroke-width:.9;
-  stroke-linecap:round;
-  stroke-dasharray:5.5 44.5 5.5 44.5;
-  stroke-dashoffset:0;
-  opacity:.88;
-  filter:drop-shadow(0 0 2.5px #a855f7b8) drop-shadow(0 0 4px #9333ea45);
-  animation:gg-uv-perimeter-travel 18s linear infinite;
-}
-@keyframes gg-uv-perimeter-travel{
-  to{stroke-dashoffset:-100}
+@keyframes gg-uv-border-travel{
+  to{--gg-uv-angle:360deg}
 }
 @media(prefers-reduced-motion:reduce){
-  .identity-card .id-card-energy path{
+  .identity-card:after{
     animation:none;
-    stroke-dashoffset:0;
+    background:linear-gradient(90deg,transparent 20%,#a855f7 50%,transparent 80%);
     opacity:.45;
   }
 }
