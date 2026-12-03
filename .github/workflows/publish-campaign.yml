@@ -1,0 +1,50 @@
+name: Publicar ambientación Gamers Gold
+
+on:
+  workflow_dispatch:
+    inputs:
+      campaign_json:
+        description: "JSON copiado desde Control Admin → Campañas visuales"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Validar y guardar configuración
+        env:
+          CAMPAIGN_JSON: ${{ inputs.campaign_json }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const raw = process.env.CAMPAIGN_JSON || '';
+          if (!raw || raw.length > 60000) throw new Error('Configuración vacía o demasiado grande.');
+          const data = JSON.parse(raw);
+          if (data.schema !== 1 || typeof data.enabled !== 'boolean') throw new Error('Formato de campaña no válido.');
+          if (data.enabled) {
+            const c = data.campaign;
+            if (!c || typeof c.name !== 'string' || !Array.isArray(c.decorations) || c.decorations.length > 30) throw new Error('Campaña incompleta.');
+            for (const d of c.decorations) {
+              if (typeof d.src !== 'string' || !/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(d.src)) throw new Error('Cada adorno debe ser una imagen PNG, WebP o JPG válida.');
+              if (!Number.isFinite(d.x) || !Number.isFinite(d.y) || !Number.isFinite(d.w) || !Number.isFinite(d.r)) throw new Error('Posición o tamaño no válido.');
+              if (d.src.length > 50000) throw new Error('Una imagen supera el límite de publicación.');
+            }
+          }
+          fs.writeFileSync('campaign-config.json', JSON.stringify(data, null, 2) + '\n');
+          NODE
+      - name: Commit y publicar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add campaign-config.json
+          git diff --cached --quiet && { echo "Sin cambios que publicar."; exit 0; }
+          git commit -m "Publish Gamers Gold visual campaign"
+          git push origin HEAD:main
