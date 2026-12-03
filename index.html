@@ -591,6 +591,18 @@ if ("serviceWorker" in navigator) {
  letter-spacing:-.65px;line-height:1;
  text-shadow:0 2px 0 #10464b,0 4px 10px rgba(0,0,0,.75);
 }
+.brand-name{position:relative;isolation:isolate}
+.brand-name::after{
+ content:"";position:absolute;inset:-.12em 0;pointer-events:none;
+ background:linear-gradient(105deg,transparent 0%,rgba(36,239,255,.12) 28%,rgba(255,255,255,.92) 48%,rgba(36,239,255,.32) 66%,transparent 100%);
+ background-repeat:no-repeat;background-size:26% 100%;background-position:-40% 0;
+ mix-blend-mode:screen;animation:brand-name-shine 8s linear infinite;
+}
+@keyframes brand-name-shine{
+ 0%,9%{background-position:-40% 0}
+ 34%{background-position:145% 0}
+ 100%{background-position:145% 0}
+}
 .brand-gamers{color:#f0f0f0}
 .brand-gold{
  color:#00b8ff;
