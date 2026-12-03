@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       campaign_json:
-        description: "JSON copiado desde Control Admin → Campañas visuales"
+        description: "JSON copiado desde Control Admin → Ir a decorar"
         required: true
         type: string
 
@@ -31,11 +31,15 @@ jobs:
           if (data.schema !== 1 || typeof data.enabled !== 'boolean') throw new Error('Formato de campaña no válido.');
           if (data.enabled) {
             const c = data.campaign;
-            if (!c || typeof c.name !== 'string' || !Array.isArray(c.decorations) || c.decorations.length > 30) throw new Error('Campaña incompleta.');
+            if (!c || typeof c.name !== 'string' || !Array.isArray(c.decorations) || c.decorations.length > 100) throw new Error('Campaña incompleta o con demasiados adornos.');
             for (const d of c.decorations) {
-              if (typeof d.src !== 'string' || !/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(d.src)) throw new Error('Cada adorno debe ser una imagen PNG, WebP o JPG válida.');
-              if (!Number.isFinite(d.x) || !Number.isFinite(d.y) || !Number.isFinite(d.w) || !Number.isFinite(d.r)) throw new Error('Posición o tamaño no válido.');
-              if (d.src.length > 50000) throw new Error('Una imagen supera el límite de publicación.');
+              if (!Number.isFinite(d.x) || !Number.isFinite(d.y) || !Number.isFinite(d.w) || !Number.isFinite(d.r) || d.x < 0 || d.x > 100 || d.y < 0 || d.y > 100 || d.w < 12 || d.w > 500 || d.r < -360 || d.r > 360) throw new Error('Posición, tamaño o rotación no válidos.');
+              if (d.kind === 'asset') {
+                if (!/^gg-ornament-(?:00[0-9]{2}|0[1-9][0-9]{2}|1000)$/.test(d.asset || '')) throw new Error('Adorno vectorial no válido.');
+              } else if (d.kind === 'image') {
+                if (typeof d.src !== 'string' || !/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(d.src) || d.src.length > 50000) throw new Error('Imagen propia no válida o demasiado grande.');
+              } else throw new Error('Tipo de adorno no permitido.');
+              if (d.page !== undefined && d.page !== '*' && !/^[a-z0-9-]+\.html$/i.test(d.page)) throw new Error('Página de destino no válida.');
             }
           }
           fs.writeFileSync('campaign-config.json', JSON.stringify(data, null, 2) + '\n');
