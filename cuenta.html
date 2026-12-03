@@ -46,16 +46,16 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
 .add-usdt{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:6px;width:auto;min-height:34px;margin:0;padding:0 11px;border:1px solid #42d6ff;border-radius:10px;background:linear-gradient(100deg,#2eacff,#21d7ff 60%,#25bdff);color:#081a35;font-size:10px;font-weight:800;white-space:nowrap;box-shadow:0 0 12px #00c6ff18}.add-usdt svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .copy-feedback{font-size:10px;color:#63d5a9;min-height:12px;margin-top:4px}
 .account-links{display:grid;gap:16px;margin-top:20px}
-.account-group{display:grid;gap:0;min-width:0}
-.account-group-title{display:flex;align-items:center;gap:7px;margin:0 2px 8px;color:#24efff;font:800 17px/1.1 var(--display);letter-spacing:1px;text-transform:uppercase}
+.account-group{display:grid;gap:0;min-width:0;border:1px solid #00c6ff78;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#0d2342,#081a35 72%);box-shadow:0 8px 22px #0003}
+.account-group-title{display:flex;align-items:center;gap:9px;margin:0;padding:13px 14px;color:#24efff;font:800 16px/1.1 var(--display);letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid #00c6ff55;background:linear-gradient(100deg,#103052,#081a35)}
+
 .account-group-title svg{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:#24efff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:none}
 .account-group-title svg .accent{stroke:#24efff}
 .account-group + .account-group{padding-top:0;border-top:0}
 .account-links a[hidden]{display:none!important}
-.account-group > a{min-height:58px;display:grid;grid-template-columns:40px 1fr 20px;align-items:center;gap:12px;padding:8px 14px;border:1px solid #00c6ff78;border-radius:0;background:linear-gradient(100deg,#0d2342,#081a35 60%);box-shadow:none;transition:background .18s,border-color .18s}
-.account-group > a:first-of-type{border-radius:13px 13px 0 0}
-.account-group > a:last-of-type{border-radius:0 0 13px 13px}
-.account-group > a + a{margin-top:-1px}
+.account-group > a{min-height:58px;display:grid;grid-template-columns:40px 1fr 20px;align-items:center;gap:12px;padding:8px 14px;border:0;border-bottom:1px solid #00c6ff38;border-radius:0;background:transparent;box-shadow:none;transition:background .18s,border-color .18s}
+.account-group > a:last-child{border-bottom:0}
+.account-group > a + a{margin-top:0}
 .account-group > a:hover{position:relative;z-index:1;transform:none;border-color:#22beff;background:linear-gradient(100deg,#103052,#0a2040);box-shadow:inset 0 0 12px #00c6ff12}
 .link-icon{width:34px;height:34px;display:grid;place-items:center;color:#24cfff}
 .link-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -74,7 +74,7 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
 .mobile-nav a.current:before{content:"";position:absolute;z-index:-1;top:3px;left:50%;width:66px;height:44px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse, #00cfff59 0%,#00cfff26 42%,transparent 75%);filter:blur(5px)}
 .mobile-nav a.current svg{filter:drop-shadow(0 0 4px #00c2ff) drop-shadow(0 0 9px #00d6ff73)}
 .mobile-nav a.current small{text-shadow:0 0 8px #00c7ff59}
-@media(max-width:620px){body{padding-top:9px;padding-bottom:75px}main{margin:16px auto 28px;width:94%}.account-heading{font-size:clamp(39px,10vw,56px);margin-bottom:14px}.account-panel{padding:14px;border-radius:20px}.profile{gap:13px;padding-bottom:15px}.avatar{width:70px;height:70px;flex-basis:70px}.avatar svg{width:45px;height:45px}.avatar-upload{width:27px;height:27px;right:-3px;bottom:-3px}.balance{min-height:0;padding:12px 1px 0;gap:10px}.add-usdt{min-height:32px;padding:0 9px;font-size:9px}.profile-meta{gap:6px}.account-links{gap:17px;margin-top:15px}.account-group{gap:0}.account-group-title{font-size:16px}.account-group-title svg{width:16px;height:16px;flex-basis:16px}.account-group + .account-group{padding-top:0;border-top:0}.account-group > a{min-height:54px;padding:7px 12px}.account-links a>span:nth-child(2){font-size:13px}.link-icon{width:35px;height:35px}.link-icon svg{width:28px;height:28px}}
+@media(max-width:620px){body{padding-top:9px;padding-bottom:75px}main{margin:16px auto 28px;width:94%}.account-heading{font-size:clamp(39px,10vw,56px);margin-bottom:14px}.account-panel{padding:14px;border-radius:20px}.profile{gap:13px;padding-bottom:15px}.avatar{width:70px;height:70px;flex-basis:70px}.avatar svg{width:45px;height:45px}.avatar-upload{width:27px;height:27px;right:-3px;bottom:-3px}.balance{min-height:0;padding:12px 1px 0;gap:10px}.add-usdt{min-height:32px;padding:0 9px;font-size:9px}.profile-meta{gap:6px}.account-links{gap:17px;margin-top:15px}.account-group{gap:0;border-radius:13px}.account-group-title{font-size:15px;padding:12px 12px}.account-group-title svg{width:16px;height:16px;flex-basis:16px}.account-group + .account-group{padding-top:0;border-top:0}.account-group > a{min-height:54px;padding:7px 12px}.account-links a>span:nth-child(2){font-size:13px}.link-icon{width:35px;height:35px}.link-icon svg{width:28px;height:28px}}
 @media(min-width:800px){main{margin-top:28px}.account-panel{padding:22px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
@@ -340,7 +340,7 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
 </section>
 
 <section class="account-group" aria-labelledby="preferencesHeading">
-<h2 class="account-group-title" id="preferencesHeading"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 12 0 1 0 12 12H16V4Z"/><path class="accent" d="M20 4.7A12 12 0 0 1 27.3 12H20V4.7Z"/></svg>Preferencias</h2>
+<h2 class="account-group-title" id="preferencesHeading"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8h22M5 16h22M5 24h22"/><circle cx="12" cy="8" r="2.5" fill="#081a35"/><circle cx="21" cy="16" r="2.5" fill="#081a35"/><circle cx="14" cy="24" r="2.5" fill="#081a35"/><path class="accent" d="M12 5.5v5M21 13.5v5M14 21.5v5"/></svg>Preferencias</h2>
 <a href="apariencia.html"><span class="link-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="24" height="18" rx="3"/><path d="M12 28h8m-4-5v5"/><path class="accent" d="M16 9v7m-3.5-3.5h7"/></svg></span><span>Apariencia</span><span class="arrow">›</span></a>
 
 </section>
