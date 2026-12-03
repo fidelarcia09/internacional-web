@@ -169,7 +169,7 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
 }
 
 
-/* Dos destellos violetas recorren juntos el mismo perímetro del carnet */
+/* Dos destellos violetas cortos y suaves recorren el borde exterior del carnet */
 .identity-card{position:relative}
 .identity-card .id-card-energy{
   position:absolute;
@@ -182,12 +182,13 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
 }
 .identity-card .id-card-energy path{
   fill:none;
-  stroke:#b56aff;
-  stroke-width:1.15;
+  stroke:#c084fc;
+  stroke-width:.9;
   stroke-linecap:round;
-  stroke-dasharray:13 37 13 37;
+  stroke-dasharray:5.5 44.5 5.5 44.5;
   stroke-dashoffset:0;
-  filter:drop-shadow(0 0 2px #a855f7a0);
+  opacity:.88;
+  filter:drop-shadow(0 0 2.5px #a855f7b8) drop-shadow(0 0 4px #9333ea45);
   animation:gg-uv-perimeter-travel 18s linear infinite;
 }
 @keyframes gg-uv-perimeter-travel{
@@ -197,7 +198,7 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
   .identity-card .id-card-energy path{
     animation:none;
     stroke-dashoffset:0;
-    opacity:.5;
+    opacity:.45;
   }
 }
 
@@ -442,7 +443,7 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
 <main>
 <h1 class="account-heading">Mi Cuenta</h1>
 <section class="account-panel identity-card" aria-label="Carnet digital de cuenta">
-<svg class="id-card-energy" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M8 1H92Q99 1 99 8V92Q99 99 92 99H8Q1 99 1 92V8Q1 1 8 1Z" pathLength="100"/></svg>
+<svg class="id-card-energy" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M8 0H92Q100 0 100 8V92Q100 100 92 100H8Q0 100 0 92V8Q0 0 8 0Z" pathLength="100"/></svg>
 
 <div class="id-card-header"><span class="id-card-brand"><img class="id-card-crest" src="fuentes/gamers-gold-escudo.svg" alt="Escudo GVR"><span>GAMERS GOLD<br><small>TOPUP</small></span></span><span class="id-card-label">CARNET DIGITAL</span></div>
 <div class="profile">
