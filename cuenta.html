@@ -169,13 +169,8 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
 }
 
 
-/* Un único destello ultravioleta recorre suavemente el borde exterior del carnet */
+/* Dos destellos de color en una sola capa animada: menos repintados por fotograma */
 @property --gg-uv-angle{
-  syntax:"<angle>";
-  inherits:false;
-  initial-value:0deg;
-}
-@property --gg-uv-angle-reverse{
   syntax:"<angle>";
   inherits:false;
   initial-value:0deg;
@@ -191,7 +186,13 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
   pointer-events:none;
   background:conic-gradient(
     from var(--gg-uv-angle),
-    transparent 0deg 286deg,
+    transparent 0deg 106deg,
+    #007bff 122deg,
+    #24efff 140deg,
+    #b5f4ff 150deg,
+    #00c6ff 158deg,
+    #007bff 166deg,
+    transparent 182deg 286deg,
     #7c3aed 302deg,
     #a855f7 320deg,
     #e9b5ff 330deg,
@@ -208,41 +209,24 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
 @keyframes gg-uv-border-travel{
   to{--gg-uv-angle:360deg}
 }
-.id-card-uv-reverse{
-  position:absolute;
-  inset:-1px;
-  z-index:5;
-  padding:1.9px;
-  border-radius:inherit;
-  pointer-events:none;
-  background:conic-gradient(
-    from calc(var(--gg-uv-angle-reverse) + 180deg),
-    transparent 0deg 286deg,
-    #007bff 302deg,
-    #24efff 320deg,
-    #b5f4ff 330deg,
-    #00c6ff 338deg,
-    #007bff 346deg,
-    transparent 358deg 360deg
-  );
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  mask-composite:exclude;
-  animation:gg-uv-border-return 14s linear infinite;
-}
-@keyframes gg-uv-border-return{
-  to{--gg-uv-angle-reverse:360deg}
-}
 @media(prefers-reduced-motion:reduce){
   .identity-card:after{
     animation:none;
-    background:linear-gradient(90deg,transparent 20%,#a855f7 50%,transparent 80%);
-    opacity:.45;
-  }
-  .id-card-uv-reverse{
-    animation:none;
-    background:linear-gradient(90deg,transparent 20%,#24efff 50%,transparent 80%);
+    background:conic-gradient(
+      transparent 0deg 106deg,
+      #007bff 122deg,
+      #24efff 140deg,
+      #b5f4ff 150deg,
+      #00c6ff 158deg,
+      #007bff 166deg,
+      transparent 182deg 286deg,
+      #7c3aed 302deg,
+      #a855f7 320deg,
+      #e9b5ff 330deg,
+      #c084fc 338deg,
+      #9333ea 346deg,
+      transparent 358deg 360deg
+    );
     opacity:.45;
   }
 }
@@ -488,7 +472,7 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
 <main>
 <h1 class="account-heading">Mi Cuenta</h1>
 <section class="account-panel identity-card" aria-label="Carnet digital de cuenta">
-<span class="id-card-uv-reverse" aria-hidden="true"></span>
+
 
 
 <div class="id-card-header"><span class="id-card-brand"><img class="id-card-crest" src="fuentes/gamers-gold-escudo.svg" alt="Escudo GVR"><span>GAMERS GOLD<br><small>TOPUP</small></span></span><span class="id-card-label">CARNET DIGITAL</span></div>
