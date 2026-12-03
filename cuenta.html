@@ -170,6 +170,68 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
 }
 
 
+/* Dos destellos de color en una sola capa animada: azul y ultravioleta recorren el borde del carnet. */
+@property --gg-uv-angle{
+  syntax:"<angle>";
+  inherits:false;
+  initial-value:0deg;
+}
+.identity-card{position:relative}
+.identity-card:after{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  z-index:5;
+  padding:1.9px;
+  border-radius:inherit;
+  pointer-events:none;
+  background:conic-gradient(
+    from var(--gg-uv-angle),
+    transparent 0deg 106deg,
+    #007bff 122deg,
+    #24efff 140deg,
+    #b5f4ff 150deg,
+    #00c6ff 158deg,
+    #007bff 166deg,
+    transparent 182deg 286deg,
+    #7c3aed 302deg,
+    #a855f7 320deg,
+    #e9b5ff 330deg,
+    #c084fc 338deg,
+    #9333ea 346deg,
+    transparent 358deg 360deg
+  );
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  animation:gg-uv-border-travel 14s linear infinite;
+}
+@keyframes gg-uv-border-travel{
+  to{--gg-uv-angle:360deg}
+}
+@media(prefers-reduced-motion:reduce){
+  .identity-card:after{
+    animation:none;
+    background:conic-gradient(
+      transparent 0deg 106deg,
+      #007bff 122deg,
+      #24efff 140deg,
+      #b5f4ff 150deg,
+      #00c6ff 158deg,
+      #007bff 166deg,
+      transparent 182deg 286deg,
+      #7c3aed 302deg,
+      #a855f7 320deg,
+      #e9b5ff 330deg,
+      #c084fc 338deg,
+      #9333ea 346deg,
+      transparent 358deg 360deg
+    );
+    opacity:.45;
+  }
+}
+
 /* Destello localizado: solo atraviesa el símbolo GGT y el nombre de marca. */
 .id-card-brand{
   position:relative;
