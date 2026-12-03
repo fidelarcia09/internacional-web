@@ -1255,6 +1255,33 @@ function applyGameImageAccent(img){
    let g=Math.round(winner.g/winner.count);
    let b=Math.round(winner.b/winner.count);
 
+   // Conserva el tono dominante del banner, pero evita acentos apagados.
+   const red=r/255,green=g/255,blue=b/255;
+   const max=Math.max(red,green,blue),min=Math.min(red,green,blue);
+   let hue=0,saturation=0,lightness=(max+min)/2;
+   if(max!==min){
+    const delta=max-min;
+    saturation=delta/(1-Math.abs(2*lightness-1));
+    if(max===red)hue=((green-blue)/delta)%6;
+    else if(max===green)hue=(blue-red)/delta+2;
+    else hue=(red-green)/delta+4;
+    hue*=60;
+    if(hue<0)hue+=360;
+   }
+   saturation=Math.max(saturation,.72);
+   lightness=Math.min(.64,Math.max(.48,lightness));
+   const chroma=(1-Math.abs(2*lightness-1))*saturation;
+   const x=chroma*(1-Math.abs((hue/60)%2-1));
+   const m=lightness-chroma/2;
+   let vivid;
+   if(hue<60)vivid=[chroma,x,0];
+   else if(hue<120)vivid=[x,chroma,0];
+   else if(hue<180)vivid=[0,chroma,x];
+   else if(hue<240)vivid=[0,x,chroma];
+   else if(hue<300)vivid=[x,0,chroma];
+   else vivid=[chroma,0,x];
+   [r,g,b]=vivid.map(value=>Math.round((value+m)*255));
+
    const rgb=`${r},${g},${b}`;
    const card=img.closest(".product");
    if(!card)return;
