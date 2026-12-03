@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 180" role="img" aria-labelledby="title desc">
+  <title id="title">Gamers Gold Top-Up</title>
+  <desc id="desc">Emblema geométrico con una G contundente en cian eléctrico y acabado azul metálico.</desc>
+  <defs>
+    <linearGradient id="outer" x1="18" y1="8" x2="145" y2="169" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#24EFFF"/>
+      <stop offset=".38" stop-color="#007BFF"/>
+      <stop offset="1" stop-color="#06315F"/>
+    </linearGradient>
+    <linearGradient id="bevel" x1="34" y1="20" x2="130" y2="151" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D9FFFF"/>
+      <stop offset=".22" stop-color="#24EFFF"/>
+      <stop offset=".62" stop-color="#078BFF"/>
+      <stop offset="1" stop-color="#064078"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="35" y1="28" x2="126" y2="154" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#12385C"/>
+      <stop offset=".55" stop-color="#081A35"/>
+      <stop offset="1" stop-color="#050B18"/>
+    </linearGradient>
+    <linearGradient id="letter" x1="45" y1="43" x2="115" y2="137" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4FFFF"/>
+      <stop offset=".32" stop-color="#24EFFF"/>
+      <stop offset="1" stop-color="#007BFF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Núcleo oscuro y carcasa exterior mecanizada -->
+  <path d="M80 3 151 32 146 101Q139 145 80 176 21 145 14 101L9 32Z"
+        fill="#020711" stroke="#007BFF" stroke-width="2"/>
+  <path d="M80 8 145 35 140 99Q133 139 80 168 27 139 20 99L15 35Z"
+        fill="url(#outer)"/>
+  <path d="M80 16 136 40 132 97Q125 131 80 157 35 131 28 97L24 40Z"
+        fill="#050B18" stroke="#D9FFFF" stroke-opacity=".78" stroke-width="1.5"/>
+  <path d="M80 21 130 43 126 95Q120 125 80 149 40 125 34 95L30 43Z"
+        fill="url(#inner)" stroke="#24EFFF" stroke-opacity=".78" stroke-width="2"/>
+
+  <!-- Cortes diagonales del blindaje -->
+  <path d="m17 36 17 7-5 18-17-9ZM143 36l-17 7 5 18 17-9ZM30 119l18 11-9 17-17-15ZM130 119l-18 11 9 17 17-15Z"
+        fill="url(#bevel)" opacity=".9"/>
+  <path d="M31 43 80 64 129 43M38 116 80 146 122 116"
+        fill="none" stroke="#24EFFF" stroke-opacity=".34" stroke-width="1.4"/>
+  <path d="M23 35 38 42M137 35l-15 7M24 101l9 8M136 101l-9 8"
+        fill="none" stroke="#E9FFFF" stroke-opacity=".8" stroke-width="2" stroke-linecap="square"/>
+
+  <!-- G maciza, angular y construida como parte del escudo -->
+  <path d="M111 56 99 68Q91 60 80 60 55 60 55 88 55 116 81 116 94 116 102 107V99H79V81H121V116L108 129Q96 138 79 138 38 138 38 88 38 39 80 39 101 39 111 56Z"
+        fill="url(#letter)" stroke="#D9FFFF" stroke-width="2.2" stroke-linejoin="bevel"/>
+  <!-- Barra interior de la G, ancha y sólida -->
+  <path d="M83 91H119V106H83Z" fill="#081A35"/>
+  <path d="M99 91H119V106H99Z" fill="#007BFF"/>
+  <!-- Muesca eléctrica integrada -->
+  <path d="m93 67-13 23h12l-8 20 25-30H96l8-13Z"
+        fill="#050B18" stroke="#24EFFF" stroke-width="1.5" stroke-linejoin="bevel"/>
+  <path d="M80 39 91 43 80 48 69 43Z" fill="#FFFFFF" opacity=".72"/>
+</svg>
