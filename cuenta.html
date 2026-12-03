@@ -132,6 +132,19 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
     linear-gradient(135deg,transparent 0 72%,#00c6ff0a 72% 73%,transparent 73%),
     radial-gradient(ellipse at 12% 0%,#24efff20,transparent 52%);
 }
+/* Marca de agua GVR monocromática integrada al fondo del carnet. */
+.identity-card>.id-card-watermark{
+  position:absolute;z-index:0;top:50%;right:12px;
+  width:min(43%,190px);height:calc(100% - 24px);
+  transform:translateY(-50%);pointer-events:none;
+  background:linear-gradient(145deg,#b9e8f2 0%,#70b9d0 48%,#24cfff 100%);
+  opacity:.085;
+  -webkit-mask:url("fuentes/gamers-gold-escudo.svg") right center/contain no-repeat;
+  mask:url("fuentes/gamers-gold-escudo.svg") right center/contain no-repeat;
+}
+.identity-card>.id-card-header,
+.identity-card>.profile,
+.identity-card>.id-card-footer{position:relative;z-index:1}
 .id-card-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #24efff35}
 .id-card-crest{display:block;width:27px;height:25px;flex:0 0 27px;object-fit:contain;filter:drop-shadow(0 0 5px #00c6ff38)}
 /* El escudo GVR permanece estático; la animación pertenece al token GGT. */
@@ -519,6 +532,7 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
 <main>
 <h1 class="account-heading">Mi Cuenta</h1>
 <section class="account-panel identity-card" aria-label="Carnet digital de cuenta">
+<span class="id-card-watermark" aria-hidden="true"></span>
 
 
 
