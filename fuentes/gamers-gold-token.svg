@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Gamers Gold Token</title>
+  <desc id="desc">Moneda digital GGT en cian y azul eléctrico</desc>
+  <defs>
+    <linearGradient id="rim" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#24EFFF"/>
+      <stop offset="1" stop-color="#007BFF"/>
+    </linearGradient>
+    <linearGradient id="face" x1="14" y1="10" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#102D50"/>
+      <stop offset="1" stop-color="#050B18"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="29" fill="#050B18" stroke="url(#rim)" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="23.5" fill="url(#face)" stroke="#24EFFF" stroke-opacity=".42"/>
+  <path d="M43.5 23.5A14 14 0 1 0 45 36h-12" fill="none" stroke="#24EFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m35 14-7 13h7l-6 12 15-17h-8l5-8Z" fill="#007BFF" stroke="#24EFFF" stroke-width=".8" stroke-linejoin="round"/>
+  <path d="M13 31.5a19 19 0 0 1 3.4-10.8M51 37.5a19 19 0 0 1-3.4 10.8" fill="none" stroke="#24EFFF" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
