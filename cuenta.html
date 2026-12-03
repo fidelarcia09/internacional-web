@@ -134,18 +134,7 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
 }
 .id-card-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #24efff35}
 .id-card-crest{display:block;width:27px;height:25px;flex:0 0 27px;object-fit:contain;filter:drop-shadow(0 0 5px #00c6ff38)}
-/* Flotación discreta del escudo: solo transform, sin repintar filtros ni layout. */
-.id-card-crest{
-  transform-origin:50% 50%;
-  animation:gg-crest-float 4.8s ease-in-out infinite;
-}
-@keyframes gg-crest-float{
-  0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
-  50%{transform:translate3d(0,-3px,0) rotate(-1deg)}
-}
-@media(prefers-reduced-motion:reduce){
-  .id-card-crest{animation:none;transform:none}
-}
+/* El escudo GVR permanece estático; la animación pertenece al token GGT. */
 .id-card-brand{display:flex;align-items:center;gap:8px;color:#f5f4f1;font-size:9px;font-weight:900;letter-spacing:1.15px;line-height:1.05}
 .id-card-brand>b{width:27px;height:25px;display:grid;place-items:center;border:1px solid #24efff;border-radius:6px;background:#00c6ff12;color:#24efff;font:900 15px var(--display);letter-spacing:-1px;transform:skew(-5deg);box-shadow:0 0 9px #00c6ff20}
 .id-card-brand small{color:#24cfff;font-size:7px;letter-spacing:2px}
@@ -245,7 +234,13 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
 
 
 /* Unidad visual GGT junto al saldo del carnet. */
-.ggt-unit{display:inline-flex;align-items:center;justify-content:center;width:1em;height:1em;vertical-align:-.12em;flex:0 0 auto}.ggt-unit img{display:block;width:100%;height:100%;object-fit:contain}
+.ggt-unit{display:inline-flex;align-items:center;justify-content:center;width:1em;height:1em;vertical-align:-.12em;flex:0 0 auto}
+.ggt-unit img{display:block;width:100%;height:100%;object-fit:contain;transform-origin:50% 50%;animation:ggt-token-float 4.8s ease-in-out infinite}
+@keyframes ggt-token-float{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-2px,0)}
+}
+@media(prefers-reduced-motion:reduce){.ggt-unit img{animation:none;transform:none}}
 </style>
 <style id="mobile-nav-strong-travel">
 @media (max-width:620px){
