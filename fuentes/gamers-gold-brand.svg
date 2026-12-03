@@ -1,38 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-labelledby="brand-title brand-desc">
   <title id="brand-title">Gamers Gold Top-Up</title>
-  <desc id="brand-desc">Símbolo abstracto de energía con trazos diagonales cian y azul, diseñado para la marca Gamers Gold Top-Up.</desc>
+  <desc id="brand-desc">Símbolo abstracto de un portal digital formado por arcos abiertos y un núcleo luminoso, en cian y azul eléctrico.</desc>
   <defs>
-    <linearGradient id="energy" x1="15" y1="12" x2="65" y2="68" gradientUnits="userSpaceOnUse">
+    <linearGradient id="portal-a" x1="13" y1="14" x2="48" y2="68" gradientUnits="userSpaceOnUse">
       <stop stop-color="#D9FFFF"/>
-      <stop offset=".3" stop-color="#24EFFF"/>
-      <stop offset=".72" stop-color="#007BFF"/>
-      <stop offset="1" stop-color="#06418D"/>
-    </linearGradient>
-    <linearGradient id="core" x1="24" y1="18" x2="58" y2="62" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#F5FFFF"/>
       <stop offset=".42" stop-color="#24EFFF"/>
       <stop offset="1" stop-color="#007BFF"/>
     </linearGradient>
-    <linearGradient id="rail" x1="10" y1="20" x2="70" y2="60" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#24EFFF" stop-opacity=".95"/>
-      <stop offset="1" stop-color="#007BFF" stop-opacity=".35"/>
+    <linearGradient id="portal-b" x1="34" y1="10" x2="68" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#24EFFF"/>
+      <stop offset="1" stop-color="#007BFF"/>
+    </linearGradient>
+    <linearGradient id="portal-core" x1="31" y1="28" x2="51" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5FFFF"/>
+      <stop offset=".5" stop-color="#24EFFF"/>
+      <stop offset="1" stop-color="#007BFF"/>
     </linearGradient>
   </defs>
 
-  <!-- Silueta técnica abierta: no utiliza letras ni el escudo GGT -->
-  <path d="M25 6H55L74 25V55L55 74H25L6 55V25Z" fill="#050B18" stroke="#12385B" stroke-width="2"/>
-  <path d="M25 10H52L70 28V52L52 70H25L10 55V28Z" fill="#081A35" stroke="url(#rail)" stroke-width="1.8"/>
-  <path d="M14 27 27 14H43L14 43Z" fill="#24EFFF" opacity=".12"/>
-  <path d="M53 14 66 27V43L37 14Z" fill="#007BFF" opacity=".2"/>
+  <!-- Portal asimétrico: arcos abiertos, sin escudo, monograma ni rayo -->
+  <path d="M17 61C10.8 53.8 8 45.6 8 37.5 8 21.8 19.1 10 34.2 8"
+        fill="none" stroke="url(#portal-a)" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M24 67C17.8 59.2 15 50.4 15 40.8 15 27.1 23.7 17.3 36.1 16"
+        fill="none" stroke="#24EFFF" stroke-opacity=".38" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M46 8C61.1 10 72 21.8 72 37.5 72 45.6 69.2 53.8 63 61"
+        fill="none" stroke="url(#portal-b)" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M43.9 16C56.3 17.3 65 27.1 65 40.8 65 50.4 62.2 59.2 56 67"
+        fill="none" stroke="#007BFF" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round"/>
 
-  <!-- Dos aletas diagonales independientes -->
-  <path d="M17 48 39 17H54L31 48Z" fill="url(#energy)"/>
-  <path d="M29 63 51 32H65L43 63Z" fill="url(#core)"/>
-  <path d="M23 52 42 25" fill="none" stroke="#E8FFFF" stroke-width="1.5" stroke-linecap="round" opacity=".9"/>
-  <path d="M35 59 54 33" fill="none" stroke="#D9FFFF" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
+  <!-- Núcleo flotante separado de los arcos -->
+  <path d="M40 25 53 40 40 55 27 40Z" fill="#081A35" stroke="url(#portal-core)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M40 31 48 40 40 49 32 40Z" fill="url(#portal-core)"/>
+  <circle cx="40" cy="40" r="3.1" fill="#F5FFFF"/>
 
-  <!-- Cortes laterales que aportan ritmo y sensación de velocidad -->
-  <path d="M8 39H19M61 41H72" stroke="#24EFFF" stroke-width="2" stroke-linecap="square"/>
-  <path d="M12 47H18M63 33H69" stroke="#007BFF" stroke-width="1.5" stroke-linecap="square"/>
-  <path d="M25 6 19 12M55 74 61 68" stroke="#BDFBFF" stroke-width="1.5" stroke-linecap="square"/>
+  <!-- Puntos de conexión, fuera del eje para evitar aspecto de moneda -->
+  <circle cx="12" cy="17" r="2.1" fill="#24EFFF"/>
+  <circle cx="68" cy="63" r="2.1" fill="#007BFF"/>
+  <path d="M26 7h7M47 73h7" stroke="#24EFFF" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
 </svg>
