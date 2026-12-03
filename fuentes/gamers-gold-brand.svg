@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-labelledby="brand-title brand-desc">
+  <title id="brand-title">Gamers Gold Top-Up</title>
+  <desc id="brand-desc">Monograma G angular en cian eléctrico y azul, rodeado por un marco tecnológico abierto con cortes diagonales.</desc>
+  <defs>
+    <linearGradient id="frame" x1="8" y1="7" x2="70" y2="73" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BDFBFF"/>
+      <stop offset=".34" stop-color="#24EFFF"/>
+      <stop offset=".72" stop-color="#007BFF"/>
+      <stop offset="1" stop-color="#06418D"/>
+    </linearGradient>
+    <linearGradient id="letter" x1="22" y1="17" x2="59" y2="63" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2FFFF"/>
+      <stop offset=".38" stop-color="#24EFFF"/>
+      <stop offset="1" stop-color="#078BFF"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="16" y1="12" x2="65" y2="68" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#12385B"/>
+      <stop offset="1" stop-color="#050B18"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Marco mecanizado abierto, con chaflanes diagonales -->
+  <path d="M27 5H53L75 27V53L53 75H27L5 53V27Z" fill="#020914" stroke="#007BFF" stroke-width="1.5"/>
+  <path d="M29 9H51L71 29V51L51 71H29L9 51V29Z" fill="url(#inner)" stroke="url(#frame)" stroke-width="2.8"/>
+  <path d="M29 9H43L9 43V29Z" fill="#24EFFF" opacity=".13"/>
+  <path d="M51 9 71 29V43L37 9Z" fill="#007BFF" opacity=".18"/>
+  <path d="M9 29 29 9M51 71 71 51" fill="none" stroke="#D9FFFF" stroke-width="1.6" stroke-linecap="square"/>
+  <path d="M5 24 24 5M56 5l19 19M75 56 56 75M24 75 5 56" fill="none" stroke="#24EFFF" stroke-width="2.2" stroke-linecap="square"/>
+
+  <!-- G de gran peso visual, construida como una sola silueta -->
+  <path d="M56.8 25.1C53.2 19.3 47.2 16 39.8 16 27.1 16 18 25.4 18 40s9.1 24 21.8 24c9.1 0 16-4.8 19.1-12.8V36.8H39.6v8.1h9.1c-1.2 5.2-4.5 8.2-9 8.2-7.1 0-11.4-5.2-11.4-13.1 0-8 4.4-13.1 11.4-13.1 4.4 0 7.6 1.8 9.6 5.2Z" fill="url(#letter)"/>
+  <!-- Corte eléctrico integrado en la contraforma de la G -->
+  <path d="M43.8 31.2 35.4 42h6.7l-4.2 11.1 14.2-16.5h-7.4l3.5-5.4Z" fill="#007BFF" stroke="#D8FFFF" stroke-width="1.05" stroke-linejoin="bevel"/>
+  <path d="M17 40h-4M67 40h-4" stroke="#24EFFF" stroke-width="1.5" stroke-linecap="square"/>
+</svg>
