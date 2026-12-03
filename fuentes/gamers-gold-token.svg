@@ -1,19 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
-  <title id="title">Gamers Gold Token</title>
-  <desc id="desc">Moneda digital GGT en cian y azul eléctrico</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="ggt-title ggt-desc">
+  <title id="ggt-title">Gamers Gold Token</title>
+  <desc id="ggt-desc">Símbolo GGT en una moneda octagonal azul marino con bordes cian eléctricos y cortes diagonales.</desc>
   <defs>
-    <linearGradient id="rim" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+    <linearGradient id="ggt-edge" x1="5" y1="5" x2="59" y2="59" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B9FFFF"/>
+      <stop offset=".22" stop-color="#24EFFF"/>
+      <stop offset=".58" stop-color="#007BFF"/>
+      <stop offset="1" stop-color="#063A86"/>
+    </linearGradient>
+    <linearGradient id="ggt-face" x1="13" y1="8" x2="51" y2="57" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#12365C"/>
+      <stop offset=".52" stop-color="#081A35"/>
+      <stop offset="1" stop-color="#050B18"/>
+    </linearGradient>
+    <linearGradient id="ggt-mark" x1="21" y1="18" x2="45" y2="47" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E5FFFF"/>
+      <stop offset=".38" stop-color="#24EFFF"/>
+      <stop offset="1" stop-color="#008BFF"/>
+    </linearGradient>
+    <linearGradient id="ggt-cut" x1="0" y1="0" x2="1" y2="1">
       <stop stop-color="#24EFFF"/>
       <stop offset="1" stop-color="#007BFF"/>
     </linearGradient>
-    <linearGradient id="face" x1="14" y1="10" x2="52" y2="56" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#102D50"/>
-      <stop offset="1" stop-color="#050B18"/>
-    </linearGradient>
   </defs>
-  <circle cx="32" cy="32" r="29" fill="#050B18" stroke="url(#rim)" stroke-width="2.5"/>
-  <circle cx="32" cy="32" r="23.5" fill="url(#face)" stroke="#24EFFF" stroke-opacity=".42"/>
-  <path d="M43.5 23.5A14 14 0 1 0 45 36h-12" fill="none" stroke="#24EFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="m35 14-7 13h7l-6 12 15-17h-8l5-8Z" fill="#007BFF" stroke="#24EFFF" stroke-width=".8" stroke-linejoin="round"/>
-  <path d="M13 31.5a19 19 0 0 1 3.4-10.8M51 37.5a19 19 0 0 1-3.4 10.8" fill="none" stroke="#24EFFF" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- Cuerpo octagonal con chaflanes diagonales -->
+  <path d="M19 2.5H45L61.5 19V45L45 61.5H19L2.5 45V19Z" fill="#020711" stroke="#007BFF" stroke-width="1"/>
+  <path d="M19.7 4.3H44.3L59.7 19.7V44.3L44.3 59.7H19.7L4.3 44.3V19.7Z" fill="url(#ggt-edge)"/>
+  <path d="M20.8 7H43.2L57 20.8V43.2L43.2 57H20.8L7 43.2V20.8Z" fill="#050B18" stroke="#B9FFFF" stroke-opacity=".5" stroke-width=".7"/>
+  <path d="M21.8 9H42.2L55 21.8V42.2L42.2 55H21.8L9 42.2V21.8Z" fill="url(#ggt-face)" stroke="#24EFFF" stroke-opacity=".55" stroke-width=".8"/>
+
+  <!-- Cortes diagonales mecanizados del aro -->
+  <path d="M8.2 18.5 17.8 8.9M46.2 8.9l9.6 9.6M55.8 45.5l-9.6 9.6M17.8 55.1l-9.6-9.6" fill="none" stroke="#D5FFFF" stroke-opacity=".82" stroke-width="1.25" stroke-linecap="square"/>
+  <path d="M13 21 20 14M44 14l7 7M51 43l-7 7M20 50l-7-7" fill="none" stroke="#007BFF" stroke-width="1.1" stroke-linecap="square"/>
+  <path d="M24 12.5h16M51.5 24v16M24 51.5h16M12.5 24v16" fill="none" stroke="#24EFFF" stroke-opacity=".24" stroke-width=".7"/>
+
+  <!-- Monograma G y rayo central -->
+  <path d="M42.4 23.1a12.2 12.2 0 1 0 1.1 12.1H33.2" fill="none" stroke="url(#ggt-mark)" stroke-width="4.6" stroke-linecap="square" stroke-linejoin="bevel"/>
+  <path d="m35.9 16.9-7.1 13h6.8l-5.1 14.2 14.2-18h-7.4l4.1-9.2Z" fill="#007BFF" stroke="#B9FFFF" stroke-width=".8" stroke-linejoin="bevel"/>
+  <path d="M17.5 32h3.2M43.3 48.5h3.2" stroke="#24EFFF" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="square"/>
+  <circle cx="32" cy="32" r="1.2" fill="#F5FFFF"/>
 </svg>
