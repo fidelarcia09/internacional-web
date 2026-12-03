@@ -1,4 +1,4 @@
-const CACHE_NAME = "internacional-web-home-image-v25";
+const CACHE_NAME = "internacional-web-home-image-v26";
 const IMAGE_PATHS = [
   "fuentes/personaje_gamer_cuadrado.webp",
   "fuentes/grok_1795571351069.webp",
@@ -83,26 +83,7 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const isUpdatedGameBanner =
-      imageUrl.pathname.endsWith("/free_fire_banner.webp") ||
-      imageUrl.pathname.endsWith("/mobile_legends_banner.webp");
-
-    // Estas dos imágenes se consultan primero en red para evitar servir
-    // una copia antigua retenida por la caché del navegador o del SW.
-    if (isUpdatedGameBanner) {
-      try {
-        const freshResponse = await fetch(event.request, { cache: "no-store" });
-        if (freshResponse.ok) {
-          await cache.put(imageUrl.href, freshResponse.clone());
-          return freshResponse;
-        }
-      } catch (error) {
-        const fallback = await cache.match(imageUrl.href);
-        if (fallback) return fallback;
-        return new Response("", { status: 503, statusText: "Imagen no disponible sin conexión" });
-      }
-    }
-
+    // Cache-first: las imágenes precargadas aparecen inmediatamente también tras recargar.
     const cached = await cache.match(imageUrl.href);
     if (cached) return cached;
 
