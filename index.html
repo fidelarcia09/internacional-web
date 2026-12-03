@@ -952,7 +952,27 @@ if ("serviceWorker" in navigator) {
 .topbar>*{position:relative;z-index:3}
 .topbar:focus-within::before,.topbar:focus-within::after{opacity:.5}
 .gg-frost-edge{position:absolute;z-index:2;left:0;right:0;bottom:-1px;height:5px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(36,239,255,.18),rgba(210,247,255,.28),rgba(36,239,255,.16),transparent);filter:blur(3px)}
-@media(max-width:620px){.topbar::before,.topbar::after{width:76px;opacity:.58}.topbar::before,.topbar::after{height:100%}}
+/* Identidad congelada: brillo facetado en el nombre y el escudo, sin cambiar la paleta */
+.topbar .brand-name{position:relative;text-shadow:0 1px 0 rgba(230,251,255,.75),0 2px 0 #087a9b,0 4px 12px rgba(0,0,0,.82),0 0 16px rgba(36,239,255,.28)}
+.topbar .brand-gamers{color:#f5fbff;text-shadow:0 -1px 0 #fff,0 1px 0 #9edff2,0 3px 8px rgba(0,198,255,.3)}
+.topbar .brand-gold{-webkit-text-fill-color:transparent;background-image:linear-gradient(180deg,#ffffff 0%,#bff5ff 22%,#24efff 52%,#007bff 82%,#d8fbff 100%);filter:drop-shadow(0 2px 0 rgba(0,73,112,.8)) drop-shadow(0 0 7px rgba(0,198,255,.38))}
+.topbar .brand-emblem{position:relative;isolation:isolate;filter:drop-shadow(0 2px 1px rgba(255,255,255,.32)) drop-shadow(0 5px 5px rgba(0,0,0,.9)) drop-shadow(0 0 13px rgba(0,198,255,.48))}
+.topbar .brand-emblem::after{content:"";position:absolute;inset:3px;border-radius:12px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.48),transparent 27%,transparent 67%,rgba(36,239,255,.28));mix-blend-mode:screen;opacity:.68;mask-image:linear-gradient(135deg,#000,transparent 56%);-webkit-mask-image:linear-gradient(135deg,#000,transparent 56%)}
+.topbar .brand-line{background:linear-gradient(90deg,#d9fbff 0%,#24efff 35%,#007bff 72%,rgba(36,239,255,0) 100%);box-shadow:0 0 5px rgba(255,255,255,.45),0 0 13px rgba(0,198,255,.62)}
+/* Telas de araña con hilos superpuestos, bisel luminoso y profundidad */
+.topbar::before,.topbar::after{filter:drop-shadow(0 1px 1px rgba(225,250,255,.55)) drop-shadow(0 0 5px rgba(0,198,255,.32))}
+.topbar::before{background:
+ repeating-radial-gradient(circle at 0 0,transparent 0 8px,rgba(225,250,255,.34) 8.5px 9px,rgba(0,198,255,.18) 9.5px 10.5px,transparent 11px 17px),
+ repeating-conic-gradient(from 0deg at 0 0,transparent 0deg 9.5deg,rgba(225,250,255,.36) 9.8deg 10.2deg,rgba(0,198,255,.24) 10.3deg 10.8deg,transparent 11.2deg 20deg),
+ linear-gradient(135deg,rgba(36,239,255,.12),transparent 56%)}
+.topbar::after{background:
+ radial-gradient(ellipse at 100% 0%,rgba(36,239,255,.2),transparent 64%),
+ repeating-radial-gradient(circle at 100% 0,transparent 0 8px,rgba(225,250,255,.3) 8.5px 9px,rgba(0,198,255,.2) 9.5px 10.5px,transparent 11px 17px),
+ repeating-conic-gradient(from 180deg at 100% 0,transparent 0deg 9.5deg,rgba(225,250,255,.34) 9.8deg 10.2deg,rgba(0,198,255,.22) 10.3deg 10.8deg,transparent 11.2deg 20deg)}
+.gg-frozen-drips{position:absolute!important;z-index:2!important;left:0;right:0;bottom:-1px;height:15px;pointer-events:none;overflow:hidden}
+.gg-frozen-drips::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(235,252,255,.96) 0%,rgba(116,224,255,.92) 35%,rgba(0,198,255,.42) 72%,transparent 100%);clip-path:polygon(0 0,4% 0,4.5% 54%,5.2% 100%,6% 52%,6.5% 0,15% 0,15.4% 42%,16% 76%,16.8% 42%,17.2% 0,27% 0,27.5% 60%,28.2% 92%,29% 58%,29.5% 0,39% 0,39.4% 36%,40% 68%,40.8% 36%,41.2% 0,53% 0,53.5% 56%,54.2% 100%,55% 56%,55.5% 0,66% 0,66.4% 42%,67% 78%,67.8% 42%,68.2% 0,78% 0,78.5% 58%,79.2% 94%,80% 58%,80.5% 0,91% 0,91.4% 40%,92% 72%,92.8% 40%,93.2% 0,100% 0,100% 100%,0 100%);filter:drop-shadow(0 2px 2px rgba(0,198,255,.42))}
+.gg-frozen-drips::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 5% 4%,rgba(255,255,255,.95) 0 1px,transparent 3px),radial-gradient(ellipse at 16% 8%,rgba(255,255,255,.9) 0 1px,transparent 3px),radial-gradient(ellipse at 28% 4%,rgba(255,255,255,.9) 0 1px,transparent 3px),radial-gradient(ellipse at 40% 6%,rgba(255,255,255,.9) 0 1px,transparent 3px),radial-gradient(ellipse at 54% 5%,rgba(255,255,255,.95) 0 1px,transparent 3px),radial-gradient(ellipse at 67% 5%,rgba(255,255,255,.9) 0 1px,transparent 3px),radial-gradient(ellipse at 79% 5%,rgba(255,255,255,.9) 0 1px,transparent 3px),radial-gradient(ellipse at 92% 5%,rgba(255,255,255,.9) 0 1px,transparent 3px)}
+@media(max-width:620px){.topbar::before,.topbar::after{width:76px;opacity:.72;height:100%}.gg-frozen-drips{height:11px}}
 @media(prefers-reduced-motion:reduce){#gg-snowfall{display:none!important}}
 </style>
 </head>
@@ -978,7 +998,7 @@ if ("serviceWorker" in navigator) {
     </a>
   </div>
   <div class="community-footnote"><span></span> Elige tu canal y mantente al día <span></span></div>
-</div></nav><a class="top-cta" href="#catalogo">Explorar tienda ↗</a><a class="entry-link" href="registro.html" aria-label="Entrar a tu cuenta" hidden>Entrar</a><a class="notification-bell" href="notificaciones.html" aria-label="Notificaciones" title="Notificaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span class="notification-dot" aria-hidden="true" hidden></span></a></header>
+</div></nav><a class="top-cta" href="#catalogo">Explorar tienda ↗</a><a class="entry-link" href="registro.html" aria-label="Entrar a tu cuenta" hidden>Entrar</a><a class="notification-bell" href="notificaciones.html" aria-label="Notificaciones" title="Notificaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span class="notification-dot" aria-hidden="true" hidden></span></a><div class="gg-frozen-drips" aria-hidden="true"></div></header>
 <main>
 <section class="hero"><div class="hero-copy"><h1 class="mobile-title">RECARGA,<br>JUEGA<br><em>SIN LÍMITES</em></h1><h1 class="desktop-title">RECARGA,<br>JUEGA<br><em>SIN LÍMITES</em></h1><p>Tu plataforma global de recargas gaming.</p><div class="actions"><a class="primary" href="tienda.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5h4l3.2 16.1a2 2 0 0 0 2 1.6h13.2a2 2 0 0 0 1.9-1.4L31 10H9" /><circle cx="13" cy="27" r="2.2"/><circle cx="25" cy="27" r="2.2"/></svg><span>Explorar Tienda</span><b>→</b></a><a class="secondary" href="#ventajas">Conoce la plataforma →</a></div><div class="proof"><span>G</span><span>⚡</span><span>+</span><div><b>HECHO PARA GAMERS</b><small>Tu próxima partida empieza aquí</small></div></div></div>
 <div class="hero-art"><div class="grid-bg"></div><div class="ring ring1"></div><div class="ring ring2"></div><img class="hero-character" src="fuentes/grok_1795571351069.webp" alt="Personaje gamer futurista" loading="eager" fetchpriority="high" decoding="sync"><span class="float f1">⚡ FAST ACCESS</span><span class="float f2">NEXT GEN STORE</span><span class="art-label">POWER UP <b>01 / 04</b></span></div><div class="scroll">— DESLIZA PARA EXPLORAR</div></section>
