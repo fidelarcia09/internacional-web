@@ -14,7 +14,7 @@
   </defs>
 
   <!-- Inicial G abierta: sin moneda, escudo ni rayo -->
-  <path d="M56.5 21.5C51.4 13.7 43.5 9.5 33.8 9.5 18.2 9.5 8.5 21.6 8.5 39.5S19.4 69.5 35.7 69.5c15.1 0 26.2-10.6 27.3-26.2H42.2"
+  <path d="M56.5 21.5C51.4 13.7 43.5 9.5 33.8 9.5 18.2 9.5 8.5 21.6 8.5 39.5S19.4 69.5 35.7 69.5c15.1 0 26.2-10.6 27.3-26.2"
         fill="none" stroke="url(#brand-g)" stroke-width="8.2" stroke-linecap="butt" stroke-linejoin="round"/>
   <path d="M42.2 43.3H63" fill="none" stroke="url(#brand-g-cut)" stroke-width="8.2" stroke-linecap="butt"/>
   <!-- Corte técnico interior que refuerza la lectura de la G -->
