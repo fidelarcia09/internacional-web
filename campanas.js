@@ -3,6 +3,7 @@
  "use strict";
  const LIST_KEY="gg_campaigns_v1",ACTIVE_KEY="gg_active_campaign_v1",ROOT_ID="gg-campaign-ambient",STYLE_ID="gg-campaign-ambient-style";
  const read=()=>{try{const v=JSON.parse(localStorage.getItem(LIST_KEY)||"[]");return Array.isArray(v)?v:[]}catch(_){return[]}};
+ const activeId=()=>{try{return localStorage.getItem(ACTIVE_KEY)||""}catch(_){return""}};
  function styles(){
   if(document.getElementById(STYLE_ID))return;
   const s=document.createElement("style");s.id=STYLE_ID;s.textContent=`
@@ -26,7 +27,7 @@
   `;document.head.appendChild(s);
  }
  function render(){
-  const id=localStorage.getItem(ACTIVE_KEY),item=read().find(x=>x&&x.id===id);let root=document.getElementById(ROOT_ID);
+  const id=activeId(),item=read().find(x=>x&&x.id===id);let root=document.getElementById(ROOT_ID);
   if(!item){root?.remove();return}
   styles();if(!root){root=document.createElement("aside");root.id=ROOT_ID;root.setAttribute("aria-label","Campaña visual activa");root.setAttribute("aria-live","polite");document.body.appendChild(root)}
   root.dataset.effect=["sparkles","confetti","snow","orbit"].includes(item.effect)?item.effect:"sparkles";root.replaceChildren();
