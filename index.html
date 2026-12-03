@@ -573,9 +573,22 @@ if ("serviceWorker" in navigator) {
 .topbar .brand{
  display:inline-flex!important;align-items:center!important;gap:5px!important;
  min-width:0!important;height:58px!important;flex:0 1 auto!important;
- text-decoration:none!important;overflow:visible!important;
+ text-decoration:none!important;overflow:visible!important;position:relative!important;isolation:isolate;
  perspective:850px;transform:rotateX(5deg) rotateY(-2deg);
  transform-origin:left center;filter:drop-shadow(0 7px 6px rgba(0,0,0,.5));
+}
+.topbar .brand::after{
+ content:"";position:absolute;z-index:5;top:-3px;bottom:-3px;left:0;width:18%;
+ pointer-events:none;opacity:0;
+ background:linear-gradient(105deg,transparent 0%,rgba(36,239,255,.16) 24%,rgba(255,255,255,.96) 49%,rgba(36,239,255,.42) 68%,transparent 100%);
+ mix-blend-mode:screen;transform:translate3d(0,0,0);
+ animation:brand-mark-sweep 8s cubic-bezier(.22,.61,.36,1) infinite;
+}
+@keyframes brand-mark-sweep{
+ 0%,8%{opacity:0;transform:translate3d(0,0,0)}
+ 11%{opacity:1}
+ 36%{opacity:.9;transform:translate3d(455%,0,0)}
+ 39%,100%{opacity:0;transform:translate3d(455%,0,0)}
 }
 .brand-emblem{
  display:block;flex:0 0 56px;width:56px;height:62px;
@@ -591,18 +604,7 @@ if ("serviceWorker" in navigator) {
  letter-spacing:-.65px;line-height:1;
  text-shadow:0 2px 0 #10464b,0 4px 10px rgba(0,0,0,.75);
 }
-.brand-name{position:relative;isolation:isolate}
-.brand-name::after{
- content:"";position:absolute;inset:-.12em 0;pointer-events:none;
- background:linear-gradient(105deg,transparent 0%,rgba(36,239,255,.12) 28%,rgba(255,255,255,.92) 48%,rgba(36,239,255,.32) 66%,transparent 100%);
- background-repeat:no-repeat;background-size:26% 100%;background-position:-40% 0;
- mix-blend-mode:screen;animation:brand-name-shine 8s linear infinite;
-}
-@keyframes brand-name-shine{
- 0%,9%{background-position:-40% 0}
- 34%{background-position:145% 0}
- 100%{background-position:145% 0}
-}
+
 .brand-gamers{color:#f0f0f0}
 .brand-gold{
  color:#00b8ff;
