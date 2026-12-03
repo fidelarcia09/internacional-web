@@ -133,8 +133,8 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
     radial-gradient(ellipse at 12% 0%,#24efff20,transparent 52%);
 }
 .id-card-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #24efff35}
-.id-card-mark{display:block;width:31px;height:29px;flex:0 0 31px;object-fit:contain;filter:drop-shadow(0 0 6px #00c6ff42)}
-/* Marca GGT vectorial; el destello se limita al símbolo y al nombre. */
+.id-card-crest{display:block;width:27px;height:25px;flex:0 0 27px;object-fit:contain;filter:drop-shadow(0 0 5px #00c6ff38)}
+/* El escudo GVR permanece estático; la animación pertenece al token GGT. */
 .id-card-brand{display:flex;align-items:center;gap:8px;color:#f5f4f1;font-size:9px;font-weight:900;letter-spacing:1.15px;line-height:1.05}
 .id-card-brand>b{width:27px;height:25px;display:grid;place-items:center;border:1px solid #24efff;border-radius:6px;background:#00c6ff12;color:#24efff;font:900 15px var(--display);letter-spacing:-1px;transform:skew(-5deg);box-shadow:0 0 9px #00c6ff20}
 .id-card-brand small{color:#24cfff;font-size:7px;letter-spacing:2px}
@@ -232,7 +232,7 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
   }
 }
 
-/* Destello localizado: solo atraviesa el símbolo GGT y el nombre de marca. */
+/* Destello localizado: solo atraviesa el escudo y el nombre de marca. */
 .id-card-brand{
   position:relative;
   isolation:isolate;
@@ -522,7 +522,7 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
 
 
 
-<div class="id-card-header"><span class="id-card-brand"><img class="id-card-mark" src="fuentes/gamers-gold-brand.svg?v=20261203-orbit-g" alt="Gamers Gold Top-Up"><span>GAMERS GOLD<br><small>TOPUP</small></span></span><span class="id-card-label">CARNET DIGITAL</span></div>
+<div class="id-card-header"><span class="id-card-brand"><img class="id-card-crest" src="fuentes/gamers-gold-escudo.svg" alt="Escudo GVR"><span>GAMERS GOLD<br><small>TOPUP</small></span></span><span class="id-card-label">CARNET DIGITAL</span></div>
 <div class="profile">
 <div class="avatar" id="accountAvatar" aria-label="Foto de perfil"><svg id="accountAvatarFallback" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="21" r="13"/><path d="M7 57c1.5-13 10-20 25-20s23.5 7 25 20H7Z"/></svg><img id="accountAvatarImage" class="avatar-image" alt="Foto de perfil" loading="eager" fetchpriority="high" decoding="sync" hidden><input id="accountAvatarInput" type="file" accept="image/jpeg,image/png,image/webp" hidden><button class="avatar-upload" id="accountAvatarUpload" type="button" aria-label="Añadir foto de perfil" title="Añadir foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3l1.4-2h7.2l1.4 2h3A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button><div class="avatar-actions" id="avatarActions" role="menu" hidden><button type="button" id="changeAvatarAction" role="menuitem"><svg viewBox="0 0 24 24"><path d="M4 7.5h3l1.4-2h7.2l1.4 2h3A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Cambiar foto</button><button type="button" id="removeAvatarAction" class="remove-avatar" role="menuitem"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 3v6m4-6v6"/></svg>Quitar foto</button></div></div>
 <div class="profile-info"><h2 class="username">Mi cuenta</h2><div class="profile-meta"><p class="user-id">ID: <span id="account-user-code">—</span></p><button class="copy-id" id="copyAccountId" type="button" aria-label="Copiar ID" title="Copiar ID"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button><span class="account-status" id="accountStatus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.8 8-7 10-4.2-2-7-5.3-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span id="accountStatusLabel">Activo</span></span></div><div class="copy-feedback" id="copyFeedback" aria-live="polite"></div></div>
