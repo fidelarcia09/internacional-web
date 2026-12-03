@@ -233,7 +233,7 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
 
 
 /* Unidad visual GGT junto al saldo del carnet. */
-.ggt-unit{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}.ggt-unit img{width:17px;height:17px;object-fit:contain;vertical-align:middle}
+.ggt-unit{display:inline-flex;align-items:center;justify-content:center;width:1em;height:1em;vertical-align:-.12em;flex:0 0 auto}.ggt-unit img{display:block;width:100%;height:100%;object-fit:contain}
 </style>
 <style id="mobile-nav-strong-travel">
 @media (max-width:620px){
@@ -485,7 +485,7 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
 </div>
 <div class="id-card-footer">
 <div class="balance">
-<div><small>Saldo disponible</small><strong><span id="usdt-balance-value" style="color:var(--white)">—</span> <span class="ggt-unit"><img src="fuentes/gamers-gold-token.svg" alt="">GGT</span></strong></div>
+<div><small>Saldo disponible</small><strong><span id="usdt-balance-value" style="color:var(--white)">—</span> <span class="ggt-unit" role="img" aria-label="GGT"><img src="fuentes/gamers-gold-token.svg" alt=""></span></strong></div>
 </div>
 <a class="add-usdt" href="comprar-usdt.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/><path d="M1.5 10h19m-5 4h2.5"/></svg>Añadir GGT</a>
 </div>
