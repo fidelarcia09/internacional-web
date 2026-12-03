@@ -24,7 +24,7 @@ async function render(){
   if(!response.ok)throw new Error("No hay configuración publicada");
   const config=await response.json();
   if(config.schema!==1||typeof config.enabled!=="boolean")throw new Error("Configuración inválida");
-  mount(config.enabled?config.campaign:null);
+  mount(config.enabled?config.campaign:readLocal());
  }catch(_){mount(readLocal())}
 }
 function start(){render();addEventListener("storage",e=>{if(!e.key||e.key===LIST||e.key===ACTIVE)render()});addEventListener("gg:campaign-change",render)}
