@@ -1032,6 +1032,44 @@
 @media(max-width:360px){#services-section .gift-grid .product-info{flex-basis:46px;min-height:46px;padding:5px 8px}}
 @media(prefers-reduced-motion:reduce){#services-section .gift-grid .product{transition:none!important}}
 </style>
+<style id="gg-store-splash-sheen">
+/* Destello ocasional del carrusel: solo transforma y opacidad, sin repintar el banner. */
+.store .store-splash-slides{overflow:hidden!important;pointer-events:none}
+.store .store-splash-slides .store-splash-dots{pointer-events:auto}
+.store .store-splash-sheen{
+  position:absolute;
+  z-index:4;
+  top:-62%;
+  left:0;
+  width:34%;
+  height:224%;
+  pointer-events:none;
+  opacity:0;
+  background:linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(36,239,255,.07) 30%,
+    rgba(36,239,255,.34) 44%,
+    rgba(245,255,255,.76) 51%,
+    rgba(36,239,255,.28) 60%,
+    transparent 100%
+  );
+  transform:translate3d(-300%,-18%,0) rotate(24deg);
+}
+.store .store-banner.is-sheen-active .store-splash-sheen{
+  animation:gg-store-splash-sheen-pass 8s ease-in-out infinite;
+  will-change:transform,opacity;
+}
+@keyframes gg-store-splash-sheen-pass{
+  0%,4%{transform:translate3d(-300%,-18%,0) rotate(24deg);opacity:0}
+  9%{opacity:.82}
+  25%{transform:translate3d(500%,18%,0) rotate(24deg);opacity:.72}
+  31%,100%{transform:translate3d(500%,18%,0) rotate(24deg);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .store .store-splash-sheen{display:none!important;animation:none!important}
+}
+</style>
 </head>
 <body>
 <main class="store">
@@ -1061,6 +1099,7 @@
     <div class="store-splash-slide" data-splash-slide="3">
       <img src="./fuentes/recargas_usdt_24_horas.webp" alt="Recargas USDT disponibles las 24 horas" loading="eager" fetchpriority="low" decoding="async">
     </div>
+    <span class="store-splash-sheen" aria-hidden="true"></span>
   </div>
   <a class="store-splash-cta" href="referir.html" aria-label="Ir al programa de referidos">Ir <span aria-hidden="true">→</span></a>
   <div class="store-splash-dots" role="group" aria-label="Seleccionar banner">
@@ -1523,6 +1562,31 @@ if ("serviceWorker" in navigator) {
     const visual=card.querySelector(".visual");
     if(visual)makeOutline(visual);
   });
+})();
+</script>
+<script>
+/* Ejecuta el destello solo mientras el carrusel está visible y la pestaña está activa. */
+(()=> {
+  const banner=document.querySelector(".store-banner");
+  const sheen=banner?.querySelector(".store-splash-sheen");
+  if(!banner||!sheen)return;
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+  let inView=false;
+  const sync=()=>{
+    banner.classList.toggle("is-sheen-active",inView&&!document.hidden&&!reduced.matches);
+  };
+  if("IntersectionObserver" in window){
+    const observer=new IntersectionObserver(entries=>{
+      inView=entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>0);
+      sync();
+    },{threshold:0.01});
+    observer.observe(banner);
+  }else{
+    inView=true;
+  }
+  document.addEventListener("visibilitychange",sync,{passive:true});
+  reduced.addEventListener?.("change",sync);
+  sync();
 })();
 </script>
 </body></html>
