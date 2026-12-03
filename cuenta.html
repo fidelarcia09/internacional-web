@@ -218,11 +218,11 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
   background:conic-gradient(
     from calc(var(--gg-uv-angle-reverse) + 180deg),
     transparent 0deg 286deg,
-    #7c3aed 302deg,
-    #a855f7 320deg,
-    #e9b5ff 330deg,
-    #c084fc 338deg,
-    #9333ea 346deg,
+    #007bff 302deg,
+    #24efff 320deg,
+    #b5f4ff 330deg,
+    #00c6ff 338deg,
+    #007bff 346deg,
     transparent 358deg 360deg
   );
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
@@ -232,7 +232,7 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
   animation:gg-uv-border-return 14s linear infinite;
 }
 @keyframes gg-uv-border-return{
-  to{--gg-uv-angle-reverse:-360deg}
+  to{--gg-uv-angle-reverse:360deg}
 }
 @media(prefers-reduced-motion:reduce){
   .identity-card:after{
@@ -242,7 +242,7 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
   }
   .id-card-uv-reverse{
     animation:none;
-    background:linear-gradient(90deg,transparent 20%,#a855f7 50%,transparent 80%);
+    background:linear-gradient(90deg,transparent 20%,#24efff 50%,transparent 80%);
     opacity:.45;
   }
 }
