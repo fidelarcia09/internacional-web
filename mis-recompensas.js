@@ -59,7 +59,7 @@ function render(data){
     '</section>'+
     '<section class="ggp-tab-panel" id="ggp-panel-pase" role="tabpanel" aria-labelledby="ggp-tab-pase" hidden>'+
       '<section class="ggp-section"><div class="ggp-section-head"><div><small>CONTENIDO ESPECIAL</small><h2>PASE</h2></div></div>'+
-      '<div class="ggp-pass-panel"><div><div class="ggp-pass-emblem" aria-hidden="true">G</div><h3>EL PASE LLEGARÁ PRONTO</h3><p>Este espacio queda reservado para el Pase de Gamers Gold. Sus beneficios y funcionamiento se definirán antes de activarlo.</p></div></div>'+
+      '<div class="ggp-pass-panel"><div><div class="ggp-pass-emblem" aria-hidden="true">G</div><h3>EL PASE LLEGARÁ PRONTO</h3><p>El progreso del Pase se basará exclusivamente en recargas completadas y regalos de GGT a otros usuarios. Las misiones especiales y los GGP no sumarán progreso al Pase.</p></div></div>'+
       '</section>'+
     '</section>';
   root.querySelectorAll("[data-ggp-tab]").forEach(button=>button.addEventListener("click",()=>{
