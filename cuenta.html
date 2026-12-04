@@ -132,11 +132,13 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
     linear-gradient(135deg,transparent 0 72%,#00c6ff0a 72% 73%,transparent 73%),
     radial-gradient(ellipse at 12% 0%,#24efff20,transparent 52%);
 }
-/* Marca de agua GVR: SVG completo, monocromático y de baja intensidad. */
+/* Marca de agua GVR: SVG completo, recto y centrado verticalmente. */
 .identity-card>.id-card-watermark{
   position:absolute;z-index:0;top:50%;right:12px;
   width:min(43%,190px);height:calc(100% - 24px);
-  object-fit:contain;object-position:right center;
+  object-fit:contain;object-position:center;
+  transform:translateY(-50%) rotate(0deg) scaleX(1);
+  transform-origin:center;
   pointer-events:none;opacity:.13;
   filter:grayscale(1) brightness(1.65) contrast(.82);
   mix-blend-mode:screen;
