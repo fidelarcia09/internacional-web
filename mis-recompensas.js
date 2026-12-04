@@ -1,0 +1,94 @@
+import { supabase } from "./supabase-client.js";
+
+const root = document.getElementById("ggp-app");
+const money = value => Number(value || 0).toLocaleString("es-ES");
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const date = value => value ? new Date(value).toLocaleString("es-ES",{dateStyle:"medium",timeStyle:"short"}) : "Sin fecha límite";
+const labels = {submitted:"En revisión",approved:"Aprobada",rejected:"No aprobada",pending:"Pendiente",fulfilled:"Entregada"};
+
+function toast(message){
+  let node=document.getElementById("ggp-toast");
+  if(!node){node=document.createElement("div");node.id="ggp-toast";node.className="ggp-toast";document.body.append(node);}
+  node.textContent=message;
+  node.hidden=false;
+  clearTimeout(toast.timer);
+  toast.timer=setTimeout(()=>node.hidden=true,3500);
+}
+
+function render(data){
+  const claims=data.claims||[];
+  const missions=data.missions||[];
+  const rewards=data.rewards||[];
+  const redemptions=data.redemptions||[];
+  const ledger=data.ledger||[];
+  const claimByMission=new Map(claims.map(item=>[item.mission_id,item]));
+  root.innerHTML =
+    '<section class="ggp-balance"><div><small>SALDO DE RECOMPENSAS</small><strong>'+money(data.points)+' <span>GGP</span></strong><p>Acumula puntos completando misiones especiales.</p></div><span class="ggp-coin" aria-hidden="true">G</span></section>'+
+    '<section class="ggp-section"><div class="ggp-section-head"><div><small>DESAFÍOS DE LA COMUNIDAD</small><h2>MISIONES ESPECIALES</h2></div><span class="ggp-count">'+missions.length+'</span></div>'+
+    (missions.length?'<div class="ggp-grid">'+missions.map(m=>{
+      const claim=claimByMission.get(m.id);
+      const state=claim?labels[claim.status]:"Disponible";
+      const disabled=Boolean(claim);
+      return '<article class="ggp-card"><div class="ggp-card-top"><span class="ggp-tag">'+(claim?esc(state):"Misión abierta")+'</span><strong>+'+money(m.points_reward)+' GGP</strong></div><h3>'+esc(m.title)+'</h3><p>'+esc(m.description)+'</p>'+
+        (m.instructions?'<div class="ggp-instructions">'+esc(m.instructions)+'</div>':'')+
+        '<small class="ggp-deadline">'+(m.ends_at?"Finaliza: "+esc(date(m.ends_at)):"Sin fecha de cierre")+'</small>'+
+        (claim?'<div class="ggp-claim-state">'+esc(state)+(claim.admin_note?'<small>'+esc(claim.admin_note)+'</small>':'')+'</div>':'<button class="ggp-button" data-submit-mission="'+esc(m.id)+'">Enviar para revisión</button>')+
+        '</article>';
+    }).join("")+'</div>':'<div class="ggp-empty">Todavía no hay misiones especiales publicadas. ¡Vuelve pronto!</div>')+
+    '</section>'+
+    '<section class="ggp-section"><div class="ggp-section-head"><div><small>CANJEA TUS PUNTOS</small><h2>RECOMPENSAS DISPONIBLES</h2></div><span class="ggp-count">'+rewards.length+'</span></div>'+
+    (rewards.length?'<div class="ggp-grid">'+rewards.map(r=>'<article class="ggp-card ggp-reward-card">'+
+      (r.image_url?'<img class="ggp-reward-image" src="'+esc(r.image_url)+'" alt="" loading="lazy">':'')+
+      '<div class="ggp-card-top"><span class="ggp-tag">Recompensa</span><strong>'+money(r.points_cost)+' GGP</strong></div><h3>'+esc(r.title)+'</h3><p>'+esc(r.description)+'</p>'+
+      '<small class="ggp-deadline">'+(r.stock===null?"Disponibilidad ilimitada":"Unidades disponibles: "+r.stock)+'</small>'+
+      '<button class="ggp-button" data-redeem-reward="'+esc(r.id)+'" '+(Number(data.points)<Number(r.points_cost)?"disabled":"")+'>Canjear recompensa</button></article>').join("")+'</div>':'<div class="ggp-empty">Próximamente habrá recompensas para canjear tus GGP.</div>')+
+    '</section>'+
+    '<section class="ggp-section"><div class="ggp-section-head"><div><small>TUS SOLICITUDES</small><h2>MIS CANJES</h2></div></div>'+
+    (redemptions.length?'<div class="ggp-history">'+redemptions.map(d=>'<article class="ggp-history-row"><div><strong>'+esc(d.reward_title||"Recompensa")+'</strong><small>'+esc(date(d.created_at))+' · '+money(d.points_cost)+' GGP</small>'+(d.admin_note?'<small>'+esc(d.admin_note)+'</small>':'')+'</div><span class="ggp-status '+esc(d.status)+'">'+esc(labels[d.status]||d.status)+'</span></article>').join("")+'</div>':'<div class="ggp-empty">Aún no has realizado canjes.</div>')+
+    '</section>'+
+    '<section class="ggp-section"><div class="ggp-section-head"><div><small>ACTIVIDAD DE TU CUENTA</small><h2>HISTORIAL GGP</h2></div></div>'+
+    (ledger.length?'<div class="ggp-history">'+ledger.map(l=>'<article class="ggp-history-row"><div><strong>'+esc(l.reason)+'</strong><small>'+esc(date(l.created_at))+'</small></div><div class="ggp-ledger-value '+(Number(l.delta)>0?"positive":"negative")+'">'+(Number(l.delta)>0?"+":"")+money(l.delta)+' GGP</div></article>').join("")+'</div>':'<div class="ggp-empty">Tus movimientos de puntos aparecerán aquí.</div>')+
+    '</section>';
+}
+
+async function load(){
+  if(!root)return;
+  root.innerHTML='<div class="ggp-loading">Cargando tu saldo y tus misiones...</div>';
+  try{
+    const {data:{session},error:sessionError}=await supabase.auth.getSession();
+    if(sessionError||!session?.user){location.replace("login.html");return;}
+    const {data,error}=await supabase.rpc("ggp_my_rewards_data");
+    if(error)throw error;
+    render(data||{points:0,missions:[],claims:[],rewards:[],redemptions:[],ledger:[]});
+  }catch(error){
+    root.innerHTML='<div class="ggp-empty ggp-error">No pudimos cargar tus recompensas. '+esc(error.message||"Comprueba tu conexión y vuelve a intentarlo.")+' <button class="ggp-button" id="ggp-retry">Reintentar</button></div>';
+  }
+}
+
+root?.addEventListener("click",async event=>{
+  const missionButton=event.target.closest("[data-submit-mission]");
+  const rewardButton=event.target.closest("[data-redeem-reward]");
+  if(missionButton){
+    const id=missionButton.dataset.submitMission;
+    const note=prompt("Si hace falta, añade una nota para que administración revise tu misión (opcional):")||"";
+    if(note.length>1200){toast("La nota no puede superar 1200 caracteres.");return;}
+    missionButton.disabled=true;
+    try{
+      const {error}=await supabase.rpc("ggp_submit_mission",{p_mission_id:id,p_user_note:note});
+      if(error)throw error;
+      toast("Solicitud enviada. Administración revisará tu misión.");
+      await load();
+    }catch(error){toast(error.message||"No se pudo enviar la misión.");missionButton.disabled=false;}
+  }else if(rewardButton){
+    if(!confirm("¿Quieres canjear esta recompensa? Los GGP se descontarán al confirmar el canje."))return;
+    rewardButton.disabled=true;
+    try{
+      const {error}=await supabase.rpc("ggp_redeem_reward",{p_reward_id:rewardButton.dataset.redeemReward});
+      if(error)throw error;
+      toast("¡Canje solicitado! Administración preparará tu recompensa.");
+      await load();
+    }catch(error){toast(error.message||"No se pudo completar el canje.");rewardButton.disabled=false;}
+  }else if(event.target.closest("#ggp-retry"))load();
+});
+
+load();
