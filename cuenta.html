@@ -292,6 +292,20 @@ h1{font:900 clamp(42px,10vw,58px)/.95 var(--display);text-align:center;margin:0 
   50%{transform:translate3d(0,-2px,0)}
 }
 @media(prefers-reduced-motion:reduce){.ggt-unit img{animation:none;transform:none}}
+
+/* Inclinación interactiva del carnet: gira sobre su centro sin desplazarse. */
+.identity-card{
+  transform:perspective(1000px) rotateX(0deg) rotateY(0deg);
+  transform-origin:center center;
+  transform-style:preserve-3d;
+  transition:transform .42s cubic-bezier(.2,.75,.25,1);
+  touch-action:pan-y pinch-zoom;
+}
+.identity-card.is-tilting{transition:none}
+@media(prefers-reduced-motion:reduce){
+  .identity-card{transform:none!important;transition:none!important}
+}
+
 </style>
 <style id="mobile-nav-strong-travel">
 @media (max-width:620px){
@@ -1149,5 +1163,48 @@ import { supabase } from "./supabase-client.js";
  });
 })();
 </script>
+
+<script>
+/* Inclinación ligera por gesto; al soltar vuelve exactamente a su posición. */
+(()=>{
+ const card=document.querySelector(".identity-card");
+ if(!card||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ let activePointer=null;
+ const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
+ const reset=()=>{
+  activePointer=null;
+  card.classList.remove("is-tilting");
+  card.style.transform="perspective(1000px) rotateX(0deg) rotateY(0deg)";
+ };
+ const tilt=(event)=>{
+  if(activePointer!==null&&event.pointerId!==activePointer)return;
+  const rect=card.getBoundingClientRect();
+  if(!rect.width||!rect.height)return;
+  const x=(event.clientX-rect.left)/rect.width-.5;
+  const y=(event.clientY-rect.top)/rect.height-.5;
+  const rotateY=clamp(x*11,-5.5,5.5);
+  const rotateX=clamp(-y*9,-4.5,4.5);
+  card.style.transform="perspective(1000px) rotateX("+rotateX.toFixed(2)+"deg) rotateY("+rotateY.toFixed(2)+"deg)";
+ };
+ card.addEventListener("pointerdown",event=>{
+  if(event.pointerType==="mouse"&&event.button!==0)return;
+  activePointer=event.pointerId;
+  card.classList.add("is-tilting");
+  tilt(event);
+ });
+ card.addEventListener("pointermove",event=>{
+  if(event.pointerType==="mouse"||activePointer===event.pointerId)tilt(event);
+ });
+ ["pointerup","pointercancel","lostpointercapture"].forEach(type=>{
+  card.addEventListener(type,event=>{
+   if(activePointer===null||event.pointerId===activePointer)reset();
+  });
+ });
+ card.addEventListener("pointerleave",event=>{
+  if(event.pointerType==="mouse"&&activePointer===null)reset();
+ });
+})();
+</script>
+
 </body>
 </html>
