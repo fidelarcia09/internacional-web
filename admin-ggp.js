@@ -7,6 +7,12 @@ export async function mountAdminGgp({supabase,content,toast,esc,date}){
     document.head.append(style);
   }
   let tab="missions", editingMission=null, editingReward=null;
+  const localInput=value=>{
+    if(!value)return "";
+    const d=new Date(value);
+    const pad=n=>String(n).padStart(2,"0");
+    return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes());
+  };
   const stateLabel={draft:"Borrador",published:"Publicada",closed:"Cerrada",submitted:"Por revisar",approved:"Aprobada",rejected:"Rechazada",pending:"Pendiente",fulfilled:"Entregada"};
   const panel='<div class="ggpa-tabs"><button data-tab="missions">Misiones</button><button data-tab="claims">Solicitudes</button><button data-tab="rewards">Recompensas</button><button data-tab="redemptions">Canjes</button></div><div id="ggpa-view"></div>';
   content.innerHTML=panel;
@@ -19,7 +25,7 @@ export async function mountAdminGgp({supabase,content,toast,esc,date}){
       '<label>Descripción<textarea name="description" maxlength="1200" required>'+safe(m?.description||"")+'</textarea></label>'+
       '<label>Instrucciones<textarea name="instructions" maxlength="2000">'+safe(m?.instructions||"")+'</textarea></label>'+
       '<div class="ggpa-row"><label>Premio en GGP<input name="points_reward" type="number" min="1" max="1000000" step="1" required value="'+safe(m?.points_reward||"")+'"></label><label>Estado<select name="status"><option value="draft" '+(m?.status==="draft"?"selected":"")+'>Borrador</option><option value="published" '+(m?.status==="published"?"selected":"")+'>Publicar para todos</option><option value="closed" '+(m?.status==="closed"?"selected":"")+'>Cerrar</option></select></label></div>'+
-      '<div class="ggpa-row"><label>Inicio<input name="starts_at" type="datetime-local" value="'+safe(m?.starts_at?new Date(m.starts_at).toISOString().slice(0,16):"")+'"></label><label>Finalización<input name="ends_at" type="datetime-local" value="'+safe(m?.ends_at?new Date(m.ends_at).toISOString().slice(0,16):"")+'"></label></div>'+
+      '<div class="ggpa-row"><label>Inicio<input name="starts_at" type="datetime-local" value="'+safe(localInput(m?.starts_at))+'"></label><label>Finalización<input name="ends_at" type="datetime-local" value="'+safe(localInput(m?.ends_at))+'"></label></div>'+
       '<div class="ggpa-actions"><button class="ggpa-save" type="submit">'+(m?"Guardar cambios":"Crear misión")+'</button>'+(m?'<button type="button" data-cancel-edit>Cancelar</button>':'')+'</div><small class="ggpa-muted">Las misiones publicadas aparecen a todos los usuarios autenticados. El premio se acredita solo después de aprobar su solicitud.</small></form></div>';
   }
   function rewardForm(r){
