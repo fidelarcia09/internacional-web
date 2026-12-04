@@ -29,7 +29,7 @@ function render(data){
       const claim=claimByMission.get(m.id);
       const state=claim?labels[claim.status]:"Disponible";
       const disabled=Boolean(claim);
-      return '<article class="ggp-card"><div class="ggp-card-top"><span class="ggp-tag">'+(claim?esc(state):"Misión abierta")+'</span><strong>+'+money(m.points_reward)+' GGP</strong></div><h3>'+esc(m.title)+'</h3><p>'+esc(m.description)+'</p>'+
+      return '<article class="ggp-card">'+(m.image_url?'<img class="ggp-reward-image" src="'+esc(m.image_url)+'" alt="" loading="lazy">':'')+'<div class="ggp-card-top"><span class="ggp-tag">'+(claim?esc(state):"Misión abierta")+'</span><strong>+'+money(m.points_reward)+' GGP</strong></div><h3>'+esc(m.title)+'</h3><p>'+esc(m.description)+'</p>'+
         (m.instructions?'<div class="ggp-instructions">'+esc(m.instructions)+'</div>':'')+
         '<small class="ggp-deadline">'+(m.ends_at?"Finaliza: "+esc(date(m.ends_at)):"Sin fecha de cierre")+'</small>'+
         (claim?'<div class="ggp-claim-state">'+esc(state)+(claim.admin_note?'<small>'+esc(claim.admin_note)+'</small>':'')+'</div>':'<button class="ggp-button" data-submit-mission="'+esc(m.id)+'">Enviar para revisión</button>')+
