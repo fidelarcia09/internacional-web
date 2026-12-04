@@ -51,7 +51,7 @@ export async function mountAdminGgp({supabase,content,toast,esc,date}){
   }
   async function render(){view.innerHTML='<div class="loading">Cargando GGP...</div>';try{if(tab==="missions")await renderMissions();else if(tab==="claims")await renderClaims();else if(tab==="rewards")await renderRewards();else await renderRedemptions();content.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));}catch(error){view.innerHTML='<div class="error">'+safe(error.message||"No se pudo cargar el sistema GGP.")+'</div>';}}
   content.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.tab;editingMission=null;editingReward=null;render();}));
-  content.addEventListener("submit",async event=>{
+  content.onsubmit=async event=>{
     if(event.target.id!=="ggpa-mission-form"&&event.target.id!=="ggpa-reward-form")return;
     event.preventDefault();const form=event.target;const fd=new FormData(form);const button=form.querySelector('[type="submit"]');button.disabled=true;
     try{
@@ -67,8 +67,8 @@ export async function mountAdminGgp({supabase,content,toast,esc,date}){
         const {error}=await query;if(error)throw error;editingReward=null;toast("Recompensa guardada correctamente.");await renderRewards();
       }
     }catch(error){toast(error.message||"No se pudo guardar.");button.disabled=false;}
-  });
-  content.addEventListener("click",async event=>{
+  };
+  content.onclick=async event=>{
     const b=event.target.closest("button");if(!b)return;
     try{
       if(b.dataset.cancelEdit!==undefined){editingMission=null;editingReward=null;await render();return;}
@@ -79,6 +79,6 @@ export async function mountAdminGgp({supabase,content,toast,esc,date}){
       if(b.dataset.reviewClaim){if(!confirm(b.dataset.approved==="true"?"¿Aprobar la misión y acreditar los GGP?":"¿Rechazar esta solicitud?"))return;b.disabled=true;const note=prompt("Nota para el usuario (opcional):")||"";const {error}=await supabase.rpc("ggp_review_mission",{p_claim_id:b.dataset.reviewClaim,p_approved:b.dataset.approved==="true",p_admin_note:note});if(error)throw error;toast("Solicitud revisada.");await renderClaims();return;}
       if(b.dataset.reviewRedemption){const action=b.dataset.action;if(!confirm(action==="fulfilled"?"¿Confirmar que la recompensa fue entregada?":"¿Rechazar el canje y devolver sus GGP?"))return;b.disabled=true;const note=prompt("Nota para el usuario (opcional):")||"";const {error}=await supabase.rpc("ggp_review_redemption",{p_redemption_id:b.dataset.reviewRedemption,p_action:action,p_admin_note:note});if(error)throw error;toast("Canje actualizado.");await renderRedemptions();}
     }catch(error){toast(error.message||"No se pudo completar la acción.");b.disabled=false;}
-  });
+  };
   await render();
 }
