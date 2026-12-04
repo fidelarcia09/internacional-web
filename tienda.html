@@ -1275,40 +1275,41 @@ function applyGameImageAccent(img){
    if(!ctx)return;
    ctx.drawImage(img,0,0,size,size);
    const pixels=ctx.getImageData(0,0,size,size).data;
-   const buckets=new Map();
+   // Agrupa por familias de tono para evitar que un matiz secundario
+   // (por ejemplo, rojo junto a amarillo) domine por una sola zona del banner.
+   const buckets=Array.from({length:24},()=>({weight:0,hx:0,hy:0,s:0,l:0}));
    for(let i=0;i<pixels.length;i+=4){
     if(pixels[i+3]<180)continue;
-    const red=pixels[i],green=pixels[i+1],blue=pixels[i+2];
+    const red=pixels[i]/255,green=pixels[i+1]/255,blue=pixels[i+2]/255;
     const max=Math.max(red,green,blue),min=Math.min(red,green,blue);
-    const saturation=max===0?0:(max-min)/max;
-    if(max<38||saturation<.24)continue;
-    const key=[red>>4,green>>4,blue>>4].join(",");
-    const bucket=buckets.get(key)||{count:0,r:0,g:0,b:0};
-    bucket.count++;bucket.r+=red;bucket.g+=green;bucket.b+=blue;
-    buckets.set(key,bucket);
+    const delta=max-min,lightness=(max+min)/2;
+    if(max<.16||delta<.10)continue;
+    let hue=0;
+    if(delta){
+     if(max===red)hue=((green-blue)/delta)%6;
+     else if(max===green)hue=(blue-red)/delta+2;
+     else hue=(red-green)/delta+4;
+     hue=(hue*60+360)%360;
+    }
+    const saturation=delta/(1-Math.abs(2*lightness-1)||1);
+    if(saturation<.28)continue;
+    const index=Math.floor(hue/15)%24;
+    const weight=saturation*(.55+lightness*.45);
+    const bucket=buckets[index];
+    const radians=hue*Math.PI/180;
+    bucket.weight+=weight;
+    bucket.hx+=Math.cos(radians)*weight;
+    bucket.hy+=Math.sin(radians)*weight;
+    bucket.s+=saturation*weight;
+    bucket.l+=lightness*weight;
    }
-   let winner=null;
-   buckets.forEach(bucket=>{if(!winner||bucket.count>winner.count)winner=bucket});
-   if(!winner)return;
-   let r=Math.round(winner.r/winner.count);
-   let g=Math.round(winner.g/winner.count);
-   let b=Math.round(winner.b/winner.count);
-
-   // Conserva el tono dominante del banner, pero evita acentos apagados.
-   const red=r/255,green=g/255,blue=b/255;
-   const max=Math.max(red,green,blue),min=Math.min(red,green,blue);
-   let hue=0,saturation=0,lightness=(max+min)/2;
-   if(max!==min){
-    const delta=max-min;
-    saturation=delta/(1-Math.abs(2*lightness-1));
-    if(max===red)hue=((green-blue)/delta)%6;
-    else if(max===green)hue=(blue-red)/delta+2;
-    else hue=(red-green)/delta+4;
-    hue*=60;
-    if(hue<0)hue+=360;
-   }
-   saturation=Math.max(saturation,.72);
-   lightness=Math.min(.64,Math.max(.48,lightness));
+   const winner=buckets.reduce((best,bucket)=>bucket.weight>best.weight?bucket:best,{weight:0});
+   if(!winner.weight)return;
+   const hue=(Math.atan2(winner.hy,winner.hx)*180/Math.PI+360)%360;
+   // Mantiene el tono principal de la ilustración y solo refuerza su luminosidad
+   // para conservar el borde eléctrico y su resplandor.
+   const saturation=Math.min(.78,Math.max(.56,winner.s/winner.weight));
+   const lightness=Math.min(.62,Math.max(.48,winner.l/winner.weight));
    const chroma=(1-Math.abs(2*lightness-1))*saturation;
    const x=chroma*(1-Math.abs((hue/60)%2-1));
    const m=lightness-chroma/2;
@@ -1319,8 +1320,7 @@ function applyGameImageAccent(img){
    else if(hue<240)vivid=[0,x,chroma];
    else if(hue<300)vivid=[x,0,chroma];
    else vivid=[chroma,0,x];
-   [r,g,b]=vivid.map(value=>Math.round((value+m)*255));
-
+   const [r,g,b]=vivid.map(value=>Math.round((value+m)*255));
    const rgb=`${r},${g},${b}`;
    const card=img.closest(".product");
    if(!card)return;
