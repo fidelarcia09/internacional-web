@@ -23,25 +23,24 @@ function render(data){
   const ledger=data.ledger||[];
   const claimByMission=new Map(claims.map(item=>[item.mission_id,item]));
   root.innerHTML =
-    '<section class="ggp-balance"><div><small>SALDO DE RECOMPENSAS</small><strong>'+money(data.points)+' <span>GGP</span></strong><p>Acumula puntos completando misiones especiales.</p></div><span class="ggp-coin" aria-hidden="true">G</span></section>'+
-    '<section class="ggp-section"><div class="ggp-section-head"><div><small>DESAFÍOS DE LA COMUNIDAD</small><h2>MISIONES ESPECIALES</h2></div><span class="ggp-count">'+missions.length+'</span></div>'+
-    (missions.length?'<div class="ggp-grid">'+missions.map(m=>{
+    '<section class="ggp-balance"><div><small>SALDO DISPONIBLE</small><strong>'+money(data.points)+' <span>GGP</span></strong><p>Completa misiones especiales para ganar puntos.</p></div><div class="ggp-balance-actions"><span class="ggp-coin" aria-hidden="true">G</span><button class="ggp-nav-button" id="ggp-go-canje" type="button">CANJE</button></div></section>'+
+    '<section class="ggp-section"><div class="ggp-section-head"><div><small>SUPERA LOS DESAFÍOS</small><h2>MISIONES</h2></div><span class="ggp-count">'+missions.length+'</span></div>'+
+    (missions.length?'<div class="ggp-mission-path">'+missions.map((m,index)=>{
       const claim=claimByMission.get(m.id);
       const state=claim?labels[claim.status]:"Disponible";
-      const disabled=Boolean(claim);
-      return '<article class="ggp-card">'+(m.image_url?'<img class="ggp-reward-image" src="'+esc(m.image_url)+'" alt="" loading="lazy">':'')+'<div class="ggp-card-top"><span class="ggp-tag">'+(claim?esc(state):"Misión abierta")+'</span><strong>+'+money(m.points_reward)+' GGP</strong></div><h3>'+esc(m.title)+'</h3><p>'+esc(m.description)+'</p>'+
-        (m.instructions?'<div class="ggp-instructions">'+esc(m.instructions)+'</div>':'')+
-        '<small class="ggp-deadline">'+(m.ends_at?"Finaliza: "+esc(date(m.ends_at)):"Sin fecha de cierre")+'</small>'+
-        (claim?'<div class="ggp-claim-state">'+esc(state)+(claim.admin_note?'<small>'+esc(claim.admin_note)+'</small>':'')+'</div>':'<button class="ggp-button" data-submit-mission="'+esc(m.id)+'">Enviar para revisión</button>')+
+      return '<article class="ggp-mission-step"><span class="ggp-step-number">'+(index+1)+'</span>'+
+        (m.image_url?'<img class="ggp-step-image" src="'+esc(m.image_url)+'" alt="" loading="lazy">':'')+
+        '<strong class="ggp-step-title">'+esc(m.title)+'</strong><span class="ggp-step-points">+'+money(m.points_reward)+' GGP</span>'+
+        (claim?'<span class="ggp-step-state">'+esc(state)+'</span>'+(claim.admin_note?'<span class="ggp-step-state">'+esc(claim.admin_note)+'</span>':''):'<button class="ggp-step-action" data-submit-mission="'+esc(m.id)+'" type="button">COMPLETAR</button>')+
         '</article>';
     }).join("")+'</div>':'<div class="ggp-empty">Todavía no hay misiones especiales publicadas. ¡Vuelve pronto!</div>')+
     '</section>'+
-    '<section class="ggp-section"><div class="ggp-section-head"><div><small>CANJEA TUS PUNTOS</small><h2>RECOMPENSAS DISPONIBLES</h2></div><span class="ggp-count">'+rewards.length+'</span></div>'+
+    '<section class="ggp-section ggp-section-canje" id="ggp-canje"><div class="ggp-section-head"><div><small>USA TUS GG POINTS</small><h2>CANJE</h2></div><span class="ggp-count">'+rewards.length+'</span></div>'+
     (rewards.length?'<div class="ggp-grid">'+rewards.map(r=>'<article class="ggp-card ggp-reward-card">'+
       (r.image_url?'<img class="ggp-reward-image" src="'+esc(r.image_url)+'" alt="" loading="lazy">':'')+
-      '<div class="ggp-card-top"><span class="ggp-tag">Recompensa</span><strong>'+money(r.points_cost)+' GGP</strong></div><h3>'+esc(r.title)+'</h3><p>'+esc(r.description)+'</p>'+
+      '<div class="ggp-card-top"><span class="ggp-tag">DISPONIBLE</span><strong>'+money(r.points_cost)+' GGP</strong></div><h3>'+esc(r.title)+'</h3><p>'+esc(r.description)+'</p>'+
       '<small class="ggp-deadline">'+(r.stock===null?"Disponibilidad ilimitada":"Unidades disponibles: "+r.stock)+'</small>'+
-      '<button class="ggp-button" data-redeem-reward="'+esc(r.id)+'" '+(Number(data.points)<Number(r.points_cost)?"disabled":"")+'>Canjear recompensa</button></article>').join("")+'</div>':'<div class="ggp-empty">Próximamente habrá recompensas para canjear tus GGP.</div>')+
+      '<button class="ggp-button" data-redeem-reward="'+esc(r.id)+'" '+(Number(data.points)<Number(r.points_cost)||r.stock===0?"disabled":"")+'>CANJEAR</button></article>').join("")+'</div>':'<div class="ggp-empty">Próximamente habrá recompensas para canjear tus GGP.</div>')+
     '</section>'+
     '<section class="ggp-section"><div class="ggp-section-head"><div><small>TUS SOLICITUDES</small><h2>MIS CANJES</h2></div></div>'+
     (redemptions.length?'<div class="ggp-history">'+redemptions.map(d=>'<article class="ggp-history-row"><div><strong>'+esc(d.reward_title||"Recompensa")+'</strong><small>'+esc(date(d.created_at))+' · '+money(d.points_cost)+' GGP</small>'+(d.admin_note?'<small>'+esc(d.admin_note)+'</small>':'')+'</div><span class="ggp-status '+esc(d.status)+'">'+esc(labels[d.status]||d.status)+'</span></article>').join("")+'</div>':'<div class="ggp-empty">Aún no has realizado canjes.</div>')+
@@ -49,6 +48,7 @@ function render(data){
     '<section class="ggp-section"><div class="ggp-section-head"><div><small>ACTIVIDAD DE TU CUENTA</small><h2>HISTORIAL GGP</h2></div></div>'+
     (ledger.length?'<div class="ggp-history">'+ledger.map(l=>'<article class="ggp-history-row"><div><strong>'+esc(l.reason)+'</strong><small>'+esc(date(l.created_at))+'</small></div><div class="ggp-ledger-value '+(Number(l.delta)>0?"positive":"negative")+'">'+(Number(l.delta)>0?"+":"")+money(l.delta)+' GGP</div></article>').join("")+'</div>':'<div class="ggp-empty">Tus movimientos de puntos aparecerán aquí.</div>')+
     '</section>';
+  root.querySelector("#ggp-go-canje")?.addEventListener("click",()=>root.querySelector("#ggp-canje")?.scrollIntoView({behavior:"smooth",block:"start"}));
 }
 
 async function load(){
