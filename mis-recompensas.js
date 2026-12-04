@@ -28,6 +28,7 @@ function render(data){
       '<button class="ggp-bottom-tab" type="button" role="tab" id="ggp-tab-canje" aria-controls="ggp-panel-canje" aria-selected="false" data-ggp-tab="canje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM2 5h20v3H2zM12 8v12M8 5c-3 0-3-3 0-3 2 0 4 3 4 3m0 0c0 0 2-3 4-3 3 0 3 3 0 3"/></svg><span>CANJE</span></button>'+
       '<button class="ggp-bottom-tab" type="button" role="tab" id="ggp-tab-misiones" aria-controls="ggp-panel-misiones" aria-selected="true" data-ggp-tab="misiones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7zM5 21h14"/></svg><span>MISIONES</span></button>'+
       '<button class="ggp-bottom-tab" type="button" role="tab" id="ggp-tab-pase" aria-controls="ggp-panel-pase" aria-selected="false" data-ggp-tab="pase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 4v16m8-16v16M4 9h4m8 0h4M4 15h4m8 0h4"/></svg><span>PASE</span></button>'+
+      '<a class="ggp-bottom-tab" href="referir.html" aria-label="Ir a referidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg><span>REFERIR</span></a>'+
     '</nav>'+
     '<section class="ggp-tab-panel" id="ggp-panel-misiones" role="tabpanel" aria-labelledby="ggp-tab-misiones">'+
       '<section class="ggp-section"><div class="ggp-section-head"><div><small>SUPERA LOS DESAFÍOS</small><h2>MISIONES</h2></div><span class="ggp-count">'+missions.length+'</span></div>'+
