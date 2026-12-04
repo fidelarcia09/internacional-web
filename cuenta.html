@@ -851,9 +851,7 @@ function openAvatarPicker(event) {
 }
 avatarButton?.addEventListener("click", openAvatarPicker);
 avatar?.addEventListener("click", event => {
-  if (!avatarImage.hidden && !event.target.closest(".avatar-actions")) {
-    avatarActions.hidden = !avatarActions.hidden;
-  }
+  if (!event.target.closest(".avatar-actions")) openAvatarPicker(event);
 });
 changeAvatarAction?.addEventListener("click", event => {
   avatarActions.hidden = true;
