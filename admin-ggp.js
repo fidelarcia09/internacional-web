@@ -24,6 +24,7 @@ export async function mountAdminGgp({supabase,content,toast,esc,date}){
       '<label>Título<input name="title" maxlength="90" required value="'+safe(m?.title||"")+'"></label>'+
       '<label>Descripción<textarea name="description" maxlength="1200" required>'+safe(m?.description||"")+'</textarea></label>'+
       '<label>Instrucciones<textarea name="instructions" maxlength="2000">'+safe(m?.instructions||"")+'</textarea></label>'+
+      '<label>Imagen de misión (URL opcional)<input name="image_url" type="url" maxlength="1000" value="'+safe(m?.image_url||"")+'"></label>'+
       '<div class="ggpa-row"><label>Premio en GGP<input name="points_reward" type="number" min="1" max="1000000" step="1" required value="'+safe(m?.points_reward||"")+'"></label><label>Estado<select name="status"><option value="draft" '+(m?.status==="draft"?"selected":"")+'>Borrador</option><option value="published" '+(m?.status==="published"?"selected":"")+'>Publicar para todos</option><option value="closed" '+(m?.status==="closed"?"selected":"")+'>Cerrar</option></select></label></div>'+
       '<div class="ggpa-row"><label>Inicio<input name="starts_at" type="datetime-local" value="'+safe(localInput(m?.starts_at))+'"></label><label>Finalización<input name="ends_at" type="datetime-local" value="'+safe(localInput(m?.ends_at))+'"></label></div>'+
       '<div class="ggpa-actions"><button class="ggpa-save" type="submit">'+(m?"Guardar cambios":"Crear misión")+'</button>'+(m?'<button type="button" data-cancel-edit>Cancelar</button>':'')+'</div><small class="ggpa-muted">Las misiones publicadas aparecen a todos los usuarios autenticados. El premio se acredita solo después de aprobar su solicitud.</small></form></div>';
@@ -62,7 +63,7 @@ export async function mountAdminGgp({supabase,content,toast,esc,date}){
     event.preventDefault();const form=event.target;const fd=new FormData(form);const button=form.querySelector('[type="submit"]');button.disabled=true;
     try{
       if(form.id==="ggpa-mission-form"){
-        const payload={title:String(fd.get("title")).trim(),description:String(fd.get("description")).trim(),instructions:String(fd.get("instructions")||"").trim(),points_reward:Number(fd.get("points_reward")),status:fd.get("status"),starts_at:fd.get("starts_at")?new Date(fd.get("starts_at")).toISOString():null,ends_at:fd.get("ends_at")?new Date(fd.get("ends_at")).toISOString():null};
+        const payload={title:String(fd.get("title")).trim(),description:String(fd.get("description")).trim(),instructions:String(fd.get("instructions")||"").trim(),image_url:String(fd.get("image_url")||"").trim()||null,points_reward:Number(fd.get("points_reward")),status:fd.get("status"),starts_at:fd.get("starts_at")?new Date(fd.get("starts_at")).toISOString():null,ends_at:fd.get("ends_at")?new Date(fd.get("ends_at")).toISOString():null};
         if(payload.ends_at&&payload.starts_at&&new Date(payload.ends_at)<=new Date(payload.starts_at))throw new Error("La fecha final debe ser posterior al inicio.");
         const query=editingMission?supabase.from("ggp_missions").update(payload).eq("id",editingMission.id):supabase.from("ggp_missions").insert({...payload,created_by:(await supabase.auth.getUser()).data.user.id});
         const {error}=await query;if(error)throw error;editingMission=null;toast("Misión guardada correctamente.");await renderMissions();
