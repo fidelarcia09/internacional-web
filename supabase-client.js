@@ -3,7 +3,7 @@ import { initStoreMaintenance } from "./mantenimiento-client.js?v=gg-maintenance
 
 export const SUPABASE_URL = "https://fyyebxjysrhcxgmgperf.supabase.co";
 export const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_mD_KmxXF8wtT-7w08ECpUQ_xzhxsy3P";
-export const SITE_URL = "https://gamers-gold-topup.vercel.app/";
+export const SITE_URL = window.location.origin + "/";
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: {
