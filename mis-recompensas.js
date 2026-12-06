@@ -21,6 +21,7 @@ function render(data){
   const rewards=data.rewards||[];
   const redemptions=data.redemptions||[];
   const ledger=data.ledger||[];
+  const missionProgress=data.mission_progress||{};
   const claimByMission=new Map(claims.map(item=>[item.mission_id,item]));
   root.innerHTML =
     '<section class="ggp-balance"><div><small>SALDO DISPONIBLE</small><strong>'+money(data.points)+' <span>GGP</span></strong><p>Completa misiones especiales para ganar puntos.</p></div><div class="ggp-balance-actions"><span class="ggp-coin" aria-hidden="true">G</span></div></section>'+
@@ -34,11 +35,18 @@ function render(data){
       '<section class="ggp-section"><div class="ggp-section-head"><div><small>SUPERA LOS DESAFÍOS</small><h2>MISIONES</h2></div><span class="ggp-count">'+missions.length+'</span></div>'+
       (missions.length?'<div class="ggp-mission-path">'+missions.map((m,index)=>{
         const claim=claimByMission.get(m.id);
-        const state=claim?labels[claim.status]:"Disponible";
+        const state=claim?(claim.status==="approved"&&m.automation_key?"Completada":labels[claim.status]):"Disponible";
+        const progress=missionProgress[m.id]||{current:0,target:m.automation_key==="first_topup"?1:m.automation_key==="three_games"?3:m.automation_key==="five_topups"?5:0};
+        const auto=Boolean(m.automation_key);
+        const action=claim
+          ? '<span class="ggp-step-state">'+esc(state)+'</span>'+(claim.admin_note?'<span class="ggp-step-state">'+esc(claim.admin_note)+'</span>':'')
+          : auto
+            ? '<span class="ggp-step-state">Progreso: '+money(progress.current)+'/'+money(progress.target)+(Number(progress.current)>=Number(progress.target)?' · Verificando':'')+'</span><span class="ggp-step-state">Validación automática</span>'
+            : '<button class="ggp-step-action" data-submit-mission="'+esc(m.id)+'" type="button">COMPLETAR</button>';
         return '<article class="ggp-mission-step"><span class="ggp-step-number">'+(index+1)+'</span>'+
           (m.image_url?'<img class="ggp-step-image" src="'+esc(m.image_url)+'" alt="" loading="lazy">':'')+
           '<strong class="ggp-step-title">'+esc(m.title)+'</strong><span class="ggp-step-points">+'+money(m.points_reward)+' GGP</span>'+
-          (claim?'<span class="ggp-step-state">'+esc(state)+'</span>'+(claim.admin_note?'<span class="ggp-step-state">'+esc(claim.admin_note)+'</span>':''):'<button class="ggp-step-action" data-submit-mission="'+esc(m.id)+'" type="button">COMPLETAR</button>')+
+          action+
           '</article>';
       }).join("")+'</div>':'<div class="ggp-empty">Todavía no hay misiones especiales publicadas. ¡Vuelve pronto!</div>')+
       '</section>'+
