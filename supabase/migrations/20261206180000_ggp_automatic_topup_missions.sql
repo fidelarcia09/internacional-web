@@ -484,7 +484,7 @@ BEGIN
         AND coalesce(r.delivered_at,r.updated_at,r.created_at)<v_season.ends_at
       GROUP BY r.user_id
     LOOP
-      SELECT count(*)::integer,coalesce(sum(r.price_usdt),0)::numeric(12,2)
+      SELECT count(*)::integer,coalesce(sum(u.amount_usdt),0)::numeric(12,2)
       INTO v_count,v_volume
       FROM public.rechargegames_orders r
       JOIN public.usdt_orders u ON u.id=r.usdt_order_id
