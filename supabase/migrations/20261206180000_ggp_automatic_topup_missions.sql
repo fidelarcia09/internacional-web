@@ -318,3 +318,267 @@ BEGIN
   );
 END;
 $$;
+
+
+-- GGT Pass: rewards are credited only after verified, paid and delivered TOPUP orders.
+-- A season has four conservative cumulative milestones (maximum 1.85 GGT per user).
+CREATE TABLE IF NOT EXISTS public.ggp_pass_seasons (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  title text NOT NULL,
+  status text NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','published','closed')),
+  starts_at timestamptz NOT NULL DEFAULT now(),
+  ends_at timestamptz NOT NULL,
+  created_by uuid REFERENCES auth.users(id),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  CHECK (ends_at > starts_at)
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS ggp_pass_one_published_season_idx
+  ON public.ggp_pass_seasons ((status))
+  WHERE status = 'published';
+
+CREATE TABLE IF NOT EXISTS public.ggp_pass_milestones (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  season_id uuid NOT NULL REFERENCES public.ggp_pass_seasons(id) ON DELETE CASCADE,
+  sort_order integer NOT NULL,
+  title text NOT NULL,
+  description text NOT NULL,
+  required_topups integer NOT NULL CHECK (required_topups > 0),
+  required_volume_usdt numeric(12,2) NOT NULL CHECK (required_volume_usdt > 0),
+  reward_ggt numeric(12,2) NOT NULL CHECK (reward_ggt > 0 AND reward_ggt <= 1),
+  UNIQUE (season_id, sort_order)
+);
+
+CREATE TABLE IF NOT EXISTS public.ggp_pass_claims (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  season_id uuid NOT NULL REFERENCES public.ggp_pass_seasons(id) ON DELETE RESTRICT,
+  milestone_id uuid NOT NULL REFERENCES public.ggp_pass_milestones(id) ON DELETE RESTRICT,
+  user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE RESTRICT,
+  topups_count integer NOT NULL,
+  volume_usdt numeric(12,2) NOT NULL,
+  reward_ggt numeric(12,2) NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (milestone_id, user_id)
+);
+
+ALTER TABLE public.ggp_pass_seasons ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.ggp_pass_milestones ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.ggp_pass_claims ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.ggp_pass_seasons, public.ggp_pass_milestones, public.ggp_pass_claims FROM PUBLIC, anon, authenticated;
+
+-- Seed the first season. Later seasons are opened only by an administrator.
+INSERT INTO public.ggp_pass_seasons (title,status,starts_at,ends_at)
+SELECT 'Pase GGT · Temporada 1','published',now(),now()+interval '90 days'
+WHERE NOT EXISTS (SELECT 1 FROM public.ggp_pass_seasons WHERE status='published');
+
+INSERT INTO public.ggp_pass_milestones
+  (season_id,sort_order,title,description,required_topups,required_volume_usdt,reward_ggt)
+SELECT s.id,v.sort_order,v.title,v.description,v.required_topups,v.required_volume_usdt,v.reward_ggt
+FROM public.ggp_pass_seasons s
+CROSS JOIN (VALUES
+  (1,'Recluta de la tienda','10 recargas completadas y 50 USDT acumulados',10,50.00,0.10),
+  (2,'Jugador constante','25 recargas completadas y 150 USDT acumulados',25,150.00,0.25),
+  (3,'Veterano','50 recargas completadas y 300 USDT acumulados',50,300.00,0.50),
+  (4,'Leyenda Gamers Gold','100 recargas completadas y 600 USDT acumulados',100,600.00,1.00)
+) AS v(sort_order,title,description,required_topups,required_volume_usdt,reward_ggt)
+WHERE s.status='published'
+  AND NOT EXISTS (SELECT 1 FROM public.ggp_pass_milestones m WHERE m.season_id=s.id);
+
+CREATE OR REPLACE FUNCTION public.ggp_my_pass_data()
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = 'public','pg_temp'
+AS $$
+DECLARE
+  v_user uuid := auth.uid();
+  v_season public.ggp_pass_seasons%rowtype;
+  v_count bigint := 0;
+  v_volume numeric(12,2) := 0;
+  v_claimed numeric(12,2) := 0;
+BEGIN
+  IF v_user IS NULL THEN RAISE EXCEPTION 'Debes iniciar sesión.'; END IF;
+
+  SELECT * INTO v_season
+  FROM public.ggp_pass_seasons
+  WHERE status='published' AND starts_at<=now() AND ends_at>now()
+  ORDER BY starts_at DESC LIMIT 1;
+
+  IF NOT FOUND THEN
+    RETURN jsonb_build_object('season',NULL,'topups',0,'volume',0,'earned',0,'milestones','[]'::jsonb,'locked',true);
+  END IF;
+
+  SELECT count(*)::bigint,coalesce(sum(r.price_usdt),0)::numeric(12,2)
+  INTO v_count,v_volume
+  FROM public.rechargegames_orders r
+  JOIN public.usdt_orders u ON u.id=r.usdt_order_id
+  WHERE r.user_id=v_user AND r.status='delivered' AND r.product_type='TOPUP'
+    AND r.test IS FALSE AND u.status='completed'
+    AND coalesce(r.delivered_at,r.updated_at,r.created_at)>=v_season.starts_at
+    AND coalesce(r.delivered_at,r.updated_at,r.created_at)<v_season.ends_at;
+
+  SELECT coalesce(sum(c.reward_ggt),0)::numeric(12,2)
+  INTO v_claimed
+  FROM public.ggp_pass_claims c
+  WHERE c.user_id=v_user AND c.season_id=v_season.id;
+
+  RETURN jsonb_build_object(
+    'season',to_jsonb(v_season),
+    'topups',v_count,'volume',v_volume,'earned',v_claimed,
+    'locked',(
+      SELECT count(*)=count(c.id)
+      FROM public.ggp_pass_milestones m
+      LEFT JOIN public.ggp_pass_claims c ON c.milestone_id=m.id AND c.user_id=v_user
+      WHERE m.season_id=v_season.id
+    ),
+    'milestones',coalesce((
+      SELECT jsonb_agg(
+        to_jsonb(m)||jsonb_build_object(
+          'current_topups',v_count,
+          'current_volume',v_volume,
+          'claimed',c.id IS NOT NULL,
+          'claim_date',c.created_at
+        ) ORDER BY m.sort_order
+      )
+      FROM public.ggp_pass_milestones m
+      LEFT JOIN public.ggp_pass_claims c ON c.milestone_id=m.id AND c.user_id=v_user
+      WHERE m.season_id=v_season.id
+    ),'[]'::jsonb)
+  );
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.ggp_my_pass_data() FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.ggp_my_pass_data() TO authenticated;
+
+CREATE OR REPLACE FUNCTION private.ggp_process_pass_rewards()
+RETURNS integer
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_season record;
+  v_milestone record;
+  v_user record;
+  v_count integer;
+  v_volume numeric(12,2);
+  v_claim uuid;
+  v_before numeric(18,2);
+  v_after numeric(18,2);
+  v_code text;
+  v_awarded integer := 0;
+BEGIN
+  FOR v_season IN
+    SELECT * FROM public.ggp_pass_seasons
+    WHERE status='published' AND starts_at<=now() AND ends_at>now()
+  LOOP
+    FOR v_user IN
+      SELECT r.user_id
+      FROM public.rechargegames_orders r
+      JOIN public.usdt_orders u ON u.id=r.usdt_order_id
+      WHERE r.status='delivered' AND r.product_type='TOPUP'
+        AND r.test IS FALSE AND u.status='completed'
+        AND r.user_id IS NOT NULL
+        AND coalesce(r.delivered_at,r.updated_at,r.created_at)>=v_season.starts_at
+        AND coalesce(r.delivered_at,r.updated_at,r.created_at)<v_season.ends_at
+      GROUP BY r.user_id
+    LOOP
+      SELECT count(*)::integer,coalesce(sum(r.price_usdt),0)::numeric(12,2)
+      INTO v_count,v_volume
+      FROM public.rechargegames_orders r
+      JOIN public.usdt_orders u ON u.id=r.usdt_order_id
+      WHERE r.user_id=v_user.user_id AND r.status='delivered'
+        AND r.product_type='TOPUP' AND r.test IS FALSE AND u.status='completed'
+        AND coalesce(r.delivered_at,r.updated_at,r.created_at)>=v_season.starts_at
+        AND coalesce(r.delivered_at,r.updated_at,r.created_at)<v_season.ends_at;
+
+      FOR v_milestone IN
+        SELECT * FROM public.ggp_pass_milestones
+        WHERE season_id=v_season.id
+          AND v_count>=required_topups AND v_volume>=required_volume_usdt
+        ORDER BY sort_order
+      LOOP
+        INSERT INTO public.ggp_pass_claims
+          (season_id,milestone_id,user_id,topups_count,volume_usdt,reward_ggt)
+        VALUES
+          (v_season.id,v_milestone.id,v_user.user_id,v_count,v_volume,v_milestone.reward_ggt)
+        ON CONFLICT (milestone_id,user_id) DO NOTHING
+        RETURNING id INTO v_claim;
+
+        IF v_claim IS NOT NULL THEN
+          INSERT INTO public.usdt_wallets(user_id,balance)
+          VALUES(v_user.user_id,0)
+          ON CONFLICT(user_id) DO NOTHING;
+
+          SELECT balance INTO v_before
+          FROM public.usdt_wallets WHERE user_id=v_user.user_id FOR UPDATE;
+          v_after:=v_before+v_milestone.reward_ggt;
+
+          UPDATE public.usdt_wallets
+          SET balance=v_after,updated_at=now()
+          WHERE user_id=v_user.user_id;
+
+          v_code:='PASS-'||to_char(clock_timestamp(),'YYYYMMDDHH24MISSMS')||'-'||upper(substr(replace(gen_random_uuid()::text,'-',''),1,6));
+          INSERT INTO public.usdt_transactions
+            (transaction_code,user_id,kind,amount_usdt,balance_before,balance_after,description)
+          VALUES
+            (v_code,v_user.user_id,'adjustment',v_milestone.reward_ggt,v_before,v_after,
+             left('Recompensa Pase GGT: '||v_milestone.title,200));
+
+          v_awarded:=v_awarded+1;
+          v_claim:=NULL;
+        END IF;
+      END LOOP;
+    END LOOP;
+  END LOOP;
+  RETURN v_awarded;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION private.ggp_process_pass_rewards() FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION private.ggp_process_pass_rewards() TO postgres;
+
+CREATE OR REPLACE FUNCTION public.ggp_create_pass_season(p_title text DEFAULT 'Pase GGT · Nueva temporada')
+RETURNS uuid
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = 'public','pg_temp'
+AS $$
+DECLARE
+  v_season uuid;
+BEGIN
+  IF NOT public.ggp_is_admin() THEN RAISE EXCEPTION 'No tienes permisos de administración.'; END IF;
+  IF length(btrim(coalesce(p_title,'')))<5 OR length(btrim(p_title))>80 THEN
+    RAISE EXCEPTION 'El nombre de temporada debe tener entre 5 y 80 caracteres.';
+  END IF;
+
+  UPDATE public.ggp_pass_seasons SET status='closed'
+  WHERE status='published';
+
+  INSERT INTO public.ggp_pass_seasons(title,status,starts_at,ends_at,created_by)
+  VALUES(btrim(p_title),'published',now(),now()+interval '90 days',auth.uid())
+  RETURNING id INTO v_season;
+
+  INSERT INTO public.ggp_pass_milestones
+    (season_id,sort_order,title,description,required_topups,required_volume_usdt,reward_ggt)
+  VALUES
+    (v_season,1,'Recluta de la tienda','10 recargas completadas y 50 USDT acumulados',10,50.00,0.10),
+    (v_season,2,'Jugador constante','25 recargas completadas y 150 USDT acumulados',25,150.00,0.25),
+    (v_season,3,'Veterano','50 recargas completadas y 300 USDT acumulados',50,300.00,0.50),
+    (v_season,4,'Leyenda Gamers Gold','100 recargas completadas y 600 USDT acumulados',100,600.00,1.00);
+  RETURN v_season;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.ggp_create_pass_season(text) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.ggp_create_pass_season(text) TO authenticated;
+
+DO $$
+DECLARE v_job_id bigint;
+BEGIN
+  SELECT jobid INTO v_job_id FROM cron.job WHERE jobname='ggp-process-pass-rewards';
+  IF v_job_id IS NOT NULL THEN PERFORM cron.unschedule(v_job_id); END IF;
+  PERFORM cron.schedule('ggp-process-pass-rewards','* * * * *','SELECT private.ggp_process_pass_rewards();');
+END;
+$$;
