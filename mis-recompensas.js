@@ -25,6 +25,7 @@ function render(data){
   const pass=data.pass||{};
   const passMilestones=pass.milestones||[];
   const claimByMission=new Map(claims.map(item=>[item.mission_id,item]));
+  const allMissionsDone=missions.length>0&&missions.every(m=>claimByMission.get(m.id)?.status==="approved");
   root.innerHTML =
     '<section class="ggp-balance"><div><small>SALDO DISPONIBLE</small><strong>'+money(data.points)+' <span>GGP</span></strong><p>Completa misiones especiales para ganar puntos.</p></div><div class="ggp-balance-actions"><span class="ggp-coin" aria-hidden="true">G</span></div></section>'+
     '<nav class="ggp-bottom-nav" role="tablist" aria-label="Secciones de recompensas">'+
@@ -50,7 +51,7 @@ function render(data){
           '<strong class="ggp-step-title">'+esc(m.title)+'</strong><span class="ggp-step-points">+'+money(m.points_reward)+' GGP</span>'+
           action+
           '</article>';
-      }).join("")+'</div>':'<div class="ggp-empty">Todavía no hay misiones especiales publicadas. ¡Vuelve pronto!</div>')+
+      }).join("")+'</div>'+(allMissionsDone?'<div class="ggp-pass-locked">TODAS LAS MISIONES COMPLETADAS · Espera a que administración publique nuevos desafíos.</div>':''):'<div class="ggp-empty">Todavía no hay misiones especiales publicadas. ¡Vuelve pronto!</div>')+
       '</section>'+
     '</section>'+
     '<section class="ggp-tab-panel" id="ggp-panel-canje" role="tabpanel" aria-labelledby="ggp-tab-canje" hidden>'+
