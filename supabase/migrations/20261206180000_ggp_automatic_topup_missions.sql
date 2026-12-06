@@ -408,7 +408,7 @@ BEGIN
     RETURN jsonb_build_object('season',NULL,'topups',0,'volume',0,'earned',0,'milestones','[]'::jsonb,'locked',true);
   END IF;
 
-  SELECT count(*)::bigint,coalesce(sum(r.price_usdt),0)::numeric(12,2)
+  SELECT count(*)::bigint,coalesce(sum(u.amount_usdt),0)::numeric(12,2)
   INTO v_count,v_volume
   FROM public.rechargegames_orders r
   JOIN public.usdt_orders u ON u.id=r.usdt_order_id
@@ -423,7 +423,7 @@ BEGIN
   WHERE c.user_id=v_user AND c.season_id=v_season.id;
 
   RETURN jsonb_build_object(
-    'season',to_jsonb(v_season),
+    'season',jsonb_build_object('id',v_season.id,'title',v_season.title,'status',v_season.status,'starts_at',v_season.starts_at,'ends_at',v_season.ends_at),
     'topups',v_count,'volume',v_volume,'earned',v_claimed,
     'locked',(
       SELECT count(*)=count(c.id)
