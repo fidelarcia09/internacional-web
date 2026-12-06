@@ -36,7 +36,7 @@ function render(data){
       (missions.length?'<div class="ggp-mission-path">'+missions.map((m,index)=>{
         const claim=claimByMission.get(m.id);
         const state=claim?(claim.status==="approved"&&m.automation_key?"Completada":labels[claim.status]):"Disponible";
-        const progress=missionProgress[m.id]||{current:0,target:m.automation_key==="first_topup"?1:m.automation_key==="three_games"?3:m.automation_key==="five_topups"?5:0};
+        const progress=missionProgress[m.id]||{current:0,target:m.automation_key==="five_topups"?5:m.automation_key==="three_games"?3:m.automation_key==="twenty_topups"?20:0};
         const auto=Boolean(m.automation_key);
         const action=claim
           ? '<span class="ggp-step-state">'+esc(state)+'</span>'+(claim.admin_note?'<span class="ggp-step-state">'+esc(claim.admin_note)+'</span>':'')
@@ -68,7 +68,7 @@ function render(data){
     '</section>'+
     '<section class="ggp-tab-panel" id="ggp-panel-pase" role="tabpanel" aria-labelledby="ggp-tab-pase" hidden>'+
       '<section class="ggp-section"><div class="ggp-section-head"><div><small>CONTENIDO ESPECIAL</small><h2>PASE</h2></div></div>'+
-      '<div class="ggp-pass-panel"><div><div class="ggp-pass-emblem" aria-hidden="true">G</div><h3>EL PASE LLEGARÁ PRONTO</h3><p>El progreso del Pase se basará exclusivamente en recargas completadas y regalos de GGT a otros usuarios. Las misiones especiales y los GGP no sumarán progreso al Pase.</p></div></div>'+
+      '<div class="ggp-pass-panel"><div><div class="ggp-pass-emblem" aria-hidden="true">G</div><h3>EL PASE LLEGARÁ PRONTO</h3><p>El Pase contará únicamente recargas TOPUP reales, pagadas y entregadas. Las misiones y los GGP no sumarán progreso al Pase.</p></div></div>'+
       '</section>'+
     '</section>';
   root.querySelectorAll("[data-ggp-tab]").forEach(button=>button.addEventListener("click",()=>{
