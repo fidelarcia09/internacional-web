@@ -58,7 +58,7 @@ export async function mountAdminGgp({supabase,content,toast,esc,date}){
     view.innerHTML='<div class="ggpa-panel"><h3>ADMINISTRAR PASE GGT</h3>'+
       (season?'<p class="ggpa-muted">Temporada activa: <strong>'+safe(season.title)+'</strong><br>Finaliza: '+safe(fmt(season.ends_at))+'<br>Hitos configurados: '+(data.milestones||[]).length+' · Premios máximos: 1,85 GGT por usuario.</p>':'<p class="ggpa-muted">No hay una temporada activa. Publica una para habilitar el progreso de los usuarios.</p>')+
       '<div class="ggpa-actions"><button class="ggpa-save" type="button" data-publish-pass>Publicar nueva temporada</button></div>'+
-      '<p class="ggpa-muted" style="margin-top:10px">Cada hito exige simultáneamente un mínimo de recargas entregadas y volumen pagado. Los abonos se realizan automáticamente al saldo GGT y quedan registrados en el historial de transacciones.</p></div>'+
+      '<p class="ggpa-muted" style="margin-top:10px">Cada hito exige únicamente un mínimo de recargas reales entregadas y confirmadas. Los abonos se realizan automáticamente al saldo GGT y quedan registrados en el historial de transacciones.</p></div>'+
       (season?'<div class="ggpa-panel"><h3>HITOS DE LA TEMPORADA</h3><div class="ggpa-stack">'+(data.milestones||[]).map(m=>'<article class="ggpa-item"><div class="ggpa-item-head"><strong>'+safe(m.title)+'</strong><span class="ggpa-points">+'+Number(m.reward_ggt).toFixed(2)+' GGT</span></div><p>'+safe(m.description)+'</p></article>').join('')+'</div></div>':'');
   }
   async function renderRedemptions(){
