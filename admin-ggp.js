@@ -14,7 +14,7 @@ export async function mountAdminGgp({supabase,content,toast,esc,date}){
     return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes());
   };
   const stateLabel={draft:"Borrador",published:"Publicada",closed:"Cerrada",submitted:"Por revisar",approved:"Aprobada",rejected:"Rechazada",pending:"Pendiente",fulfilled:"Entregada"};
-  const panel='<div class="ggpa-tabs"><button data-tab="missions">Misiones</button><button data-tab="claims">Solicitudes</button><button data-tab="rewards">Recompensas</button><button data-tab="redemptions">Canjes</button></div><div id="ggpa-view"></div>';
+  const panel='<div class="ggpa-tabs"><button data-tab="missions">Misiones</button><button data-tab="claims">Solicitudes</button><button data-tab="rewards">Recompensas</button><button data-tab="redemptions">Canjes</button><button data-tab="pass">Pase GGT</button></div><div id="ggpa-view"></div>';
   content.innerHTML=panel;
   const view=content.querySelector("#ggpa-view");
   const call=async(promise)=>{const {data,error}=await promise;if(error)throw error;return data;};
@@ -52,12 +52,21 @@ export async function mountAdminGgp({supabase,content,toast,esc,date}){
     const rewards=await call(supabase.from("ggp_rewards").select("*").order("created_at",{ascending:false}));
     view.innerHTML=rewardForm(editingReward)+'<div class="ggpa-panel"><h3>CATÁLOGO DE RECOMPENSAS</h3><div class="ggpa-stack">'+(rewards.length?rewards.map(r=>'<article class="ggpa-item"><div class="ggpa-item-head"><strong>'+safe(r.title)+'</strong><span class="ggpa-points">'+r.points_cost+' GGP</span></div><p>'+safe(r.description)+'<br>Stock: '+(r.stock===null?"Ilimitado":r.stock)+' · '+(r.active?"Visible":"Oculta")+'</p><div class="ggpa-actions"><button data-edit-reward="'+r.id+'">Editar</button><button data-reward-active="'+r.id+'" data-active="'+(!r.active)+'">'+(r.active?"Ocultar":"Mostrar")+'</button></div></article>').join(""):'<div class="ggpa-empty">Todavía no has creado recompensas.</div>')+'</div></div>';
   }
+  async function renderPass(){
+    const data=await call(supabase.rpc("ggp_my_pass_data"));
+    const season=data?.season;
+    view.innerHTML='<div class="ggpa-panel"><h3>ADMINISTRAR PASE GGT</h3>'+
+      (season?'<p class="ggpa-muted">Temporada activa: <strong>'+safe(season.title)+'</strong><br>Finaliza: '+safe(fmt(season.ends_at))+'<br>Hitos configurados: '+(data.milestones||[]).length+' · Premios máximos: 1,85 GGT por usuario.</p>':'<p class="ggpa-muted">No hay una temporada activa. Publica una para habilitar el progreso de los usuarios.</p>')+
+      '<div class="ggpa-actions"><button class="ggpa-save" type="button" data-publish-pass>Publicar nueva temporada</button></div>'+
+      '<p class="ggpa-muted" style="margin-top:10px">Cada hito exige simultáneamente un mínimo de recargas entregadas y volumen pagado. Los abonos se realizan automáticamente al saldo GGT y quedan registrados en el historial de transacciones.</p></div>'+
+      (season?'<div class="ggpa-panel"><h3>HITOS DE LA TEMPORADA</h3><div class="ggpa-stack">'+(data.milestones||[]).map(m=>'<article class="ggpa-item"><div class="ggpa-item-head"><strong>'+safe(m.title)+'</strong><span class="ggpa-points">+'+Number(m.reward_ggt).toFixed(2)+' GGT</span></div><p>'+safe(m.description)+'</p></article>').join('')+'</div></div>':'');
+  }
   async function renderRedemptions(){
     const items=await call(supabase.from("ggp_redemptions").select("*,ggp_rewards(title)").order("created_at",{ascending:false}).limit(100));
 
     view.innerHTML='<div class="ggpa-panel"><h3>CANJES DE USUARIOS</h3><div class="ggpa-stack">'+(items.length?items.map(d=>'<article class="ggpa-item"><div class="ggpa-item-head"><strong>'+safe(d.ggp_rewards?.title||"Recompensa")+'</strong><span class="ggpa-points">'+d.points_cost+' GGP</span></div><p>Usuario: '+safe(d.user_id.slice(0,8))+' · '+safe(fmt(d.created_at))+'</p>'+status(d.status)+(d.admin_note?'<p>'+safe(d.admin_note)+'</p>':'')+(d.status==="pending"?'<div class="ggpa-actions" style="margin-top:9px"><button data-review-redemption="'+d.id+'" data-action="fulfilled">Marcar entregada</button><button class="danger" data-review-redemption="'+d.id+'" data-action="rejected">Rechazar y devolver GGP</button></div>':'')+'</article>').join(""):'<div class="ggpa-empty">Todavía no hay canjes.</div>')+'</div></div>';
   }
-  async function render(){view.innerHTML='<div class="loading">Cargando GGP...</div>';try{if(tab==="missions")await renderMissions();else if(tab==="claims")await renderClaims();else if(tab==="rewards")await renderRewards();else await renderRedemptions();content.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));}catch(error){view.innerHTML='<div class="error">'+safe(error.message||"No se pudo cargar el sistema GGP.")+'</div>';}}
+  async function render(){view.innerHTML='<div class="loading">Cargando GGP...</div>';try{if(tab==="missions")await renderMissions();else if(tab==="claims")await renderClaims();else if(tab==="rewards")await renderRewards();else if(tab==="pass")await renderPass();else await renderRedemptions();content.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));}catch(error){view.innerHTML='<div class="error">'+safe(error.message||"No se pudo cargar el sistema GGP.")+'</div>';}}
   content.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.tab;editingMission=null;editingReward=null;render();}));
   content.onsubmit=async event=>{
     if(event.target.id!=="ggpa-mission-form"&&event.target.id!=="ggpa-reward-form")return;
@@ -79,6 +88,7 @@ export async function mountAdminGgp({supabase,content,toast,esc,date}){
   content.onclick=async event=>{
     const b=event.target.closest("button");if(!b)return;
     try{
+      if(b.dataset.publishPass!==undefined){if(!confirm("¿Cerrar la temporada actual y publicar una nueva temporada de 90 días? El progreso comenzará desde cero para todos."))return;b.disabled=true;const title=prompt("Nombre de la nueva temporada:","Pase GGT · Nueva temporada");if(!title){b.disabled=false;return;}const {error}=await supabase.rpc("ggp_create_pass_season",{p_title:title});if(error)throw error;toast("Nueva temporada publicada.");tab="pass";await renderPass();return;}
       if(b.dataset.cancelEdit!==undefined){editingMission=null;editingReward=null;await render();return;}
       if(b.dataset.editMission){const {data,error}=await supabase.from("ggp_missions").select("*").eq("id",b.dataset.editMission).single();if(error)throw error;editingMission=data;tab="missions";await render();return;}
       if(b.dataset.missionStatus){const {error}=await supabase.from("ggp_missions").update({status:b.dataset.status}).eq("id",b.dataset.missionStatus);if(error)throw error;toast("Estado de misión actualizado.");await renderMissions();return;}
