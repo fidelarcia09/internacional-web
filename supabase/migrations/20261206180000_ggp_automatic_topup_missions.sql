@@ -8,7 +8,7 @@ ALTER TABLE public.ggp_missions
 
 ALTER TABLE public.ggp_missions
   ADD CONSTRAINT ggp_missions_automation_key_check
-  CHECK (automation_key IS NULL OR automation_key IN ('first_topup','three_games','five_topups'));
+  CHECK (automation_key IS NULL OR automation_key IN ('five_topups','three_games','twenty_topups'));
 
 CREATE UNIQUE INDEX ggp_missions_one_published_automation_key_idx
   ON public.ggp_missions (automation_key)
@@ -46,18 +46,18 @@ INSERT INTO public.ggp_missions
   (title, description, instructions, points_reward, status, automation_key)
 SELECT v.title, v.description, v.instructions, v.points_reward, 'draft', v.automation_key
 FROM (VALUES
-  ('Completa tu primera recarga',
-   'Completa una recarga de cualquier juego y espera a que aparezca como entregada.',
-   'La validación es automática. Solo cuentan recargas TOPUP reales, entregadas y confirmadas.',
-   50::bigint, 'first_topup'::text),
+  ('Completa 5 recargas verificadas',
+   'Completa cinco recargas reales de juegos durante la temporada.',
+   'La validación es automática. Solo cuentan recargas TOPUP reales, pagadas y entregadas.',
+   50::bigint, 'five_topups'::text),
   ('Recarga en 3 juegos diferentes',
    'Completa recargas en tres juegos distintos.',
    'La validación es automática. Solo cuentan juegos distintos con recargas TOPUP reales y entregadas.',
    75::bigint, 'three_games'::text),
-  ('Completa 5 recargas',
-   'Completa cinco recargas de juegos.',
-   'La validación es automática. Solo cuentan recargas TOPUP reales, entregadas y confirmadas.',
-   100::bigint, 'five_topups'::text)
+  ('Completa 20 recargas verificadas',
+   'Completa veinte recargas reales de juegos durante la temporada.',
+   'La validación es automática. Solo cuentan recargas TOPUP reales, pagadas y entregadas.',
+   150::bigint, 'twenty_topups'::text)
 ) AS v(title, description, instructions, points_reward, automation_key)
 WHERE NOT EXISTS (
   SELECT 1 FROM public.ggp_missions m WHERE m.automation_key = v.automation_key
@@ -90,9 +90,9 @@ BEGIN
       AND (m.ends_at IS NULL OR m.ends_at > now())
   LOOP
     v_target := CASE v_mission.automation_key
-      WHEN 'first_topup' THEN 1
-      WHEN 'three_games' THEN 3
       WHEN 'five_topups' THEN 5
+      WHEN 'three_games' THEN 3
+      WHEN 'twenty_topups' THEN 20
       ELSE NULL
     END;
     IF v_target IS NULL THEN CONTINUE; END IF;
@@ -207,9 +207,9 @@ BEGIN
             ELSE stats.topups
           END AS current_value,
           CASE m.automation_key
-            WHEN 'first_topup' THEN 1
-            WHEN 'three_games' THEN 3
             WHEN 'five_topups' THEN 5
+            WHEN 'three_games' THEN 3
+            WHEN 'twenty_topups' THEN 20
           END AS target_value
         FROM public.ggp_missions m
         CROSS JOIN LATERAL (
