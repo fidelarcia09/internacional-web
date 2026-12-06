@@ -22,6 +22,8 @@ function render(data){
   const redemptions=data.redemptions||[];
   const ledger=data.ledger||[];
   const missionProgress=data.mission_progress||{};
+  const pass=data.pass||{};
+  const passMilestones=pass.milestones||[];
   const claimByMission=new Map(claims.map(item=>[item.mission_id,item]));
   root.innerHTML =
     '<section class="ggp-balance"><div><small>SALDO DISPONIBLE</small><strong>'+money(data.points)+' <span>GGP</span></strong><p>Completa misiones especiales para ganar puntos.</p></div><div class="ggp-balance-actions"><span class="ggp-coin" aria-hidden="true">G</span></div></section>'+
@@ -67,8 +69,11 @@ function render(data){
       '</section>'+
     '</section>'+
     '<section class="ggp-tab-panel" id="ggp-panel-pase" role="tabpanel" aria-labelledby="ggp-tab-pase" hidden>'+
-      '<section class="ggp-section"><div class="ggp-section-head"><div><small>CONTENIDO ESPECIAL</small><h2>PASE</h2></div></div>'+
-      '<div class="ggp-pass-panel"><div><div class="ggp-pass-emblem" aria-hidden="true">G</div><h3>EL PASE LLEGARÁ PRONTO</h3><p>El Pase contará únicamente recargas TOPUP reales, pagadas y entregadas. Las misiones y los GGP no sumarán progreso al Pase.</p></div></div>'+
+      '<section class="ggp-section"><div class="ggp-section-head"><div><small>RECARGAS REALES · PREMIOS EN GGT</small><h2>PASE GGT</h2></div><span class="ggp-count">'+passMilestones.filter(m=>m.claimed).length+'/'+passMilestones.length+'</span></div>'+
+      (pass.season?'<div class="ggp-pass-summary"><div><small>TEMPORADA ACTIVA</small><strong>'+esc(pass.season.title)+'</strong><span>'+money(pass.topups)+' recargas · '+money(pass.volume)+' USDT acumulados</span></div><div class="ggp-pass-earned"><b>'+Number(pass.earned||0).toFixed(2)+'</b><small>GGT GANADOS</small></div></div>'+
+      '<div class="ggp-pass-path">'+passMilestones.map((m,index)=>{const done=Boolean(m.claimed);const countPct=Math.min(100,Number(m.current_topups||0)/Number(m.required_topups||1)*100);const volumePct=Math.min(100,Number(m.current_volume||0)/Number(m.required_volume_usdt||1)*100);const pct=Math.min(countPct,volumePct);return '<article class="ggp-pass-step '+(done?'is-complete':'')+'"><span class="ggp-pass-number">'+(done?'✓':index+1)+'</span><strong>'+esc(m.title)+'</strong><p>'+esc(m.description)+'</p><div class="ggp-pass-progress"><span style="width:'+pct.toFixed(1)+'%"></span></div><small>'+money(m.current_topups)+'/'+money(m.required_topups)+' recargas · '+Number(m.current_volume||0).toFixed(2)+'/'+Number(m.required_volume_usdt||0).toFixed(2)+' USDT</small><b>+'+Number(m.reward_ggt).toFixed(2)+' GGT</b><em>'+(done?'RECOMPENSA ACREDITADA':pct>=100?'VALIDANDO ENTREGA':'EN PROGRESO')+'</em></article>';}).join('')+'</div><p class="ggp-pass-note">Solo cuentan recargas TOPUP pagadas y entregadas. Los premios se acreditan automáticamente al saldo GGT cuando se verifican ambos requisitos. Máximo de premios por temporada: 1,85 GGT.</p>'+
+      (pass.locked?'<div class="ggp-pass-locked">TEMPORADA COMPLETADA · Espera a que administración publique una nueva.</div>':'')+
+      ':'+'<div class="ggp-pass-panel"><div><div class="ggp-pass-emblem" aria-hidden="true">G</div><h3>NO HAY TEMPORADA ACTIVA</h3><p>Vuelve cuando administración publique el próximo Pase GGT.</p></div></div>')+
       '</section>'+
     '</section>';
   root.querySelectorAll("[data-ggp-tab]").forEach(button=>button.addEventListener("click",()=>{
@@ -85,9 +90,10 @@ async function load(){
   try{
     const {data:{session},error:sessionError}=await supabase.auth.getSession();
     if(sessionError||!session?.user){location.replace("login.html");return;}
-    const {data,error}=await supabase.rpc("ggp_my_rewards_data");
+    const [{data,error},{data:passData,error:passError}]=await Promise.all([supabase.rpc("ggp_my_rewards_data"),supabase.rpc("ggp_my_pass_data")]);
     if(error)throw error;
-    render(data||{points:0,missions:[],claims:[],rewards:[],redemptions:[],ledger:[]});
+    if(passError)throw passError;
+    render({...data,pass:passData||{}});
   }catch(error){
     root.innerHTML='<div class="ggp-empty ggp-error">No pudimos cargar tus recompensas. '+esc(error.message||"Comprueba tu conexión y vuelve a intentarlo.")+' <button class="ggp-button" id="ggp-retry">Reintentar</button></div>';
   }
