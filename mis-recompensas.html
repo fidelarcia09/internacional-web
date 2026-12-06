@@ -155,6 +155,38 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .ggp-section-canje{padding-top:0}
 @media(prefers-reduced-motion:reduce){.ggp-bottom-tab{transition:none!important}}
 </style>
+
+<style id="ggp-pass-and-mission-path">
+/* Recorrido de juego: horizontal, deslizable y alternado arriba/abajo */
+.ggp-mission-path,.ggp-pass-path{display:grid;grid-auto-flow:column;grid-template-rows:minmax(0,1fr);grid-auto-columns:minmax(148px,168px);align-items:center;gap:14px;padding:14px 3px 30px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#00c6ff66 transparent}
+.ggp-mission-step:nth-child(even),.ggp-pass-step:nth-child(even){transform:translateY(18px)}
+.ggp-mission-step:nth-child(odd),.ggp-pass-step:nth-child(odd){transform:translateY(-3px)}
+.ggp-mission-step,.ggp-pass-step{scroll-snap-align:start}
+.ggp-mission-step{min-height:184px}
+.ggp-pass-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;margin-bottom:13px;border:1px solid #00c6ff65;border-radius:16px;background:linear-gradient(110deg,#0d2948,#081a35);box-shadow:inset 0 0 18px #00c6ff0b}
+.ggp-pass-summary>div:first-child{min-width:0}
+.ggp-pass-summary small{display:block;color:#24efff;font-size:8px;font-weight:900;letter-spacing:1.2px;margin-bottom:6px}
+.ggp-pass-summary strong{display:block;font-size:13px;margin-bottom:5px}
+.ggp-pass-summary span{display:block;color:#aab7c8;font-size:9px}
+.ggp-pass-earned{text-align:right;flex:0 0 auto}
+.ggp-pass-earned b{display:block;color:#24efff;font:900 25px var(--display)}
+.ggp-pass-step{min-height:205px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px 12px;border:1px solid #00c6ff60;border-radius:16px;background:linear-gradient(145deg,#102c4b,#081a35 78%);box-shadow:inset 0 0 18px #00c6ff0b,0 5px 14px #0003}
+.ggp-pass-step.is-complete{border-color:#24efff;background:linear-gradient(145deg,#0d3550,#081a35);box-shadow:0 0 18px #24efff20,inset 0 0 18px #24efff0c}
+.ggp-pass-number{width:29px;height:29px;display:grid;place-items:center;border:1px solid #24efff;border-radius:50%;background:#06223b;color:#24efff;font:900 15px var(--display)}
+.ggp-pass-step>strong{font-size:11px;line-height:1.35}
+.ggp-pass-step p{min-height:29px;margin:0;color:#aab7c8;font-size:9px;line-height:1.5}
+.ggp-pass-progress{width:100%;height:6px;overflow:hidden;border-radius:10px;background:#ffffff14}
+.ggp-pass-progress span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#007bff,#24efff);box-shadow:0 0 9px #24efff55}
+.ggp-pass-step small{color:#9fb4c8;font-size:8px;line-height:1.5}
+.ggp-pass-step>b{margin-top:auto;color:#24efff;font-size:13px}
+.ggp-pass-step em{color:#7beaff;font-size:8px;font-style:normal;font-weight:900;letter-spacing:.5px}
+.ggp-pass-note{margin:8px 2px 0;color:#879bb1;font-size:9px;line-height:1.65}
+.ggp-pass-locked{margin-top:12px;padding:13px;border:1px solid #24efff55;border-radius:12px;background:#24efff0c;color:#70eaff;text-align:center;font-size:9px;font-weight:900;line-height:1.5}
+@media(min-width:700px){.ggp-mission-path,.ggp-pass-path{grid-auto-columns:170px;gap:18px;padding-bottom:35px}.ggp-pass-step{min-height:220px}}
+@media(max-width:390px){.ggp-mission-path,.ggp-pass-path{grid-auto-columns:138px;gap:10px}.ggp-mission-step{min-height:165px}.ggp-pass-step{min-height:195px;padding:11px 9px}}
+@media(prefers-reduced-motion:reduce){.ggp-mission-step,.ggp-pass-step{transform:none!important}}
+</style>
+
 </head>
 <body>
 <main>
