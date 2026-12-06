@@ -107,7 +107,7 @@ BEGIN
         AND coalesce(r.delivered_at, r.updated_at, r.created_at) >= v_mission.active_since
     LOOP
       SELECT count(*)::bigint,
-             count(DISTINCT lower(btrim(r.game))) FILTER (WHERE nullif(btrim(r.game), '') IS NOT NULL)::bigint
+             (count(DISTINCT lower(btrim(r.game))) FILTER (WHERE nullif(btrim(r.game), '') IS NOT NULL))::bigint
       INTO v_topups, v_games
       FROM public.rechargegames_orders r
       JOIN public.usdt_orders u ON u.id = r.usdt_order_id
