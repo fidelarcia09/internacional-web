@@ -21,7 +21,11 @@ function render(data){
   const rewards=data.rewards||[];
   const redemptions=data.redemptions||[];
   const ledger=data.ledger||[];
+  const missionProgress=data.mission_progress||{};
+  const pass=data.pass||{};
+  const passMilestones=pass.milestones||[];
   const claimByMission=new Map(claims.map(item=>[item.mission_id,item]));
+  const allMissionsDone=missions.length>0&&missions.every(m=>claimByMission.get(m.id)?.status==="approved");
   root.innerHTML =
     '<section class="ggp-balance"><div><small>SALDO DISPONIBLE</small><strong>'+money(data.points)+' <span>GGP</span></strong><p>Completa misiones especiales para ganar puntos.</p></div><div class="ggp-balance-actions"><span class="ggp-coin" aria-hidden="true">G</span></div></section>'+
     '<nav class="ggp-bottom-nav" role="tablist" aria-label="Secciones de recompensas">'+
@@ -34,13 +38,20 @@ function render(data){
       '<section class="ggp-section"><div class="ggp-section-head"><div><small>SUPERA LOS DESAFÍOS</small><h2>MISIONES</h2></div><span class="ggp-count">'+missions.length+'</span></div>'+
       (missions.length?'<div class="ggp-mission-path">'+missions.map((m,index)=>{
         const claim=claimByMission.get(m.id);
-        const state=claim?labels[claim.status]:"Disponible";
+        const state=claim?(claim.status==="approved"&&m.automation_key?"Completada":labels[claim.status]):"Disponible";
+        const progress=missionProgress[m.id]||{current:0,target:m.automation_key==="five_topups"?5:m.automation_key==="three_games"?3:m.automation_key==="twenty_topups"?20:0};
+        const auto=Boolean(m.automation_key);
+        const action=claim
+          ? '<span class="ggp-step-state">'+esc(state)+'</span>'+(claim.admin_note?'<span class="ggp-step-state">'+esc(claim.admin_note)+'</span>':'')
+          : auto
+            ? '<span class="ggp-step-state">Progreso: '+money(progress.current)+'/'+money(progress.target)+(Number(progress.current)>=Number(progress.target)?' · Verificando':'')+'</span><span class="ggp-step-state">Validación automática</span>'
+            : '<button class="ggp-step-action" data-submit-mission="'+esc(m.id)+'" type="button">COMPLETAR</button>';
         return '<article class="ggp-mission-step"><span class="ggp-step-number">'+(index+1)+'</span>'+
           (m.image_url?'<img class="ggp-step-image" src="'+esc(m.image_url)+'" alt="" loading="lazy">':'')+
           '<strong class="ggp-step-title">'+esc(m.title)+'</strong><span class="ggp-step-points">+'+money(m.points_reward)+' GGP</span>'+
-          (claim?'<span class="ggp-step-state">'+esc(state)+'</span>'+(claim.admin_note?'<span class="ggp-step-state">'+esc(claim.admin_note)+'</span>':''):'<button class="ggp-step-action" data-submit-mission="'+esc(m.id)+'" type="button">COMPLETAR</button>')+
+          action+
           '</article>';
-      }).join("")+'</div>':'<div class="ggp-empty">Todavía no hay misiones especiales publicadas. ¡Vuelve pronto!</div>')+
+      }).join("")+'</div>'+(allMissionsDone?'<div class="ggp-pass-locked">TODAS LAS MISIONES COMPLETADAS · Espera a que administración publique nuevos desafíos.</div>':''):'<div class="ggp-empty">Todavía no hay misiones especiales publicadas. ¡Vuelve pronto!</div>')+
       '</section>'+
     '</section>'+
     '<section class="ggp-tab-panel" id="ggp-panel-canje" role="tabpanel" aria-labelledby="ggp-tab-canje" hidden>'+
@@ -59,8 +70,11 @@ function render(data){
       '</section>'+
     '</section>'+
     '<section class="ggp-tab-panel" id="ggp-panel-pase" role="tabpanel" aria-labelledby="ggp-tab-pase" hidden>'+
-      '<section class="ggp-section"><div class="ggp-section-head"><div><small>CONTENIDO ESPECIAL</small><h2>PASE</h2></div></div>'+
-      '<div class="ggp-pass-panel"><div><div class="ggp-pass-emblem" aria-hidden="true">G</div><h3>EL PASE LLEGARÁ PRONTO</h3><p>El progreso del Pase se basará exclusivamente en recargas completadas y regalos de GGT a otros usuarios. Las misiones especiales y los GGP no sumarán progreso al Pase.</p></div></div>'+
+      '<section class="ggp-section"><div class="ggp-section-head"><div><small>RECARGAS REALES · PREMIOS EN GGT</small><h2>PASE GGT</h2></div><span class="ggp-count">'+passMilestones.filter(m=>m.claimed).length+'/'+passMilestones.length+'</span></div>'+
+      (pass.season?'<div class="ggp-pass-summary"><div><small>TEMPORADA ACTIVA</small><strong>'+esc(pass.season.title)+'</strong><span>'+money(pass.topups)+' recargas completadas</span></div><div class="ggp-pass-earned"><b>'+Number(pass.earned||0).toFixed(2)+'</b><small>GGT GANADOS</small></div></div>'+
+      '<div class="ggp-pass-path">'+passMilestones.map((m,index)=>{const done=Boolean(m.claimed);const pct=Math.min(100,Number(m.current_topups||0)/Number(m.required_topups||1)*100);return '<article class="ggp-pass-step '+(done?'is-complete':'')+'"><span class="ggp-pass-number">'+(done?'✓':index+1)+'</span><strong>'+esc(m.title)+'</strong><p>'+esc(m.description)+'</p><div class="ggp-pass-progress"><span style="width:'+pct.toFixed(1)+'%"></span></div><small>'+money(m.current_topups)+'/'+money(m.required_topups)+' recargas</small><b>+'+Number(m.reward_ggt).toFixed(2)+' GGT</b><em>'+(done?'RECOMPENSA ACREDITADA':pct>=100?'VALIDANDO ENTREGA':'EN PROGRESO')+'</em></article>';}).join('')+'</div><p class="ggp-pass-note">Solo cuentan recargas TOPUP pagadas y entregadas. Los premios se acreditan automáticamente al saldo GGT cuando se verifica el requisito de recargas. Máximo de premios por temporada: 1,85 GGT.</p>'+
+      (pass.locked?'<div class="ggp-pass-locked">TEMPORADA COMPLETADA · Espera a que administración publique una nueva.</div>':'')
+      :'<div class="ggp-pass-panel"><div><div class="ggp-pass-emblem" aria-hidden="true">G</div><h3>NO HAY TEMPORADA ACTIVA</h3><p>Vuelve cuando administración publique el próximo Pase GGT.</p></div></div>')+
       '</section>'+
     '</section>';
   root.querySelectorAll("[data-ggp-tab]").forEach(button=>button.addEventListener("click",()=>{
@@ -77,9 +91,10 @@ async function load(){
   try{
     const {data:{session},error:sessionError}=await supabase.auth.getSession();
     if(sessionError||!session?.user){location.replace("login.html");return;}
-    const {data,error}=await supabase.rpc("ggp_my_rewards_data");
+    const [{data,error},{data:passData,error:passError}]=await Promise.all([supabase.rpc("ggp_my_rewards_data"),supabase.rpc("ggp_my_pass_data")]);
     if(error)throw error;
-    render(data||{points:0,missions:[],claims:[],rewards:[],redemptions:[],ledger:[]});
+    if(passError)throw passError;
+    render({...data,pass:passData||{}});
   }catch(error){
     root.innerHTML='<div class="ggp-empty ggp-error">No pudimos cargar tus recompensas. '+esc(error.message||"Comprueba tu conexión y vuelve a intentarlo.")+' <button class="ggp-button" id="ggp-retry">Reintentar</button></div>';
   }
