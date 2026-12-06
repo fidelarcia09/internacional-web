@@ -35,6 +35,11 @@ EXECUTE FUNCTION private.ggp_set_mission_published_at();
 
 REVOKE ALL ON FUNCTION private.ggp_set_mission_published_at() FROM PUBLIC, anon, authenticated;
 
+-- Start the automation clock at rollout for missions that were already published.
+UPDATE public.ggp_missions
+SET published_at = now()
+WHERE status = 'published' AND published_at IS NULL;
+
 -- Existing missions stay untouched. These three approved missions are created as drafts;
 -- an administrator must publish them from the existing GGP admin panel.
 INSERT INTO public.ggp_missions
