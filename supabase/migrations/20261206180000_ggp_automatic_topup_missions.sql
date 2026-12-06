@@ -344,7 +344,7 @@ CREATE TABLE IF NOT EXISTS public.ggp_pass_milestones (
   title text NOT NULL,
   description text NOT NULL,
   required_topups integer NOT NULL CHECK (required_topups > 0),
-  required_volume_usdt numeric(12,2) NOT NULL CHECK (required_volume_usdt > 0),
+  required_volume_usdt numeric(12,2) NOT NULL DEFAULT 0 CHECK (required_volume_usdt >= 0),
   reward_ggt numeric(12,2) NOT NULL CHECK (reward_ggt > 0 AND reward_ggt <= 1),
   UNIQUE (season_id, sort_order)
 );
@@ -376,10 +376,10 @@ INSERT INTO public.ggp_pass_milestones
 SELECT s.id,v.sort_order,v.title,v.description,v.required_topups,v.required_volume_usdt,v.reward_ggt
 FROM public.ggp_pass_seasons s
 CROSS JOIN (VALUES
-  (1,'Recluta de la tienda','10 recargas completadas y 50 USDT acumulados',10,50.00,0.10),
-  (2,'Jugador constante','25 recargas completadas y 150 USDT acumulados',25,150.00,0.25),
-  (3,'Veterano','50 recargas completadas y 300 USDT acumulados',50,300.00,0.50),
-  (4,'Leyenda Gamers Gold','100 recargas completadas y 600 USDT acumulados',100,600.00,1.00)
+  (1,'Recluta de la tienda','10 recargas completadas',10,0,0.10),
+  (2,'Jugador constante','25 recargas completadas',25,0,0.25),
+  (3,'Veterano','50 recargas completadas',50,0,0.50),
+  (4,'Leyenda Gamers Gold','100 recargas completadas',100,0,1.00)
 ) AS v(sort_order,title,description,required_topups,required_volume_usdt,reward_ggt)
 WHERE s.status='published'
   AND NOT EXISTS (SELECT 1 FROM public.ggp_pass_milestones m WHERE m.season_id=s.id);
@@ -496,7 +496,7 @@ BEGIN
       FOR v_milestone IN
         SELECT * FROM public.ggp_pass_milestones
         WHERE season_id=v_season.id
-          AND v_count>=required_topups AND v_volume>=required_volume_usdt
+          AND v_count>=required_topups
         ORDER BY sort_order
       LOOP
         INSERT INTO public.ggp_pass_claims
@@ -563,10 +563,10 @@ BEGIN
   INSERT INTO public.ggp_pass_milestones
     (season_id,sort_order,title,description,required_topups,required_volume_usdt,reward_ggt)
   VALUES
-    (v_season,1,'Recluta de la tienda','10 recargas completadas y 50 USDT acumulados',10,50.00,0.10),
-    (v_season,2,'Jugador constante','25 recargas completadas y 150 USDT acumulados',25,150.00,0.25),
-    (v_season,3,'Veterano','50 recargas completadas y 300 USDT acumulados',50,300.00,0.50),
-    (v_season,4,'Leyenda Gamers Gold','100 recargas completadas y 600 USDT acumulados',100,600.00,1.00);
+    (v_season,1,'Recluta de la tienda','10 recargas completadas',10,0,0.10),
+    (v_season,2,'Jugador constante','25 recargas completadas',25,0,0.25),
+    (v_season,3,'Veterano','50 recargas completadas',50,0,0.50),
+    (v_season,4,'Leyenda Gamers Gold','100 recargas completadas',100,0,1.00);
   RETURN v_season;
 END;
 $$;
